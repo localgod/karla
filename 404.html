@@ -1,15 +1,44 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" data-appearance="auto">
   <head>
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        // appearance is injected into this template at build time, so the very
+        // first paint can follow the site config instead of only the browser
+        // preferences and the storage
+        const appearance = root.dataset.appearance || 'auto'
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+        let isDark = false
+
+        if (appearance === 'force-dark') {
+          isDark = true
+        } else if (appearance === 'force-auto') {
+          isDark = prefersDark
+        } else if (appearance === 'light') {
+          isDark = false
+        } else {
+          const fallback = appearance === 'dark' ? 'dark' : 'auto'
+          const preference =
+            localStorage.getItem('vuepress-color-scheme') || fallback
+
+          isDark = preference === 'auto' ? prefersDark : preference === 'dark'
+        }
+
+        root.dataset.theme = isDark ? 'dark' : 'light'
+      })()
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="generator" content="VuePress 2.0.0-rc.32" />
+    <meta name="generator" content="VuePress 2.0.0-rc.33" />
     <style>
       :root {
         --vp-c-bg: #fff;
       }
 
-      [data-theme='dark'] {
+      html[data-theme='dark'] {
         --vp-c-bg: #1b1b1f;
       }
 
@@ -17,27 +46,24 @@
       body {
         background-color: var(--vp-c-bg);
       }
-    </style>
-    <script>
-      const useChoice = localStorage.getItem('vuepress-color-scheme')
-      const systemStatus =
-        'matchMedia' in window
-          ? window.matchMedia('(prefers-color-scheme: dark)').matches
-          : false
 
-      if (useChoice === 'light') {
-        document.documentElement.dataset.theme = 'light'
-      } else if (useChoice === 'dark' || systemStatus) {
-        document.documentElement.dataset.theme = 'dark'
+      /* the theme css is loaded asynchronously, so the first paint has to use
+         the theme text color to avoid a flash of the browser default color */
+      body {
+        color: #3c3c43;
       }
-    </script>
+
+      html[data-theme='dark'] body {
+        color: #dfdfd6;
+      }
+    </style>
     <title>Karla</title><meta name="description" content="Php ImageMagick wrapper with method chaining">
-    <link rel="preload" href="/karla/assets/style-DJsZWTjH.css" as="style"><link rel="stylesheet" href="/karla/assets/style-DJsZWTjH.css">
-    <link rel="modulepreload" href="/karla/assets/app-Bn5e9Jn6.js"><link rel="modulepreload" href="/karla/assets/404.html-B9m9jgpL.js">
+    <link rel="preload" href="/karla/assets/style-Chob_XZj.css" as="style"><link rel="stylesheet" href="/karla/assets/style-Chob_XZj.css">
+    <link rel="modulepreload" href="/karla/assets/app-DnkV7YyQ.js"><link rel="modulepreload" href="/karla/assets/404.html-BflOqgYU.js">
     
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container" vp-container data-v-3fac1c72><main class="page" data-v-3fac1c72><div vp-content data-v-3fac1c72><h1 data-v-3fac1c72>404</h1><blockquote data-v-3fac1c72>There&#39;s nothing here.</blockquote><a class="route-link" href="/karla/" data-v-3fac1c72>Take me home</a></div></main></div><!--[--><!----><!--]--><!--]--></div>
-    <script type="module" src="/karla/assets/app-Bn5e9Jn6.js" defer></script>
+    <div id="app"><!--[--><!----><!--[--><!----><!--]--><!--]--></div>
+    <script type="module" src="/karla/assets/app-DnkV7YyQ.js" defer></script>
   </body>
 </html>
