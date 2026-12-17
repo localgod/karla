@@ -1,23 +1,5 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: '/'
-    schedule:
-      interval: weekly
-      time: '00:00'
-    open-pull-requests-limit: 10
-    assignees:
-      - localgod
-    commit-message:
-      prefix: fix
-      prefix-development: chore
-      include: scope
-    groups:
-      # VuePress core, bundler and theme pin each other's exact versions, so they must be bumped together.
-      vuepress:
-        patterns:
-          - 'vuepress'
-          - '@vuepress/*'
   - package-ecosystem: composer
     directory: '/'
     schedule:

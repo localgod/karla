@@ -93,9 +93,20 @@ karla/
 │   └── unit/           # PHPUnit tests
 │       ├── TestHelper.php  # Cross-platform test utilities
 │       └── bootstrap.php   # Test bootstrap with auto-detection
-├── demo/               # Usage examples
-└── docs/               # Documentation
+└── docs/               # Documentation site (static HTML, published to GitHub Pages)
 ```
+
+## Documentation
+
+The documentation site is plain HTML and CSS in `docs/`, with no build step. Preview it with PHP's built-in server:
+
+```bash
+php -S localhost:8080 -t docs
+```
+
+Every push to `master` publishes `docs/` to GitHub Pages, together with the latest coverage report under `coverage/`.
+The example images in `docs/images/` were produced by running each example with Karla; regenerate an image whenever
+its example changes.
 
 ## Adding New Features
 

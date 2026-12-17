@@ -5,19 +5,14 @@
 	// ImageMagick 7, matching the primary CI target). Includes Xdebug, Composer and git.
 	"image": "mcr.microsoft.com/devcontainers/php:8.5-trixie",
 	"features": {
-		// Node is only needed for the VuePress docs.
-		"ghcr.io/devcontainers/features/node:2": {
-			"version": "24"
-		},
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
 	"mounts": [
 		// Keep Claude Code's login, settings and project memory across container rebuilds.
 		"source=karla-claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
-		// Keep dependencies in volumes instead of the host bind mount; on macOS this makes composer install, npm ci,
-		// PHPUnit and docs builds much faster. The host's own vendor and node_modules folders are hidden inside the container.
-		"source=karla-vendor-${devcontainerId},target=${containerWorkspaceFolder}/vendor,type=volume",
-		"source=karla-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume"
+		// Keep dependencies in a volume instead of the host bind mount; on macOS this makes composer install and PHPUnit
+		// much faster. The host's own vendor folder is hidden inside the container.
+		"source=karla-vendor-${devcontainerId},target=${containerWorkspaceFolder}/vendor,type=volume"
 	],
 	"containerEnv": {
 		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
@@ -25,13 +20,13 @@
 	// Tooling, run once when the container is created. Volumes start out root-owned at the top level only, so a
 	// non-recursive chown is enough. Xdebug only connects when triggered (XDEBUG_TRIGGER / XDEBUG_SESSION), so plain
 	// php runs stay fast; coverage mode is for PHPUnit. Claude Code uses the native installer, which keeps itself up to date.
-	"onCreateCommand": "sudo chown vscode:vscode /home/vscode/.claude \"${containerWorkspaceFolder}/vendor\" \"${containerWorkspaceFolder}/node_modules\" && sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick ghostscript && sudo rm -rf /var/lib/apt/lists/* && printf 'xdebug.mode=debug,coverage\\nxdebug.start_with_request=trigger\\n' | sudo tee /usr/local/etc/php/conf.d/zz-xdebug-dev.ini && curl -fsSL https://claude.ai/install.sh | bash",
+	"onCreateCommand": "sudo chown vscode:vscode /home/vscode/.claude \"${containerWorkspaceFolder}/vendor\" && sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick ghostscript && sudo rm -rf /var/lib/apt/lists/* && printf 'xdebug.mode=debug,coverage\\nxdebug.start_with_request=trigger\\n' | sudo tee /usr/local/etc/php/conf.d/zz-xdebug-dev.ini && curl -fsSL https://claude.ai/install.sh | bash",
 	// Project dependencies, re-run when the content changes.
-	"updateContentCommand": "composer install && npm ci",
+	"updateContentCommand": "composer install",
 	"forwardPorts": [8080],
 	"portsAttributes": {
 		"8080": {
-			"label": "VuePress docs (npm run docs:dev)",
+			"label": "Docs preview (php -S localhost:8080 -t docs)",
 			"onAutoForward": "notify"
 		}
 	},
@@ -42,7 +37,6 @@
 				"xdebug.php-debug",
 				"swordev.phpstan",
 				"persoderlind.vscode-phpcbf",
-				"vue.volar",
 				"github.vscode-github-actions"
 			]
 		}

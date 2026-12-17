@@ -50,7 +50,7 @@ $karla->convert()
     ->execute();
 ```
 
-See the [documentation](http://localgod.github.io/karla/) for more examples and usage details.
+See the [documentation](https://localgod.github.io/karla/) for more examples and usage details.
 
 ## Contributing
 
