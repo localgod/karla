@@ -6,22 +6,24 @@ updates:
       interval: weekly
       time: '00:00'
     open-pull-requests-limit: 10
-    reviewers:
-      - localgod
     assignees:
       - localgod
     commit-message:
       prefix: fix
       prefix-development: chore
       include: scope
-  - package-ecosystem: "composer"
+    groups:
+      # VuePress core, bundler and theme pin each other's exact versions, so they must be bumped together.
+      vuepress:
+        patterns:
+          - 'vuepress'
+          - '@vuepress/*'
+  - package-ecosystem: composer
     directory: '/'
     schedule:
       interval: weekly
       time: '00:00'
     open-pull-requests-limit: 10
-    reviewers:
-      - localgod
     assignees:
       - localgod
     commit-message:
@@ -34,11 +36,22 @@ updates:
       interval: weekly
       time: '00:00'
     open-pull-requests-limit: 10
-    reviewers:
-      - localgod
     assignees:
       - localgod
     commit-message:
-      prefix: fix
-      prefix-development: chore
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+  - package-ecosystem: devcontainers
+    directory: '/'
+    schedule:
+      interval: weekly
+      time: '00:00'
+    assignees:
+      - localgod
+    commit-message:
+      prefix: chore
       include: scope
