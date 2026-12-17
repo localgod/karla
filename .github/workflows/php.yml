@@ -132,64 +132,33 @@ jobs:
         name: coverage
         path: coverage/
 
-  docs:
-    if: ${{ !github.event.pull_request.draft }}
-    timeout-minutes: 10
-    name: Build Documentation
+  publish:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    needs: [lint, test]
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
     - name: 📥 Checkout code
       uses: actions/checkout@v7
 
-    - name: 🟢 Setup Node.js
-      uses: actions/setup-node@v7
-      with:
-        node-version-file: package.json
-        cache: 'npm'
-
-    - name: 📦 Install dependencies
-      run: npm ci
-
-    - name: 📚 Build documentation site
-      run: npm run docs:build
-
-    - name: 💾 Save documentation artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: docs
-        path: docs/.vuepress/dist
-
-  publish:
-    name: Publish to GitHub Pages
-    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-    needs: [lint, test, docs]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-    - uses: actions/checkout@v7
-      with:
-        ref: gh-pages
-
-    - name: 🗑️ Remove old coverage
-      run: rm -rf coverage
-
+    # The docs are static files; the coverage report from the test job is published next to them
     - name: 📥 Download coverage report
       uses: actions/download-artifact@v8
       with:
         name: coverage
-        path: coverage
+        path: docs/coverage
 
-    - name: 📥 Download documentation
-      uses: actions/download-artifact@v8
+    - name: 📦 Upload site
+      uses: actions/upload-pages-artifact@v5
       with:
-        name: docs
-        path: .
+        path: docs
 
-    - name: 🚀 Push to GitHub Pages
-      run: |
-        touch .nojekyll
-        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git config user.name "github-actions[bot]"
-        git add -A
-        git diff --cached --quiet || { git commit -m "Updated documentation" && git push; }
+    - name: 🚀 Deploy to GitHub Pages
+      id: deploy
+      uses: actions/deploy-pages@v5

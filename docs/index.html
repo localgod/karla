@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karla – ImageMagick for PHP</title>
+  <meta name="description" content="Karla is a PHP library that wraps ImageMagick's command-line tools in a chainable API, for ImageMagick 6 and 7.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d4aff'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme and the JS class before first paint to avoid a flash
+    document.documentElement.classList.replace('no-js', 'js');
+    try {
+      const theme = localStorage.getItem('karla-theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Karla home"><span class="brand-mark" aria-hidden="true">K</span>Karla</a>
+      <nav aria-label="Main">
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="coverage/">Coverage</a>
+        <a href="https://github.com/localgod/karla">GitHub</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch between light and dark theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">PHP library · MIT licence</p>
+          <h1>ImageMagick from PHP, one chained call at a time</h1>
+          <p class="lead">Karla wraps ImageMagick's command-line tools in a readable PHP API. Common operations get their own method, and everything else is one <code>raw()</code> call away.</p>
+          <div class="actions">
+            <a class="button primary" href="#install">Get started</a>
+            <a class="button" href="#examples">See examples</a>
+          </div>
+        </div>
+        <div class="hero-code">
+          <pre><code>use Karla\Karla;
+
+$karla = new Karla('/usr/bin/');
+$karla-&gt;convert()
+    -&gt;input('photo.jpg')
+    -&gt;resize(800, 600)
+    -&gt;quality(85)
+    -&gt;output('photo-small.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title" class="section-title">Why Karla</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Reads like the operation</h3>
+            <p>Each method adds one ImageMagick option, so a chain reads top to bottom like the edit it describes.</p>
+          </div>
+          <div class="card">
+            <h3>All of ImageMagick</h3>
+            <p>The Imagick extension covers only part of ImageMagick. With Karla, any option you can type in a terminal works through <code>raw()</code>.</p>
+          </div>
+          <div class="card">
+            <h3>ImageMagick 6 and 7</h3>
+            <p>Karla finds the installed version and builds commands it accepts. It's tested with PHP 8.2 to 8.6 on Linux, macOS and Windows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="install" aria-labelledby="install-title">
+      <div class="container install">
+        <div>
+          <h2 id="install-title" class="section-title">Install</h2>
+          <p>Add Karla to your project with Composer:</p>
+          <pre><code>composer require localgod/karla</code></pre>
+        </div>
+        <div>
+          <h3>Requirements</h3>
+          <ul class="checklist">
+            <li>PHP 8.2 or later</li>
+            <li>ImageMagick 6 or 7, found automatically</li>
+            <li><code>shell_exec()</code> enabled</li>
+          </ul>
+          <p class="muted">Tested combinations are listed in the <a href="https://github.com/localgod/karla#supported-versions">README</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <h2 id="examples-title" class="section-title">Examples</h2>
+        <p class="section-intro">Each example shows the Karla code next to the same edit with the <a href="https://www.php.net/manual/en/book.imagick.php">Imagick extension</a> and the ImageMagick command Karla runs. The examples use <code>$karla = new Karla('/usr/bin/');</code>. On ImageMagick 6 the command starts with <code>convert</code> instead of <code>magick</code>.</p>
+
+    <article class="example" id="format">
+      <div class="example-text">
+        <h3><a href="#format">Change format</a></h3>
+        <p>The output file extension picks the format.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo.png" width="200" height="155" alt="The same photo saved as PNG" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Change format code">
+          <button type="button" role="tab" id="tab-format-karla" aria-controls="panel-format-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-format-imagick" aria-controls="panel-format-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-format-cli" aria-controls="panel-format-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-format-karla" aria-labelledby="tab-format-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;output('demo.png')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-format-imagick" aria-labelledby="tab-format-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;setImageFormat('png');
+$image-&gt;writeImage('demo.png');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-format-cli" aria-labelledby="tab-format-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg demo.png</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="resize">
+      <div class="example-text">
+        <h3><a href="#resize">Resize</a></h3>
+        <p>Fit within 100×100, keeping the aspect ratio and never enlarging.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-100x100.jpg" width="100" height="78" alt="The photo resized to 100 pixels wide" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Resize code">
+          <button type="button" role="tab" id="tab-resize-karla" aria-controls="panel-resize-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-resize-imagick" aria-controls="panel-resize-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-resize-cli" aria-controls="panel-resize-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-resize-karla" aria-labelledby="tab-resize-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;resize(100, 100)
+    -&gt;output('demo-100x100.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-resize-imagick" aria-labelledby="tab-resize-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;resizeImage(100, 100, Imagick::FILTER_LANCZOS, 1, true);
+$image-&gt;writeImage('demo-100x100.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-resize-cli" aria-labelledby="tab-resize-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -resize "100x100&gt;" demo-100x100.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="quality">
+      <div class="example-text">
+        <h3><a href="#quality">Change quality</a></h3>
+        <p>Lower JPEG quality for a smaller file.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-low.jpg" width="200" height="155" alt="The photo at JPEG quality 10, with visible blocky artefacts" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Change quality code">
+          <button type="button" role="tab" id="tab-quality-karla" aria-controls="panel-quality-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-quality-imagick" aria-controls="panel-quality-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-quality-cli" aria-controls="panel-quality-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-quality-karla" aria-labelledby="tab-quality-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;quality(10)
+    -&gt;output('demo-low.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-quality-imagick" aria-labelledby="tab-quality-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;setImageCompressionQuality(10);
+$image-&gt;writeImage('demo-low.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-quality-cli" aria-labelledby="tab-quality-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -quality 10 demo-low.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="crop">
+      <div class="example-text">
+        <h3><a href="#crop">Crop</a></h3>
+        <p>Cut out a 100×100 area starting 50 pixels from the top left.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-crop.jpg" width="100" height="100" alt="A 100 by 100 pixel crop of the puppy’s face" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Crop code">
+          <button type="button" role="tab" id="tab-crop-karla" aria-controls="panel-crop-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-crop-imagick" aria-controls="panel-crop-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-crop-cli" aria-controls="panel-crop-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-crop-karla" aria-labelledby="tab-crop-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;crop(100, 100, 50, 50)
+    -&gt;output('demo-crop.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-crop-imagick" aria-labelledby="tab-crop-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;cropImage(100, 100, 50, 50);
+$image-&gt;setImagePage(0, 0, 0, 0);
+$image-&gt;writeImage('demo-crop.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-crop-cli" aria-labelledby="tab-crop-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -crop 100x100+50+50 +repage demo-crop.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="flip">
+      <div class="example-text">
+        <h3><a href="#flip">Mirror vertically</a></h3>
+        <p>Flip the image upside down.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-flip.jpg" width="200" height="155" alt="The photo upside down" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Mirror vertically code">
+          <button type="button" role="tab" id="tab-flip-karla" aria-controls="panel-flip-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-flip-imagick" aria-controls="panel-flip-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-flip-cli" aria-controls="panel-flip-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-flip-karla" aria-labelledby="tab-flip-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;flip()
+    -&gt;output('demo-flip.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-flip-imagick" aria-labelledby="tab-flip-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;flipImage();
+$image-&gt;writeImage('demo-flip.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-flip-cli" aria-labelledby="tab-flip-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -flip demo-flip.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="flop">
+      <div class="example-text">
+        <h3><a href="#flop">Mirror horizontally</a></h3>
+        <p>Flop the image left to right.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-flop.jpg" width="200" height="155" alt="The photo mirrored left to right" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Mirror horizontally code">
+          <button type="button" role="tab" id="tab-flop-karla" aria-controls="panel-flop-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-flop-imagick" aria-controls="panel-flop-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-flop-cli" aria-controls="panel-flop-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-flop-karla" aria-labelledby="tab-flop-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;flop()
+    -&gt;output('demo-flop.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-flop-imagick" aria-labelledby="tab-flop-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;flopImage();
+$image-&gt;writeImage('demo-flop.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-flop-cli" aria-labelledby="tab-flop-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -flop demo-flop.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="grayscale">
+      <div class="example-text">
+        <h3><a href="#grayscale">Grayscale</a></h3>
+        <p>Convert to shades of gray.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-grayscale.jpg" width="200" height="155" alt="The photo in grayscale" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Grayscale code">
+          <button type="button" role="tab" id="tab-grayscale-karla" aria-controls="panel-grayscale-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-grayscale-imagick" aria-controls="panel-grayscale-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-grayscale-cli" aria-controls="panel-grayscale-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-grayscale-karla" aria-labelledby="tab-grayscale-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;type('Grayscale')
+    -&gt;output('demo-grayscale.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-grayscale-imagick" aria-labelledby="tab-grayscale-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;setImageType(Imagick::IMGTYPE_GRAYSCALE);
+$image-&gt;writeImage('demo-grayscale.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-grayscale-cli" aria-labelledby="tab-grayscale-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -type Grayscale demo-grayscale.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="sepia">
+      <div class="example-text">
+        <h3><a href="#sepia">Sepia tone</a></h3>
+        <p>Give the image an old-photo tint.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-sepia.jpg" width="200" height="155" alt="The photo with a brown sepia tint" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Sepia tone code">
+          <button type="button" role="tab" id="tab-sepia-karla" aria-controls="panel-sepia-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-sepia-imagick" aria-controls="panel-sepia-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-sepia-cli" aria-controls="panel-sepia-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-sepia-karla" aria-labelledby="tab-sepia-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;sepia(80)
+    -&gt;output('demo-sepia.jpg')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-sepia-imagick" aria-labelledby="tab-sepia-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;sepiaToneImage(80);
+$image-&gt;writeImage('demo-sepia.jpg');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-sepia-cli" aria-labelledby="tab-sepia-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -sepia-tone 80% demo-sepia.jpg</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="polaroid">
+      <div class="example-text">
+        <h3><a href="#polaroid">Polaroid effect</a></h3>
+        <p>Frame the image as a tilted instant photo with a shadow.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-polaroid.png" width="260" height="221" alt="The photo as a tilted instant photo with a white frame and shadow" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Polaroid effect code">
+          <button type="button" role="tab" id="tab-polaroid-karla" aria-controls="panel-polaroid-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-polaroid-imagick" aria-controls="panel-polaroid-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-polaroid-cli" aria-controls="panel-polaroid-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-polaroid-karla" aria-labelledby="tab-polaroid-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;polaroid(10)
+    -&gt;bordercolor('#ffffff')
+    -&gt;background('#000000')
+    -&gt;output('demo-polaroid.png')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-polaroid-imagick" aria-labelledby="tab-polaroid-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;setImageBackgroundColor(new ImagickPixel('#000000'));
+$image-&gt;polaroidImage(new ImagickDraw(), 10);
+$image-&gt;writeImage('demo-polaroid.png');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-polaroid-cli" aria-labelledby="tab-polaroid-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -bordercolor "#ffffff" -background "#000000" -polaroid 10 demo-polaroid.png</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="rotate">
+      <div class="example-text">
+        <h3><a href="#rotate">Rotate</a></h3>
+        <p>Rotate 45 degrees anticlockwise and fill the corners with gray.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-rotate.png" width="254" height="253" alt="The photo rotated 45 degrees with gray corners" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Rotate code">
+          <button type="button" role="tab" id="tab-rotate-karla" aria-controls="panel-rotate-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-rotate-imagick" aria-controls="panel-rotate-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-rotate-cli" aria-controls="panel-rotate-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-rotate-karla" aria-labelledby="tab-rotate-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;rotate(-45, 'gray')
+    -&gt;output('demo-rotate.png')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-rotate-imagick" aria-labelledby="tab-rotate-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$image-&gt;rotateImage(new ImagickPixel('gray'), -45);
+$image-&gt;writeImage('demo-rotate.png');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-rotate-cli" aria-labelledby="tab-rotate-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -background gray -rotate -45 demo-rotate.png</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="example" id="raw">
+      <div class="example-text">
+        <h3><a href="#raw">Anything else</a></h3>
+        <p>No method for what you need? <code>raw()</code> passes options straight to ImageMagick.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-magic.png" width="200" height="155" alt="The photo blurred with a soft white vignette" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Anything else code">
+          <button type="button" role="tab" id="tab-raw-karla" aria-controls="panel-raw-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-raw-imagick" aria-controls="panel-raw-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-raw-cli" aria-controls="panel-raw-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-raw-karla" aria-labelledby="tab-raw-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;convert()
+    -&gt;input('demo.jpg')
+    -&gt;raw('-vignette 5x65000 -gaussian-blur 20')
+    -&gt;output('demo-magic.png')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-raw-imagick" aria-labelledby="tab-raw-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+// No single equivalent: combine vignetteImage() and
+// gaussianBlurImage() and tune the values by hand.
+$image-&gt;writeImage('demo-magic.png');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-raw-cli" aria-labelledby="tab-raw-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg -vignette 5x65000 -gaussian-blur 20 demo-magic.png</code></pre>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Karla is released under the <a href="https://github.com/localgod/karla/blob/master/LICENSE.md">MIT licence</a>. ImageMagick is a trademark of ImageMagick Studio LLC; Karla is not affiliated with it.</p>
+      <p><a href="https://github.com/localgod/karla">GitHub</a> · <a href="https://packagist.org/packages/localgod/karla">Packagist</a> · <a href="coverage/">Test coverage</a> · <a href="https://github.com/localgod/karla/blob/master/CHANGELOG.md">Changelog</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle: an explicit choice overrides the system setting and is remembered
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('karla-theme', root.dataset.theme); } catch (e) {}
+    });
+
+    // Code tabs: picking a view switches every example, so the same comparison can be scanned down the page
+    function showView(view) {
+      document.querySelectorAll('.example-code').forEach((block) => {
+        block.querySelectorAll('[role="tab"]').forEach((tab) => {
+          const selected = tab.dataset.view === view;
+          tab.setAttribute('aria-selected', selected);
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        block.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+          panel.hidden = panel.dataset.view !== view;
+        });
+      });
+      try { localStorage.setItem('karla-view', view); } catch (e) {}
+    }
+
+    document.querySelectorAll('.tablist').forEach((list) => {
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      list.addEventListener('click', (event) => {
+        const tab = event.target.closest('[role="tab"]');
+        if (tab) showView(tab.dataset.view);
+      });
+      list.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
+        showView(next.dataset.view);
+        next.focus();
+      });
+    });
+
+    let savedView = 'karla';
+    try { savedView = localStorage.getItem('karla-view') || 'karla'; } catch (e) {}
+    showView(savedView);
+  </script>
+</body>
+</html>
