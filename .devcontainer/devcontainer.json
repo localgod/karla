@@ -1,21 +1,40 @@
+// See https://aka.ms/devcontainer.json for the format.
 {
 	"name": "Karla",
-	"image": "mcr.microsoft.com/devcontainers/php:8.4",
-	"remoteUser": "vscode",
+	// PHP 8.5 (newest devcontainer image; CI also covers 8.6) on Debian trixie, pinned so a rebuild doesn't silently move to a new Debian release (trixie ships
+	// ImageMagick 7, matching the primary CI target). Includes Xdebug, Composer and git.
+	"image": "mcr.microsoft.com/devcontainers/php:8.5-trixie",
 	"features": {
+		// Node is only needed for the VuePress docs.
 		"ghcr.io/devcontainers/features/node:1": {
 			"version": "24"
 		},
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
-	// Keep Claude Code's login, settings and project memory across container rebuilds.
-	"mounts": ["source=karla-claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume"],
+	"mounts": [
+		// Keep Claude Code's login, settings and project memory across container rebuilds.
+		"source=karla-claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+		// Keep dependencies in volumes instead of the host bind mount; on macOS this makes composer install, npm ci,
+		// PHPUnit and docs builds much faster. The host's own vendor and node_modules folders are hidden inside the container.
+		"source=karla-vendor-${devcontainerId},target=${containerWorkspaceFolder}/vendor,type=volume",
+		"source=karla-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume"
+	],
 	"containerEnv": {
 		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
 	},
-	"onCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick ghostscript && sudo rm -rf /var/lib/apt/lists/*",
-	"postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude && npm install --global @anthropic-ai/claude-code && composer install && npm ci && printf 'xdebug.mode=debug,coverage\\nxdebug.start_with_request=trigger\\n' | sudo tee -a /usr/local/etc/php/conf.d/xdebug.ini",
+	// Tooling, run once when the container is created. Volumes start out root-owned at the top level only, so a
+	// non-recursive chown is enough. Xdebug only connects when triggered (XDEBUG_TRIGGER / XDEBUG_SESSION), so plain
+	// php runs stay fast; coverage mode is for PHPUnit. Claude Code uses the native installer, which keeps itself up to date.
+	"onCreateCommand": "sudo chown vscode:vscode /home/vscode/.claude \"${containerWorkspaceFolder}/vendor\" \"${containerWorkspaceFolder}/node_modules\" && sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick ghostscript && sudo rm -rf /var/lib/apt/lists/* && printf 'xdebug.mode=debug,coverage\\nxdebug.start_with_request=trigger\\n' | sudo tee /usr/local/etc/php/conf.d/zz-xdebug-dev.ini && curl -fsSL https://claude.ai/install.sh | bash",
+	// Project dependencies, re-run when the content changes.
+	"updateContentCommand": "composer install && npm ci",
 	"forwardPorts": [8080],
+	"portsAttributes": {
+		"8080": {
+			"label": "VuePress docs (npm run docs:dev)",
+			"onAutoForward": "notify"
+		}
+	},
 	"customizations": {
 		"vscode": {
 			"extensions": [
@@ -23,11 +42,9 @@
 				"xdebug.php-debug",
 				"swordev.phpstan",
 				"persoderlind.vscode-phpcbf",
-				"vue.volar"
-			],
-			"settings": {
-				"php.validate.executablePath": "/usr/local/bin/php"
-			}
+				"vue.volar",
+				"github.vscode-github-actions"
+			]
 		}
 	}
 }
