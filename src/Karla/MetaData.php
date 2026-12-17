@@ -3,7 +3,7 @@
 /**
  * Karla ImageMagick wrapper library
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
@@ -278,7 +278,7 @@ class MetaData extends \SplFileInfo
         $geometry = $this->verbose ? $this->parseVerbose('Geometry') : $this->parse('Geometry');
         $matches = [];
         preg_match("/^[0-9]*x[0-9]*/", $geometry, $matches);
-        if (isset($matches[0]) && $matches[0] !== '') {
+        if (isset($matches[0])) {
             $this->geometry = array_map('intval', explode("x", $matches[0]));
         }
     }

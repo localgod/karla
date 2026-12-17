@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Sepia Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class SepiaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function sepia()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -62,9 +63,9 @@ class SepiaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function sepiaTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -79,9 +80,9 @@ class SepiaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function sepiaInvalidThresholdNumber()
     {
         $this->expectException(InvalidArgumentException::class);

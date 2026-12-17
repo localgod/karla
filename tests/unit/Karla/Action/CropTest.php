@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Crop Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class CropTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * @return crop
      */
+    #[Test]
     public function crop()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -62,10 +63,10 @@ class CropTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * @return crop
      */
+    #[Test]
     public function cropWidthOffset()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -80,10 +81,10 @@ class CropTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * @return crop
      */
+    #[Test]
     public function cropWidthNegativeOffset()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -98,9 +99,9 @@ class CropTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * @return crop
      */
+    #[Test]
     public function cropTwice()
     {
         $this->expectException(BadMethodCallException::class);

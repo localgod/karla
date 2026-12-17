@@ -24,11 +24,11 @@ two distinct differences which is why Karla was written:
 - You have direct access to ImageMagick's console tools in a convenient way,
   should you need the full power of ImageMagick.
 
-Karla is tested and compliant with PHP 8.2, 8.3, and 8.4, with full support for both ImageMagick 6 and 7. It has a comprehensive suite of unit tests running on Linux, macOS, and Windows.
+Karla is tested and compliant with PHP 8.2 to 8.6, with full support for both ImageMagick 6 and 7. It has a comprehensive suite of unit tests running on Linux, macOS, and Windows.
 
 ## Requirements
 
-- PHP 8.0+ (8.2+ recommended)
+- PHP 8.2+
 - ImageMagick 6.x or 7.x (automatically detected)
 - PHP extensions: pcre, SPL (default in most distributions)
 - [shell_exec()](https://www.php.net/manual/en/function.shell-exec) must be enabled

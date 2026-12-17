@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Bordercolor Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class BordercolorTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function bordercolorWithColorName()
     {
         // You will not be able to see the border in the resulting image, as this test has no border argument.
@@ -63,9 +64,9 @@ class BordercolorTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function bordercolorTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -80,10 +81,10 @@ class BordercolorTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function bordercolorWithHexColor()
     {
         // You will not be able to see the border in the resulting image, as this test has no border argument.
@@ -99,10 +100,10 @@ class BordercolorTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function bordercolorWithRgbColor()
     {
         // You will not be able to see the border in the resulting image, as this test has no border argument.
@@ -118,9 +119,9 @@ class BordercolorTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function bordercolorWithInvalidColor()
     {
         $this->expectException(InvalidArgumentException::class);

@@ -3,7 +3,7 @@
 /**
  * PathValidator Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -12,6 +12,7 @@
  */
 
 use Karla\PathValidator;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * PathValidator Test class
@@ -41,8 +42,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a valid file path is accepted and resolved to its real path.
      *
-     * @test
      */
+    #[Test]
     public function validatePathReturnsRealPathForValidFile(): void
     {
         $path = $this->testDataPath . '/demo.jpg';
@@ -53,8 +54,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a valid directory path is accepted and resolved.
      *
-     * @test
      */
+    #[Test]
     public function validateDirectoryReturnsRealPathForValidDirectory(): void
     {
         $result = PathValidator::validateDirectory($this->testDataPath);
@@ -64,8 +65,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a non-existent path throws InvalidArgumentException.
      *
-     * @test
      */
+    #[Test]
     public function validatePathThrowsForNonExistentPath(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -75,8 +76,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a path containing null bytes throws InvalidArgumentException.
      *
-     * @test
      */
+    #[Test]
     public function validatePathThrowsForNullByteInPath(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -87,8 +88,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a path traversal attempt (../../) is resolved or rejected.
      *
-     * @test
      */
+    #[Test]
     public function validatePathResolvesPathTraversal(): void
     {
         // Build a path with traversal that still resolves to the real test data path
@@ -101,8 +102,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a relative path traversal to a non-existent location throws.
      *
-     * @test
      */
+    #[Test]
     public function validatePathThrowsForTraversalToNonExistentPath(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -112,8 +113,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that passing a file path to validateDirectory throws InvalidArgumentException.
      *
-     * @test
      */
+    #[Test]
     public function validateDirectoryThrowsForFilePath(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -124,8 +125,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a non-existent directory throws InvalidArgumentException.
      *
-     * @test
      */
+    #[Test]
     public function validateDirectoryThrowsForNonExistentDirectory(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -135,8 +136,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that validatePath works with symlinks (resolves to real path).
      *
-     * @test
      */
+    #[Test]
     public function validatePathResolvesSymlinks(): void
     {
         $target = $this->testDataPath . '/demo.jpg';
@@ -164,8 +165,8 @@ class PathValidatorTest extends PHPUnit\Framework\TestCase
     /**
      * Test that a null byte in a directory path throws InvalidArgumentException.
      *
-     * @test
      */
+    #[Test]
     public function validateDirectoryThrowsForNullByteInPath(): void
     {
         $this->expectException(InvalidArgumentException::class);

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Requires PHP 8.2 or later. The previous `^8.0` constraint was incorrect: the library already used PHP 8.1 syntax.
+- Tested on PHP 8.2 to 8.6.
+
+
 ## [1.2.0]
 
 ### Added

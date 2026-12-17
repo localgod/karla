@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Identify Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function in()
     {
         $command = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -59,9 +60,9 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function invalidInputfile()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -73,10 +74,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function execute()
     {
         $result = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -88,10 +89,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      * 
-     * @test
      *
      * 
      */
+    #[Test]
     public function executeNoRaw()
     {
         $result = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -103,10 +104,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      * 
-     * @test
      *
      * 
      */
+    #[Test]
     public function executeNoRawVerbose()
     {
         $result = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -119,10 +120,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function executeNoReset()
     {
         $result = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -134,10 +135,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function executeNoResetNoRaw()
     {
         $result = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -149,10 +150,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function verbose()
     {
         $command = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -165,9 +166,9 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function verboseTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -181,9 +182,9 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function __clone()
     {
         $this->expectException(BadMethodCallException::class);
@@ -193,10 +194,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getCommand()
     {
         $this->assertNotNull(Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -207,10 +208,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function reset()
     {
         $this->markTestIncomplete('This test has not been implemented yet.');
@@ -219,10 +220,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function raw()
     {
         $this->assertInstanceOf('Karla\Program\Identify', Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -232,10 +233,10 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function validProgram()
     {
         $this->assertTrue(Karla::perform(PATH_TO_IMAGEMAGICK)->identify()

@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Strip Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,11 +45,10 @@ class StripTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
-     * @covers Karla\Program\Convert::strip
      *
      * 
      */
+    #[Test]
     public function strip()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -63,9 +63,9 @@ class StripTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function stripTwice()
     {
         $this->expectException(BadMethodCallException::class);

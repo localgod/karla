@@ -3,7 +3,7 @@
 /**
  * Karla Imagemagick wrapper library test bootstrap file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @package  Karla
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>

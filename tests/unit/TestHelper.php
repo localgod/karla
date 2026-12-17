@@ -3,7 +3,7 @@
 /**
  * Test helper for handling platform and ImageMagick version differences
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
