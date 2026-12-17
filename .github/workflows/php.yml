@@ -37,7 +37,7 @@ jobs:
       run: composer validate --strict
 
     - name: 📦 Install dependencies
-      uses: ramsey/composer-install@v3
+      uses: ramsey/composer-install@v4
 
     - name: 🎨 Check coding standards
       run: composer run cs
@@ -117,7 +117,7 @@ jobs:
         if [ "${{ matrix.imagemagick }}" == "6" ]; then "$MAGICK_DIR/convert" -version; else "$MAGICK_DIR/magick" -version; fi
 
     - name: 📦 Install dependencies
-      uses: ramsey/composer-install@v3
+      uses: ramsey/composer-install@v4
       with:
         # The lock file has PHPUnit 13 (PHP >= 8.4.1); older PHP versions resolve the newest PHPUnit they support.
         dependency-versions: ${{ matrix.php-versions < 8.4 && 'highest' || 'locked' }}
