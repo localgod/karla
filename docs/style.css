@@ -278,13 +278,52 @@ pre {
   display: none;
 }
 
-/* Hero */
+/* Hero: always dark, over a darkened photo so the text stays readable in both themes */
 .hero {
+  --text: #f4f3f9;
+  --muted: #cfcddc;
+  --accent: #b9abff;
+  --accent-soft: rgb(185 171 255 / 0.18);
   padding: 4rem 0 3.5rem;
   background:
-    radial-gradient(60rem 30rem at 85% -10%, var(--accent-soft), transparent 70%),
-    var(--bg);
+    linear-gradient(rgb(13 12 20 / 0.8), rgb(13 12 20 / 0.8)),
+    url("images/hero-flowers.jpg") center / cover no-repeat,
+    #15141c;
+  color: var(--text);
 }
+
+@media (min-width: 900px) {
+  .hero {
+    background:
+      linear-gradient(90deg, rgb(13 12 20 / 0.9) 0%, rgb(13 12 20 / 0.74) 55%, rgb(13 12 20 / 0.5) 100%),
+      url("images/hero-flowers.jpg") center / cover no-repeat,
+      #15141c;
+  }
+}
+
+.hero .button {
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--text);
+}
+
+.hero .button:hover {
+  border-color: rgb(255 255 255 / 0.7);
+  color: var(--text);
+}
+
+.hero .button.primary {
+  border-color: #6d4aff;
+  background: #6d4aff;
+  color: #ffffff;
+}
+
+.hero .button.primary:hover {
+  border-color: #5a36f0;
+  background: #5a36f0;
+  color: #ffffff;
+}
+
 
 .hero-inner {
   display: grid;
@@ -362,6 +401,7 @@ pre {
 
 .hero-code pre {
   padding: 1.5rem;
+  border-color: rgb(255 255 255 / 0.12);
   background: var(--surface);
   box-shadow: var(--shadow);
   font-size: 0.925rem;
