@@ -51,12 +51,12 @@ class FlopTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function flop()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->flop()
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-flop '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-flop '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -69,7 +69,7 @@ class FlopTest extends PHPUnit\Framework\TestCase
     public function flopTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->flop()
             ->flop()

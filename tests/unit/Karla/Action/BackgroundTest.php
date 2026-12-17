@@ -51,12 +51,12 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function background()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->background('red')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-background red '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-background red '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -69,7 +69,7 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     public function backgroundTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->background('red')
             ->background('blue')
@@ -86,7 +86,7 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     public function backgroundWithInvalidColor()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->background('christmas')
             ->out('test-1920x1200.png')
@@ -102,12 +102,12 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function backgroundWithHexColor()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->background('#666666')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-background "#666666" '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-background "#666666" '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 }

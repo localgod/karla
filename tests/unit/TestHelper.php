@@ -75,10 +75,14 @@ class TestHelper
      * @param string $arguments Command arguments
      * 
      */
-    public static function buildExpectedCommand(string $path, string $command, string $arguments): string
-    {
+    public static function buildExpectedCommand(
+        string $path,
+        string $command,
+        string $arguments,
+        ?int $version = null
+    ): string {
         $isWindows = self::isWindows();
-        $version = self::getImageMagickVersion($path);
+        $version ??= self::getImageMagickVersion($path);
         
         if ($isWindows) {
             // Windows: direct path

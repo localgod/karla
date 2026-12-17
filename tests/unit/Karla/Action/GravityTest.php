@@ -51,7 +51,7 @@ class GravityTest extends PHPUnit\Framework\TestCase
     public function gravity()
     {
         $this->expectException(InvalidArgumentException::class);
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->gravity('Nowhere')
             ->out('test-1920x1200.png')

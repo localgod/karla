@@ -69,7 +69,8 @@ class Resample implements Action
         $query->notWith('resample', Query::ARGUMENT_TYPE_INPUT);
         $query->notWith('resize', Query::ARGUMENT_TYPE_INPUT);
 
-        $option = " -resample '" . $this->newWidth . "x" . $this->newHeight . "' ";
+        // Double quotes work in both sh and the Windows command shell; single quotes are literal on Windows
+        $option = ' -resample "' . $this->newWidth . 'x' . $this->newHeight . '" ';
         $query->setInputOption($option);
 
         return $query;

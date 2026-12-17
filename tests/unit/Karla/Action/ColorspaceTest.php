@@ -51,7 +51,7 @@ class ColorspaceTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function colorspace()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->colorspace('rgb')
             ->out('test-200x200.png')
@@ -69,7 +69,7 @@ class ColorspaceTest extends PHPUnit\Framework\TestCase
     public function colorspaceTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->colorspace('rgb')
             ->colorspace('rgb')
@@ -86,7 +86,7 @@ class ColorspaceTest extends PHPUnit\Framework\TestCase
     public function colorspaceInvalid()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->colorspace('brg')
             ->out('test-200x200.png')

@@ -124,29 +124,29 @@ class Resize implements Action
         $query->notWith('resize', Query::ARGUMENT_TYPE_INPUT);
         $query->notWith('resample', Query::ARGUMENT_TYPE_INPUT);
 
-        $option = " -resize ";
+        $geometry = "";
 
         if ($this->width != '') {
-            $option .= $this->width;
+            $geometry .= $this->width;
         }
 
         if ($this->height != '') {
-            $option .= "x" . $this->height;
+            $geometry .= "x" . $this->height;
         }
 
         if ($this->aspect == Resize::ASPECT_FILL) {
-            $option .= "^";
+            $geometry .= "^";
         }
 
         if ($this->dontScaleUp) {
-            $option .= "\>";
+            $geometry .= ">";
         }
 
         if (! $this->maintainAspectRatio) {
-            $option .= "!";
+            $geometry .= "!";
         }
-        $option .= " ";
-        $query->setInputOption($option);
+        // Double quotes keep ^, > and ! literal in both sh and the Windows command shell
+        $query->setInputOption(' -resize "' . $geometry . '" ');
 
         return $query;
     }

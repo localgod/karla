@@ -31,6 +31,21 @@ namespace Karla;
 class CommandBuilder
 {
     /**
+     * Settings that change how ImageMagick reads the input file, so they must
+     * precede it (e.g. the resolution a PDF is rasterised at).
+     *
+     * @var list<string>
+     */
+    private const READ_SETTINGS = ['-density', '-size'];
+
+    /**
+     * Settings used by later operators (e.g. the colour -rotate fills corners with).
+     *
+     * @var list<string>
+     */
+    private const IMAGE_SETTINGS = ['-background', '-bordercolor', '-gravity', '-quality'];
+
+    /**
      * Escaped input file path
      *
      * @var string
@@ -95,7 +110,22 @@ class CommandBuilder
     {
         $parts = [$this->getBaseCommand()];
 
-        $inOptions = $this->query->prepareOptions($this->query->getInputOptions());
+        $inputOptions = $this->query->getInputOptions();
+        $outputOptions = $this->query->getOutputOptions();
+
+        // ImageMagick 6's convert reads the input first and then applies all settings before any
+        // operator, wherever they appear. ImageMagick 7's magick processes arguments in order and
+        // fails with "no images found" on an operator before the input. Reproduce IM6 behaviour:
+        // read settings, input, image settings, then operators.
+        if ($this->isMagick7Convert()) {
+            $readSettings = $this->filterOptions($inputOptions, self::READ_SETTINGS);
+            $imageSettings = $this->filterOptions($inputOptions, self::IMAGE_SETTINGS);
+            $operators = array_diff_key($inputOptions, $readSettings, $imageSettings);
+            $inputOptions = $readSettings;
+            $outputOptions = [...$imageSettings, ...$operators, ...$outputOptions];
+        }
+
+        $inOptions = $this->query->prepareOptions($inputOptions);
         if ($inOptions !== '') {
             $parts[] = $inOptions;
         }
@@ -104,7 +134,7 @@ class CommandBuilder
             $parts[] = $this->inputFile;
         }
 
-        $outOptions = $this->query->prepareOptions($this->query->getOutputOptions());
+        $outOptions = $this->query->prepareOptions($outputOptions);
         if ($outOptions !== '') {
             $parts[] = $outOptions;
         }
@@ -114,6 +144,31 @@ class CommandBuilder
         }
 
         return implode(' ', $parts);
+    }
+
+    /**
+     * Return the options whose flag is one of the given flags, keeping their keys.
+     *
+     * @param array<string> $options
+     * @param list<string>       $flags
+     *
+     * @return array<string>
+     */
+    private function filterOptions(array $options, array $flags): array
+    {
+        return array_filter(
+            $options,
+            fn (string $option): bool => in_array(strtok(trim($option), ' '), $flags, true)
+        );
+    }
+
+    /**
+     * Whether this is a convert command run through ImageMagick 7's `magick`.
+     */
+    private function isMagick7Convert(): bool
+    {
+        return $this->imVersion !== null && $this->imVersion >= 7
+            && str_replace('.exe', '', $this->binary) === 'convert';
     }
 
     /**
