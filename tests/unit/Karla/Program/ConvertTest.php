@@ -277,12 +277,18 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function gravity()
     {
-        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->out('test-200x200.png')
             ->gravity('center')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-gravity center '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'), 6);
+        $input = TestHelper::escapePath($this->testDataPath.'/demo.jpg');
+        $output = escapeshellarg('./test-200x200.png');
+        // ImageMagick 7 processes arguments in order, so settings follow the input file
+        $arguments = TestHelper::getImageMagickVersion(PATH_TO_IMAGEMAGICK) >= 7
+            ? $input.' -gravity center '.$output
+            : '-gravity center '.$input.' '.$output;
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', $arguments);
         $this->assertEquals($expected, $actual);
     }
 
@@ -295,7 +301,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function gravityTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        $karla = (new Karla(PATH_TO_IMAGEMAGICK, null, 6));
+        $karla = new Karla(PATH_TO_IMAGEMAGICK);
         $karla->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->gravity('center')
