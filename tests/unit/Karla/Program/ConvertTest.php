@@ -351,7 +351,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function executeWithResultReturnsCommandResult()
     {
         $outputFile = sys_get_temp_dir() . '/karla-test-executeWithResult.jpg';
-        $result = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+        $result = (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath . '/demo.jpg')
             ->out($outputFile)
             ->executeWithResult();

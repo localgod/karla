@@ -51,12 +51,12 @@ class GravityTest extends PHPUnit\Framework\TestCase
     public function gravity()
     {
         $this->expectException(InvalidArgumentException::class);
-        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->gravity('Nowhere')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -density 72x72 '.escapeshellarg('./test-1920x1200.png'), 6);
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -density 72x72 '.escapeshellarg('./test-1920x1200.png'));
         $this->assertEquals($expected, $actual);
     }
 }

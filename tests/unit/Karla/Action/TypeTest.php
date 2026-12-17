@@ -51,12 +51,12 @@ class TypeTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function type()
     {
-        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->type('Grayscale')
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -type Grayscale '.escapeshellarg('./test-200x200.png'), 6);
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -type Grayscale '.escapeshellarg('./test-200x200.png'));
         $this->assertEquals($expected, $actual);
     }
 
@@ -69,7 +69,7 @@ class TypeTest extends PHPUnit\Framework\TestCase
     public function typeTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->type('Grayscale')
             ->type('Grayscale')
@@ -86,7 +86,7 @@ class TypeTest extends PHPUnit\Framework\TestCase
     public function typeUnsupported()
     {
         $this->expectException(InvalidArgumentException::class);
-        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->type('Christmas')
             ->out('test-200x200.png')
