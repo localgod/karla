@@ -51,12 +51,12 @@ class ColorspaceTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function colorspace()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->colorspace('rgb')
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -colorspace rgb '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -colorspace rgb '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -69,7 +69,7 @@ class ColorspaceTest extends PHPUnit\Framework\TestCase
     public function colorspaceTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->colorspace('rgb')
             ->colorspace('rgb')
@@ -86,7 +86,7 @@ class ColorspaceTest extends PHPUnit\Framework\TestCase
     public function colorspaceInvalid()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->colorspace('brg')
             ->out('test-200x200.png')

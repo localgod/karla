@@ -51,12 +51,12 @@ class SepiaTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function sepia()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->sepia()
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -sepia-tone 80% '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -sepia-tone 80% '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -69,7 +69,7 @@ class SepiaTest extends PHPUnit\Framework\TestCase
     public function sepiaTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->sepia()
             ->sepia()
@@ -86,7 +86,7 @@ class SepiaTest extends PHPUnit\Framework\TestCase
     public function sepiaInvalidThresholdNumber()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->sepia(120)
             ->out('test-200x200.png')

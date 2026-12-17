@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- With ImageMagick 7, most `convert` operations (resize, crop, flip, flop, rotate, polaroid, strip, flatten, `raw()` and
+  more) failed with "no images found", because their options were placed before the input file. Options now follow the
+  input file on ImageMagick 7, with settings such as `-background` ahead of the operations that use them, as ImageMagick
+  6 applies them. ImageMagick 6 commands are unchanged.
+
 ### Changed
 - Requires PHP 8.2 or later. The previous `^8.0` constraint was incorrect: the library already used PHP 8.1 syntax.
 - Tested on PHP 8.2 to 8.6.

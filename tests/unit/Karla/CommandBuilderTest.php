@@ -169,6 +169,68 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test — IM7 only applies operators to images already read, so they must follow the input file.
+     *
+     */
+    #[Test]
+    public function buildConvertIM7MovesOperatorsAfterInput(): void
+    {
+        $query = $this->makeQuery([' -flip', ' -resize 100x100\>'], ['-quality 85']);
+        $builder = new CommandBuilder($query, $this->binPath, 'convert', 7);
+        $inputFile  = escapeshellarg('/tmp/input.jpg');
+        $outputFile = escapeshellarg('/tmp/output.png');
+
+        $command = $builder->setInput($inputFile)->setOutput($outputFile)->build();
+
+        $this->assertEquals(
+            $this->exe(Platform::getBinary('magick')) . ' ' . $inputFile . ' -flip  -resize 100x100\> -quality 85 ' . $outputFile,
+            $command
+        );
+    }
+
+    /**
+     * Test — IM7 keeps read settings before the input, and puts image settings before operators,
+     * as IM6 applies them regardless of position (e.g. the colour -rotate fills corners with).
+     *
+     */
+    #[Test]
+    public function buildConvertIM7OrdersSettingsBeforeOperators(): void
+    {
+        $query = $this->makeQuery([' -rotate "-45"', ' -background gray', ' -density 300x300', ' -size 10x10 ']);
+        $builder = new CommandBuilder($query, $this->binPath, 'convert', 7);
+        $inputFile  = escapeshellarg('/tmp/input.pdf');
+        $outputFile = escapeshellarg('/tmp/output.png');
+
+        $command = $builder->setInput($inputFile)->setOutput($outputFile)->build();
+
+        $this->assertEquals(
+            $this->exe(Platform::getBinary('magick')) . ' -density 300x300  -size 10x10 ' . $inputFile
+                . ' -background gray  -rotate "-45" ' . $outputFile,
+            $command
+        );
+    }
+
+    /**
+     * Test — IM6 keeps every input option before the input file.
+     *
+     */
+    #[Test]
+    public function buildConvertIM6KeepsOperatorsBeforeInput(): void
+    {
+        $query = $this->makeQuery([' -rotate "-45"', ' -background gray']);
+        $builder = new CommandBuilder($query, $this->binPath, 'convert', 6);
+        $inputFile  = escapeshellarg('/tmp/input.jpg');
+        $outputFile = escapeshellarg('/tmp/output.png');
+
+        $command = $builder->setInput($inputFile)->setOutput($outputFile)->build();
+
+        $this->assertEquals(
+            $this->exe('convert') . ' -rotate "-45"  -background gray ' . $inputFile . ' ' . $outputFile,
+            $command
+        );
+    }
+
+    /**
      * Test — IM7 identify uses "magick identify".
      *
      */

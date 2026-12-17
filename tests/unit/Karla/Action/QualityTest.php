@@ -51,12 +51,12 @@ class QualityTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function quality()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->quality(80)
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-quality 80 '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-quality 80 '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -69,7 +69,7 @@ class QualityTest extends PHPUnit\Framework\TestCase
     public function qualityTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->quality(80)
             ->quality(80)
@@ -86,7 +86,7 @@ class QualityTest extends PHPUnit\Framework\TestCase
     public function qualityUnSupportedFormat()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->quality(80, 'pdf')
             ->out('test-200x200.png')
@@ -102,7 +102,7 @@ class QualityTest extends PHPUnit\Framework\TestCase
     public function qualityNotAValidQuality()
     {
         $this->expectException(RangeException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->quality(102)
             ->out('test-200x200.png')

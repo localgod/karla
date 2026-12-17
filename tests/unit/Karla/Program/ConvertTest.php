@@ -50,7 +50,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function invalidInputfile()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo2.jpg')
             ->getCommand();
     }
@@ -64,7 +64,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function inputfileWithoutOutputfile()
     {
         $this->expectException(RuntimeException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->getCommand();
     }
@@ -78,7 +78,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function outputfileWithoutInputfile()
     {
         $this->expectException(RuntimeException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->out('test-1920x1200.png')
             ->getCommand();
     }
@@ -92,7 +92,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function invalidOutputfile()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->out('/nowhere/test-1920x1200.png')
             ->getCommand();
     }
@@ -106,11 +106,11 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function inputfileAndOutputfile()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -123,12 +123,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function removeProfile()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->removeProfile('iptc')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' +profile iptc '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' +profile iptc '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -141,12 +141,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function density()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->density()
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -density 72x72 '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -density 72x72 '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -159,7 +159,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function densityWithResample()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->resample(200, 200, 72, 72)
             ->density()
@@ -176,12 +176,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function profile()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->profile($this->testDataPath.'/sRGB_Color_Space_Profile.icm')
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').' '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').' '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -194,7 +194,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function profileWithInvalidPath()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->profile($this->testDataPath.'/RGB_Color_Space_Profile.icm')
             ->out('test-200x200.png')
@@ -210,12 +210,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function changeProfile()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->changeProfile($this->testDataPath.'/sRGB_Color_Space_Profile.icm', $this->testDataPath.'/sRGB_Color_Space_Profile.icm')
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').'   -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').' '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').'   -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').' '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -228,7 +228,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function changeProfileTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->changeProfile($this->testDataPath.'/sRGB_Color_Space_Profile.icm', $this->testDataPath.'/sRGB_Color_Space_Profile.icm')
             ->changeProfile($this->testDataPath.'/sRGB_Color_Space_Profile.icm', $this->testDataPath.'/_data/sRGB_Color_Space_Profile.icm')
@@ -245,7 +245,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function changeProfileInvalidNewProfile()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->changeProfile($this->testDataPath.'/sRGB_Color_Space_Profile.icm', $this->testDataPath.'/RGB_Color_Space_Profile.icm')
             ->out('test-200x200.png')
@@ -261,7 +261,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function changeProfileInvalidOldProfile()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->changeProfile($this->testDataPath.'/RGB_Color_Space_Profile.icm', $this->testDataPath.'/sRGB_Color_Space_Profile.icm')
             ->out('test-200x200.png')
@@ -277,12 +277,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function gravity()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->out('test-200x200.png')
             ->gravity('center')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-gravity center '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-gravity center '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -295,7 +295,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function gravityTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        $karla = Karla::perform(PATH_TO_IMAGEMAGICK);
+        $karla = (new Karla(PATH_TO_IMAGEMAGICK, null, 6));
         $karla->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->gravity('center')
@@ -312,7 +312,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function __clone()
     {
         $this->expectException(BadMethodCallException::class);
-        $object = clone Karla::perform(PATH_TO_IMAGEMAGICK)->convert();
+        $object = clone (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert();
     }
 
     /**
@@ -324,7 +324,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function getCommand()
     {
-        $command = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $command = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->out('test-1920x1200.png')
             ->getCommand();
@@ -351,7 +351,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function executeWithResultReturnsCommandResult()
     {
         $outputFile = sys_get_temp_dir() . '/karla-test-executeWithResult.jpg';
-        $result = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $result = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath . '/demo.jpg')
             ->out($outputFile)
             ->executeWithResult();
@@ -371,7 +371,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function raw()
     {
-        $this->assertInstanceOf('Karla\Program\Convert', Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $this->assertInstanceOf('Karla\Program\Convert', (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->raw(''));
     }
 
@@ -384,9 +384,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function validProgram()
     {
-        $this->assertTrue(Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $this->assertTrue((new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->validProgram('convert'));
-        $this->assertFalse(Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $this->assertFalse((new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->validProgram('git'));
     }
 
@@ -399,12 +399,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function rotate()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->rotate(- 45, 'gray')
             ->out('test-200x200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-rotate "-45"  -background gray '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', '-rotate "-45"  -background gray '.TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-200x200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -418,7 +418,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function rotateTwice()
     {
         $this->expectException(BadMethodCallException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->rotate(- 45, 'gray')
             ->rotate(- 45, 'gray')
@@ -443,11 +443,11 @@ class ConvertTest extends PHPUnit\Framework\TestCase
         copy($this->testDataPath . '/demo.jpg', $tempFile);
 
         try {
-            $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+            $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
                 ->in($tempFile)
                 ->out('test-output.png')
                 ->getCommand();
-            $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($tempFile).' '.escapeshellarg('./test-output.png'));
+            $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($tempFile).' '.escapeshellarg('./test-output.png'), 6);
             $this->assertEquals($expected, $actual);
             $this->assertStringContainsString(TestHelper::escapePath($tempFile), $actual);
         } finally {
@@ -475,12 +475,12 @@ class ConvertTest extends PHPUnit\Framework\TestCase
         }
 
         try {
-            $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+            $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
                 ->in($this->testDataPath . '/demo.jpg')
                 ->out($tempOutputDir . '/output file.png')
                 ->getCommand();
             $expectedOutputPath = $tempOutputDir . '/output file.png';
-            $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg($expectedOutputPath));
+            $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg($expectedOutputPath), 6);
             $this->assertEquals($expected, $actual);
             $this->assertStringContainsString(escapeshellarg($expectedOutputPath), $actual);
         } finally {
@@ -497,11 +497,11 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function inputMethodWorksLikeIn()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->input($this->testDataPath.'/demo.jpg')
             ->output('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 
@@ -513,7 +513,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function inputMethodThrowsOnInvalidFile()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->input($this->testDataPath.'/nonexistent.jpg')
             ->getCommand();
     }
@@ -526,7 +526,7 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     public function outputMethodThrowsOnInvalidPath()
     {
         $this->expectException(InvalidArgumentException::class);
-        Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->output('/nowhere/test-1920x1200.png')
             ->getCommand();
     }
@@ -538,11 +538,11 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function inputAndOutputCanMixWithInAndOut()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->input($this->testDataPath.'/demo.jpg')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
 }

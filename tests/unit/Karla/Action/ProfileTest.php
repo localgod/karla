@@ -51,12 +51,12 @@ class ProfileTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function profile()
     {
-        $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
             ->in($this->testDataPath.'/demo.jpg')
             ->profile($this->testDataPath.'/sRGB_Color_Space_Profile.icm')
             ->out('test-1920x1200.png')
             ->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').' '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile '.TestHelper::escapePath($this->testDataPath.'/sRGB_Color_Space_Profile.icm').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
     
@@ -69,12 +69,12 @@ class ProfileTest extends PHPUnit\Framework\TestCase
     #[Test]
     public function profileWithBuildinProfile()
     {
-    	$actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+    	$actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
     	->in($this->testDataPath.'/demo.jpg')
     	->profile('','sRGB.icc')
     	->out('test-1920x1200.png')
     	->getCommand();
-        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile sRGB.icc '.escapeshellarg('./test-1920x1200.png'));
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -profile sRGB.icc '.escapeshellarg('./test-1920x1200.png'), 6);
     	$this->assertEquals($expected, $actual);
     }
     
@@ -87,7 +87,7 @@ class ProfileTest extends PHPUnit\Framework\TestCase
     public function profileWithBothPathAndProfilenameAsArgument()
     {
         $this->expectException(LogicException::class);
-    	Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
+    	(new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
     	->in($this->testDataPath.'/demo.jpg')
     	->profile('tests/_data/sRGB_Color_Space_Profile.icm','sRGB.icc')
     	->out('test-200x200.png')
