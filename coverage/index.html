@@ -2,464 +2,248 @@
 <html lang="en">
  <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Code Coverage for /home/runner/work/karla/karla/src/Karla</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="_css/bootstrap.min.css?v=10.1.16" rel="stylesheet" type="text/css">
-  <link href="_css/octicons.css?v=10.1.16" rel="stylesheet" type="text/css">
-  <link href="_css/style.css?v=10.1.16" rel="stylesheet" type="text/css">
-  <link href="_css/custom.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="_css/style.css?v=14.6.3">
+  <link rel="stylesheet" href="_css/custom.css">
  </head>
  <body>
-  <header>
-   <div class="container-fluid">
-    <div class="row">
-     <div class="col-md-12">
-      <nav aria-label="breadcrumb">
-       <ol class="breadcrumb">
-         <li class="breadcrumb-item active">/home/runner/work/karla/karla/src/Karla</li>
-         <li class="breadcrumb-item">(<a href="dashboard.html">Dashboard</a>)</li>
-
-       </ol>
-      </nav>
-     </div>
+  <header class="masthead">
+   <nav aria-label="Breadcrumb">
+    <ol class="breadcrumbs">
+     <li class="current">/home/runner/work/karla/karla/src/Karla</li>
+     <li class="secondary"><a href="dashboard.html">Dashboard</a></li>
+    </ol>
+   </nav>
+   <ul class="tabs">
+    <li><a href="index.html" aria-current="page">Files</a></li>
+    <li><a href="_classes/index.html">Classes</a></li>
+   </ul>
+  </header>
+  <main>
+   <div class="summary" data-coverage="{&quot;linesTotal&quot;:735,&quot;linesAll&quot;:655,&quot;methodsTotal&quot;:153,&quot;methodsAll&quot;:123,&quot;classesTotal&quot;:34,&quot;classesAll&quot;:25,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+    <div class="metric" data-metric="lines-card" data-level="warning">
+     <span class="metric-name">Lines</span>
+     <span class="metric-percentage" data-metric="lines-percent" data-level="warning">89.11%</span>
+     <span class="metric-bar" data-metric="lines-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 89.11%"></span></span></span>
+     <span class="metric-count" data-metric="lines-number" data-level="warning">655 / 735</span>
+    </div>
+    <div class="metric" data-metric="methods-card" data-level="warning">
+     <span class="metric-name">Functions and Methods</span>
+     <span class="metric-percentage" data-metric="methods-percent" data-level="warning">80.39%</span>
+     <span class="metric-bar" data-metric="methods-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 80.39%"></span></span></span>
+     <span class="metric-count" data-metric="methods-number" data-level="warning">123 / 153</span>
+    </div>
+    <div class="metric" data-metric="classes-card" data-level="warning">
+     <span class="metric-name">Classes and Traits</span>
+     <span class="metric-percentage" data-metric="classes-percent" data-level="warning">73.52%</span>
+     <span class="metric-bar" data-metric="classes-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 73.52%"></span></span></span>
+     <span class="metric-count" data-metric="classes-number" data-level="warning">25 / 34</span>
     </div>
    </div>
-  </header>
-  <div class="container-fluid">
-   <div class="table-responsive">
-    <table class="table table-bordered">
+   <div class="table-scroll">
+    <table class="coverage">
      <thead>
       <tr>
-       <td>&nbsp;</td>
-       <td colspan="9"><div align="center"><strong>Code Coverage</strong></div></td>
-      </tr>
-      <tr>
-       <td>&nbsp;</td>
-       <td colspan="3"><div align="center"><strong>Lines</strong></div></td>
-       <td colspan="3"><div align="center"><strong>Functions and Methods</strong></div></td>
-       <td colspan="3"><div align="center"><strong>Classes and Traits</strong></div></td>
+       <th scope="col" class="name">Name</th>
+       <th scope="colgroup" colspan="3">Lines</th>
+       <th scope="colgroup" colspan="3">Functions and Methods</th>
+       <th scope="colgroup" colspan="3">Classes and Traits</th>
       </tr>
      </thead>
      <tbody>
-      <tr>
-       <td class="warning">Total</td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="88.98" aria-valuemin="0" aria-valuemax="100" style="width: 88.98%">
-           <span class="sr-only">88.98% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">88.98%</div></td>
-       <td class="warning small"><div align="right">654&nbsp;/&nbsp;735</div></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="80.39" aria-valuemin="0" aria-valuemax="100" style="width: 80.39%">
-           <span class="sr-only">80.39% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">80.39%</div></td>
-       <td class="warning small"><div align="right">123&nbsp;/&nbsp;153</div></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="73.53" aria-valuemin="0" aria-valuemax="100" style="width: 73.53%">
-           <span class="sr-only">73.53% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">73.53%</div></td>
-       <td class="warning small"><div align="right">25&nbsp;/&nbsp;34</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:165,&quot;linesAll&quot;:159,&quot;methodsTotal&quot;:36,&quot;methodsAll&quot;:33,&quot;classesTotal&quot;:20,&quot;classesAll&quot;:18,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-directory" aria-hidden="true"></span><a href="Action/index.html">Action</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 96.36%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">96.36%</td>
+       <td class="count" data-metric="lines-number" data-level="success">159 / 165</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 91.66%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">91.66%</td>
+       <td class="count" data-metric="methods-number" data-level="success">33 / 36</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 90.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">90.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">18 / 20</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-directory.svg" class="octicon" /><a href="Action/index.html">Action</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="95.76" aria-valuemin="0" aria-valuemax="100" style="width: 95.76%">
-           <span class="sr-only">95.76% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">95.76%</div></td>
-       <td class="success small"><div align="right">158&nbsp;/&nbsp;165</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="91.67" aria-valuemin="0" aria-valuemax="100" style="width: 91.67%">
-           <span class="sr-only">91.67% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">91.67%</div></td>
-       <td class="success small"><div align="right">33&nbsp;/&nbsp;36</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="90.00" aria-valuemin="0" aria-valuemax="100" style="width: 90.00%">
-           <span class="sr-only">90.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">90.00%</div></td>
-       <td class="success small"><div align="right">18&nbsp;/&nbsp;20</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:31,&quot;linesAll&quot;:30,&quot;methodsTotal&quot;:7,&quot;methodsAll&quot;:6,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="Cache/File.php.html">Cache/File.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 96.77%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">96.77%</td>
+       <td class="count" data-metric="lines-number" data-level="success">30 / 31</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 85.71%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="warning">85.71%</td>
+       <td class="count" data-metric="methods-number" data-level="warning">6 / 7</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 0.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="danger">0.00%</td>
+       <td class="count" data-metric="classes-number" data-level="danger">0 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-directory.svg" class="octicon" /><a href="Cache/index.html">Cache</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="96.77" aria-valuemin="0" aria-valuemax="100" style="width: 96.77%">
-           <span class="sr-only">96.77% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">96.77%</div></td>
-       <td class="success small"><div align="right">30&nbsp;/&nbsp;31</div></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="85.71" aria-valuemin="0" aria-valuemax="100" style="width: 85.71%">
-           <span class="sr-only">85.71% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">85.71%</div></td>
-       <td class="warning small"><div align="right">6&nbsp;/&nbsp;7</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="0.00" aria-valuemin="0" aria-valuemax="100" style="width: 0.00%">
-           <span class="sr-only">0.00% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">0.00%</div></td>
-       <td class="danger small"><div align="right">0&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:228,&quot;linesAll&quot;:196,&quot;methodsTotal&quot;:49,&quot;methodsAll&quot;:38,&quot;classesTotal&quot;:4,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="warning"><span class="icon icon-directory" aria-hidden="true"></span><a href="Program/index.html">Program</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 85.96%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="warning">85.96%</td>
+       <td class="count" data-metric="lines-number" data-level="warning">196 / 228</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 77.55%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="warning">77.55%</td>
+       <td class="count" data-metric="methods-number" data-level="warning">38 / 49</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 25.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="danger">25.00%</td>
+       <td class="count" data-metric="classes-number" data-level="danger">1 / 4</td>
       </tr>
-
-      <tr>
-       <td class="warning"><img src="_icons/file-directory.svg" class="octicon" /><a href="Program/index.html">Program</a></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="85.96" aria-valuemin="0" aria-valuemax="100" style="width: 85.96%">
-           <span class="sr-only">85.96% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">85.96%</div></td>
-       <td class="warning small"><div align="right">196&nbsp;/&nbsp;228</div></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="77.55" aria-valuemin="0" aria-valuemax="100" style="width: 77.55%">
-           <span class="sr-only">77.55% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">77.55%</div></td>
-       <td class="warning small"><div align="right">38&nbsp;/&nbsp;49</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="25.00" aria-valuemin="0" aria-valuemax="100" style="width: 25.00%">
-           <span class="sr-only">25.00% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">25.00%</div></td>
-       <td class="danger small"><div align="right">1&nbsp;/&nbsp;4</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:0,&quot;linesAll&quot;:0,&quot;methodsTotal&quot;:0,&quot;methodsAll&quot;:0,&quot;classesTotal&quot;:0,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level=""><span class="icon icon-file" aria-hidden="true"></span><a href="Action.php.html">Action.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level=""></td>
+       <td class="percentage" data-metric="lines-percent" data-level="">n/a</td>
+       <td class="count" data-metric="lines-number" data-level="">0 / 0</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level=""></td>
+       <td class="percentage" data-metric="methods-percent" data-level="">n/a</td>
+       <td class="count" data-metric="methods-number" data-level="">0 / 0</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level=""></td>
+       <td class="percentage" data-metric="classes-percent" data-level="">n/a</td>
+       <td class="count" data-metric="classes-number" data-level="">0 / 0</td>
       </tr>
-
-      <tr>
-       <td class=""><img src="_icons/file-code.svg" class="octicon" /><a href="Action.php.html">Action.php</a></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:0,&quot;linesAll&quot;:0,&quot;methodsTotal&quot;:0,&quot;methodsAll&quot;:0,&quot;classesTotal&quot;:0,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level=""><span class="icon icon-file" aria-hidden="true"></span><a href="Cache.php.html">Cache.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level=""></td>
+       <td class="percentage" data-metric="lines-percent" data-level="">n/a</td>
+       <td class="count" data-metric="lines-number" data-level="">0 / 0</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level=""></td>
+       <td class="percentage" data-metric="methods-percent" data-level="">n/a</td>
+       <td class="count" data-metric="methods-number" data-level="">0 / 0</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level=""></td>
+       <td class="percentage" data-metric="classes-percent" data-level="">n/a</td>
+       <td class="count" data-metric="classes-number" data-level="">0 / 0</td>
       </tr>
-
-      <tr>
-       <td class=""><img src="_icons/file-code.svg" class="octicon" /><a href="Cache.php.html">Cache.php</a></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:8,&quot;linesAll&quot;:8,&quot;methodsTotal&quot;:3,&quot;methodsAll&quot;:3,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="Color.php.html">Color.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="lines-number" data-level="success">8 / 8</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="methods-number" data-level="success">3 / 3</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">1 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-code.svg" class="octicon" /><a href="Color.php.html">Color.php</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">8&nbsp;/&nbsp;8</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">3&nbsp;/&nbsp;3</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">1&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:25,&quot;linesAll&quot;:25,&quot;methodsTotal&quot;:5,&quot;methodsAll&quot;:5,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="CommandBuilder.php.html">CommandBuilder.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="lines-number" data-level="success">25 / 25</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="methods-number" data-level="success">5 / 5</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">1 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-code.svg" class="octicon" /><a href="CommandBuilder.php.html">CommandBuilder.php</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">25&nbsp;/&nbsp;25</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">5&nbsp;/&nbsp;5</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">1&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:7,&quot;linesAll&quot;:7,&quot;methodsTotal&quot;:3,&quot;methodsAll&quot;:3,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="CommandResult.php.html">CommandResult.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="lines-number" data-level="success">7 / 7</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="methods-number" data-level="success">3 / 3</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">1 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-code.svg" class="octicon" /><a href="CommandResult.php.html">CommandResult.php</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">7&nbsp;/&nbsp;7</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">3&nbsp;/&nbsp;3</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">1&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:48,&quot;linesAll&quot;:37,&quot;methodsTotal&quot;:7,&quot;methodsAll&quot;:3,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="warning"><span class="icon icon-file" aria-hidden="true"></span><a href="Karla.php.html">Karla.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 77.08%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="warning">77.08%</td>
+       <td class="count" data-metric="lines-number" data-level="warning">37 / 48</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 42.85%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="danger">42.85%</td>
+       <td class="count" data-metric="methods-number" data-level="danger">3 / 7</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 0.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="danger">0.00%</td>
+       <td class="count" data-metric="classes-number" data-level="danger">0 / 1</td>
       </tr>
-
-      <tr>
-       <td class="warning"><img src="_icons/file-code.svg" class="octicon" /><a href="Karla.php.html">Karla.php</a></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="77.08" aria-valuemin="0" aria-valuemax="100" style="width: 77.08%">
-           <span class="sr-only">77.08% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">77.08%</div></td>
-       <td class="warning small"><div align="right">37&nbsp;/&nbsp;48</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="42.86" aria-valuemin="0" aria-valuemax="100" style="width: 42.86%">
-           <span class="sr-only">42.86% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">42.86%</div></td>
-       <td class="danger small"><div align="right">3&nbsp;/&nbsp;7</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="0.00" aria-valuemin="0" aria-valuemax="100" style="width: 0.00%">
-           <span class="sr-only">0.00% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">0.00%</div></td>
-       <td class="danger small"><div align="right">0&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:106,&quot;linesAll&quot;:91,&quot;methodsTotal&quot;:23,&quot;methodsAll&quot;:18,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="warning"><span class="icon icon-file" aria-hidden="true"></span><a href="MetaData.php.html">MetaData.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 85.84%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="warning">85.84%</td>
+       <td class="count" data-metric="lines-number" data-level="warning">91 / 106</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 78.26%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="warning">78.26%</td>
+       <td class="count" data-metric="methods-number" data-level="warning">18 / 23</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 0.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="danger">0.00%</td>
+       <td class="count" data-metric="classes-number" data-level="danger">0 / 1</td>
       </tr>
-
-      <tr>
-       <td class="warning"><img src="_icons/file-code.svg" class="octicon" /><a href="MetaData.php.html">MetaData.php</a></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="85.85" aria-valuemin="0" aria-valuemax="100" style="width: 85.85%">
-           <span class="sr-only">85.85% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">85.85%</div></td>
-       <td class="warning small"><div align="right">91&nbsp;/&nbsp;106</div></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="78.26" aria-valuemin="0" aria-valuemax="100" style="width: 78.26%">
-           <span class="sr-only">78.26% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">78.26%</div></td>
-       <td class="warning small"><div align="right">18&nbsp;/&nbsp;23</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="0.00" aria-valuemin="0" aria-valuemax="100" style="width: 0.00%">
-           <span class="sr-only">0.00% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">0.00%</div></td>
-       <td class="danger small"><div align="right">0&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:10,&quot;linesAll&quot;:10,&quot;methodsTotal&quot;:2,&quot;methodsAll&quot;:2,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="PathValidator.php.html">PathValidator.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="lines-number" data-level="success">10 / 10</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="methods-number" data-level="success">2 / 2</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">1 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-code.svg" class="octicon" /><a href="PathValidator.php.html">PathValidator.php</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">10&nbsp;/&nbsp;10</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">2&nbsp;/&nbsp;2</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">1&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:3,&quot;linesAll&quot;:3,&quot;methodsTotal&quot;:3,&quot;methodsAll&quot;:3,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="Platform.php.html">Platform.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="lines-number" data-level="success">3 / 3</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="methods-number" data-level="success">3 / 3</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">1 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-code.svg" class="octicon" /><a href="Platform.php.html">Platform.php</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">3&nbsp;/&nbsp;3</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">3&nbsp;/&nbsp;3</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">1&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:0,&quot;linesAll&quot;:0,&quot;methodsTotal&quot;:0,&quot;methodsAll&quot;:0,&quot;classesTotal&quot;:0,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level=""><span class="icon icon-file" aria-hidden="true"></span><a href="Program.php.html">Program.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level=""></td>
+       <td class="percentage" data-metric="lines-percent" data-level="">n/a</td>
+       <td class="count" data-metric="lines-number" data-level="">0 / 0</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level=""></td>
+       <td class="percentage" data-metric="methods-percent" data-level="">n/a</td>
+       <td class="count" data-metric="methods-number" data-level="">0 / 0</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level=""></td>
+       <td class="percentage" data-metric="classes-percent" data-level="">n/a</td>
+       <td class="count" data-metric="classes-number" data-level="">0 / 0</td>
       </tr>
-
-      <tr>
-       <td class=""><img src="_icons/file-code.svg" class="octicon" /><a href="Program.php.html">Program.php</a></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
-       <td class=" big"></td>
-       <td class=" small"><div align="right">n/a</div></td>
-       <td class=" small"><div align="right">0&nbsp;/&nbsp;0</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:27,&quot;linesAll&quot;:27,&quot;methodsTotal&quot;:8,&quot;methodsAll&quot;:8,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:1,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="success"><span class="icon icon-file" aria-hidden="true"></span><a href="Query.php.html">Query.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="lines-number" data-level="success">27 / 27</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="methods-number" data-level="success">8 / 8</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="success"><span class="bar" aria-hidden="true"><span style="width: 100.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="success">100.00%</td>
+       <td class="count" data-metric="classes-number" data-level="success">1 / 1</td>
       </tr>
-
-      <tr>
-       <td class="success"><img src="_icons/file-code.svg" class="octicon" /><a href="Query.php.html">Query.php</a></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">27&nbsp;/&nbsp;27</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">8&nbsp;/&nbsp;8</div></td>
-       <td class="success big">       <div class="progress">
-         <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100" style="width: 100.00%">
-           <span class="sr-only">100.00% covered (success)</span>
-         </div>
-       </div>
-</td>
-       <td class="success small"><div align="right">100.00%</div></td>
-       <td class="success small"><div align="right">1&nbsp;/&nbsp;1</div></td>
+      <tr data-coverage="{&quot;linesTotal&quot;:77,&quot;linesAll&quot;:62,&quot;methodsTotal&quot;:7,&quot;methodsAll&quot;:1,&quot;classesTotal&quot;:1,&quot;classesAll&quot;:0,&quot;linesSmall&quot;:0,&quot;methodsSmall&quot;:0,&quot;classesSmall&quot;:0,&quot;linesMedium&quot;:0,&quot;methodsMedium&quot;:0,&quot;classesMedium&quot;:0,&quot;linesLarge&quot;:0,&quot;methodsLarge&quot;:0,&quot;classesLarge&quot;:0,&quot;linesSM&quot;:0,&quot;methodsSM&quot;:0,&quot;classesSM&quot;:0,&quot;linesSL&quot;:0,&quot;methodsSL&quot;:0,&quot;classesSL&quot;:0,&quot;linesML&quot;:0,&quot;methodsML&quot;:0,&quot;classesML&quot;:0,&quot;linesSML&quot;:0,&quot;methodsSML&quot;:0,&quot;classesSML&quot;:0}">
+       <th scope="row" class="name" data-metric="lines-name" data-level="warning"><span class="icon icon-file" aria-hidden="true"></span><a href="Support.php.html">Support.php</a></th>
+       <td class="bar-cell" data-metric="lines-bar" data-level="warning"><span class="bar" aria-hidden="true"><span style="width: 80.51%"></span></span></td>
+       <td class="percentage" data-metric="lines-percent" data-level="warning">80.51%</td>
+       <td class="count" data-metric="lines-number" data-level="warning">62 / 77</td>
+       <td class="bar-cell" data-metric="methods-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 14.28%"></span></span></td>
+       <td class="percentage" data-metric="methods-percent" data-level="danger">14.28%</td>
+       <td class="count" data-metric="methods-number" data-level="danger">1 / 7</td>
+       <td class="bar-cell" data-metric="classes-bar" data-level="danger"><span class="bar" aria-hidden="true"><span style="width: 0.00%"></span></span></td>
+       <td class="percentage" data-metric="classes-percent" data-level="danger">0.00%</td>
+       <td class="count" data-metric="classes-number" data-level="danger">0 / 1</td>
       </tr>
-
-      <tr>
-       <td class="warning"><img src="_icons/file-code.svg" class="octicon" /><a href="Support.php.html">Support.php</a></td>
-       <td class="warning big">       <div class="progress">
-         <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="80.52" aria-valuemin="0" aria-valuemax="100" style="width: 80.52%">
-           <span class="sr-only">80.52% covered (warning)</span>
-         </div>
-       </div>
-</td>
-       <td class="warning small"><div align="right">80.52%</div></td>
-       <td class="warning small"><div align="right">62&nbsp;/&nbsp;77</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="14.29" aria-valuemin="0" aria-valuemax="100" style="width: 14.29%">
-           <span class="sr-only">14.29% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">14.29%</div></td>
-       <td class="danger small"><div align="right">1&nbsp;/&nbsp;7</div></td>
-       <td class="danger big">       <div class="progress">
-         <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="0.00" aria-valuemin="0" aria-valuemax="100" style="width: 0.00%">
-           <span class="sr-only">0.00% covered (danger)</span>
-         </div>
-       </div>
-</td>
-       <td class="danger small"><div align="right">0.00%</div></td>
-       <td class="danger small"><div align="right">0&nbsp;/&nbsp;1</div></td>
-      </tr>
-
-
      </tbody>
     </table>
    </div>
-   <footer>
-    <hr/>
-    <h4>Legend</h4>
-    <p>
-     <span class="danger"><strong>Low</strong>: 0% to 50%</span>
-     <span class="warning"><strong>Medium</strong>: 50% to 90%</span>
-     <span class="success"><strong>High</strong>: 90% to 100%</span>
-    </p>
-    <p>
-     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 10.1.16</a> using <a href="https://www.php.net/" target="_top">PHP 8.4.28</a> and <a href="https://phpunit.de/">PHPUnit 10.5.60</a> at Tue Dec 15 13:52:06 UTC 2026.</small>
-    </p>
-   </footer>
-  </div>
+  </main>
+  <footer>
+   <ul class="legend">
+    <li class="danger"><strong>Low</strong>: 0% to 50%</li>
+    <li class="warning"><strong>Medium</strong>: 50% to 90%</li>
+    <li class="success"><strong>High</strong>: 90% to 100%</li>
+   </ul>
+   <p class="credits">Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 14.6.3</a> using <a href="https://www.php.net/" target="_top">PHP 8.6.0</a> and <a href="https://phpunit.de/">PHPUnit 13.5.4</a> at Thu Dec 17 14:14:07 UTC 2026.</p>
+  </footer>
+  <script src="_js/coverage-table.js?v=14.6.3" defer></script>
  </body>
 </html>

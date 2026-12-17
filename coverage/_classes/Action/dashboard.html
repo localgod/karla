@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard for Karla\Action</title>
+  <link rel="stylesheet" href="../../_css/style.css?v=14.6.3">
+  <link rel="stylesheet" href="../../_css/custom.css">
+ </head>
+ <body>
+  <header class="masthead">
+   <nav aria-label="Breadcrumb">
+    <ol class="breadcrumbs">
+     <li><a href="../index.html">Karla</a></li>
+     <li><a href="index.html">Action</a></li>
+     <li class="current">Dashboard</li>
+    </ol>
+   </nav>
+   <ul class="tabs">
+    <li><a href="../../dashboard.html">Files</a></li>
+    <li><a href="../../_classes/index.html" aria-current="page">Classes</a></li>
+   </ul>
+  </header>
+  <main class="dashboard">
+   <section>
+    <h2>Classes</h2>
+    <div class="panel">
+     <div class="chart">
+      <p class="hint">Line coverage against cyclomatic complexity. Bubble size is the number of executable lines; hover for details, click to navigate.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+ <style>
+  .bubble-success { fill: var(--coverage-success-bar); opacity: 0.7; }
+  .bubble-warning { fill: var(--coverage-warning-bar); opacity: 0.7; }
+  .bubble-danger { fill: var(--coverage-danger-bar); opacity: 0.7; }
+  .bubble-success:hover, .bubble-warning:hover, .bubble-danger:hover { opacity: 1; stroke: var(--text); stroke-width: 1.5; }
+  .chart-grid { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 4,4; opacity: 0.5; }
+  .chart-axis { stroke: var(--border); stroke-width: 1; }
+  .chart-label { fill: var(--text); font-size: 11px; font-family: var(--font-sans); }
+  .chart-title { fill: var(--text); font-size: 12px; font-family: var(--font-sans); }
+ </style>
+ <line x1="60.0" y1="20" x2="60.0" y2="350" class="chart-grid"/>
+ <text x="60.0" y="368" text-anchor="middle" class="chart-label">0%</text>
+ <line x1="204.0" y1="20" x2="204.0" y2="350" class="chart-grid"/>
+ <text x="204.0" y="368" text-anchor="middle" class="chart-label">20%</text>
+ <line x1="348.0" y1="20" x2="348.0" y2="350" class="chart-grid"/>
+ <text x="348.0" y="368" text-anchor="middle" class="chart-label">40%</text>
+ <line x1="492.0" y1="20" x2="492.0" y2="350" class="chart-grid"/>
+ <text x="492.0" y="368" text-anchor="middle" class="chart-label">60%</text>
+ <line x1="636.0" y1="20" x2="636.0" y2="350" class="chart-grid"/>
+ <text x="636.0" y="368" text-anchor="middle" class="chart-label">80%</text>
+ <line x1="780.0" y1="20" x2="780.0" y2="350" class="chart-grid"/>
+ <text x="780.0" y="368" text-anchor="middle" class="chart-label">100%</text>
+ <line x1="60" y1="350.0" x2="780" y2="350.0" class="chart-grid"/>
+ <text x="52" y="350.0" text-anchor="end" dominant-baseline="middle" class="chart-label">0</text>
+ <line x1="60" y1="267.5" x2="780" y2="267.5" class="chart-grid"/>
+ <text x="52" y="267.5" text-anchor="end" dominant-baseline="middle" class="chart-label">5</text>
+ <line x1="60" y1="185.0" x2="780" y2="185.0" class="chart-grid"/>
+ <text x="52" y="185.0" text-anchor="end" dominant-baseline="middle" class="chart-label">10</text>
+ <line x1="60" y1="102.5" x2="780" y2="102.5" class="chart-grid"/>
+ <text x="52" y="102.5" text-anchor="end" dominant-baseline="middle" class="chart-label">15</text>
+ <line x1="60" y1="20.0" x2="780" y2="20.0" class="chart-grid"/>
+ <text x="52" y="20.0" text-anchor="end" dominant-baseline="middle" class="chart-label">20</text>
+ <line x1="60" y1="20" x2="60" y2="350" class="chart-axis"/>
+ <line x1="60" y1="350" x2="780" y2="350" class="chart-axis"/>
+ <text x="420.0" y="395" text-anchor="middle" class="chart-title">Line Coverage (%)</text>
+ <text x="15" y="185.0" text-anchor="middle" transform="rotate(-90, 15, 185.0)" class="chart-title">Cyclomatic Complexity</text>
+ <a href="../../Action/Resize.php.html#31"><circle cx="646.7" cy="185.0" r="20.0" class="bubble-warning"><title>Karla\Action\Resize — Coverage: 81.5% | Lines: 27 | Complexity: 10</title></circle></a>
+ <a href="../../Action/Profile.php.html#31"><circle cx="742.1" cy="119.0" r="16.8" class="bubble-success"><title>Karla\Action\Profile — Coverage: 94.7% | Lines: 19 | Complexity: 14</title></circle></a>
+ <a href="../../Action/Crop.php.html#30"><circle cx="780.0" cy="284.0" r="14.9" class="bubble-success"><title>Karla\Action\Crop — Coverage: 100.0% | Lines: 15 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Quality.php.html#30"><circle cx="780.0" cy="267.5" r="12.2" class="bubble-success"><title>Karla\Action\Quality — Coverage: 100.0% | Lines: 10 | Complexity: 5</title></circle></a>
+ <a href="../../Action/Density.php.html#30"><circle cx="780.0" cy="300.5" r="11.5" class="bubble-success"><title>Karla\Action\Density — Coverage: 100.0% | Lines: 9 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Background.php.html#31"><circle cx="780.0" cy="251.0" r="10.9" class="bubble-success"><title>Karla\Action\Background — Coverage: 100.0% | Lines: 8 | Complexity: 6</title></circle></a>
+ <a href="../../Action/Bordercolor.php.html#31"><circle cx="780.0" cy="251.0" r="10.9" class="bubble-success"><title>Karla\Action\Bordercolor — Coverage: 100.0% | Lines: 8 | Complexity: 6</title></circle></a>
+ <a href="../../Action/Colorspace.php.html#32"><circle cx="780.0" cy="300.5" r="10.2" class="bubble-success"><title>Karla\Action\Colorspace — Coverage: 100.0% | Lines: 7 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Gravity.php.html#33"><circle cx="780.0" cy="300.5" r="10.2" class="bubble-success"><title>Karla\Action\Gravity — Coverage: 100.0% | Lines: 7 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Polaroid.php.html#30"><circle cx="780.0" cy="284.0" r="10.2" class="bubble-success"><title>Karla\Action\Polaroid — Coverage: 100.0% | Lines: 7 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Resample.php.html#30"><circle cx="780.0" cy="300.5" r="10.2" class="bubble-success"><title>Karla\Action\Resample — Coverage: 100.0% | Lines: 7 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Sepia.php.html#30"><circle cx="780.0" cy="284.0" r="10.2" class="bubble-success"><title>Karla\Action\Sepia — Coverage: 100.0% | Lines: 7 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Type.php.html#31"><circle cx="780.0" cy="300.5" r="10.2" class="bubble-success"><title>Karla\Action\Type — Coverage: 100.0% | Lines: 7 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Layers.php.html#32"><circle cx="780.0" cy="300.5" r="9.4" class="bubble-success"><title>Karla\Action\Layers — Coverage: 100.0% | Lines: 6 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Size.php.html#30"><circle cx="780.0" cy="317.0" r="8.6" class="bubble-success"><title>Karla\Action\Size — Coverage: 100.0% | Lines: 5 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Rotate.php.html#30"><circle cx="780.0" cy="317.0" r="7.7" class="bubble-success"><title>Karla\Action\Rotate — Coverage: 100.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Flatten.php.html#30"><circle cx="780.0" cy="333.5" r="6.7" class="bubble-success"><title>Karla\Action\Flatten — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Flip.php.html#30"><circle cx="780.0" cy="333.5" r="6.7" class="bubble-success"><title>Karla\Action\Flip — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Flop.php.html#30"><circle cx="780.0" cy="333.5" r="6.7" class="bubble-success"><title>Karla\Action\Flop — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Strip.php.html#31"><circle cx="780.0" cy="333.5" r="6.7" class="bubble-success"><title>Karla\Action\Strip — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+</svg>
+     </div>
+     <div>
+      <p class="hint">Sorted by descending <abbr title="Change Risk Anti-Patterns">CRAP</abbr> index.</p>
+      <div class="scrollbox">
+     <table class="crap">
+      <thead>
+       <tr>
+        <th scope="col">Class</th>
+        <th scope="col" class="number"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        <th scope="col" class="number">Coverage</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr><td><a href="../../Action/Profile.php.html#31">Karla\Action\Profile</a></td><td class="number">14.03</td><td class="number">94.7%</td></tr>
+       <tr><td><a href="../../Action/Resize.php.html#31">Karla\Action\Resize</a></td><td class="number">10.64</td><td class="number">81.5%</td></tr>
+       <tr><td><a href="../../Action/Background.php.html#31">Karla\Action\Background</a></td><td class="number">6</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Bordercolor.php.html#31">Karla\Action\Bordercolor</a></td><td class="number">6</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Quality.php.html#30">Karla\Action\Quality</a></td><td class="number">5</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Crop.php.html#30">Karla\Action\Crop</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Polaroid.php.html#30">Karla\Action\Polaroid</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Sepia.php.html#30">Karla\Action\Sepia</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Colorspace.php.html#32">Karla\Action\Colorspace</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Density.php.html#30">Karla\Action\Density</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Gravity.php.html#33">Karla\Action\Gravity</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Layers.php.html#32">Karla\Action\Layers</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Resample.php.html#30">Karla\Action\Resample</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Type.php.html#31">Karla\Action\Type</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Rotate.php.html#30">Karla\Action\Rotate</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Size.php.html#30">Karla\Action\Size</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Flatten.php.html#30">Karla\Action\Flatten</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Flip.php.html#30">Karla\Action\Flip</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Flop.php.html#30">Karla\Action\Flop</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Strip.php.html#31">Karla\Action\Strip</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+      </tbody>
+     </table>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section>
+    <h2>Methods</h2>
+    <div class="panel">
+     <div class="chart">
+      <p class="hint">Line coverage against cyclomatic complexity. Bubble size is the number of executable lines; hover for details, click to navigate.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+ <style>
+  .bubble-success { fill: var(--coverage-success-bar); opacity: 0.7; }
+  .bubble-warning { fill: var(--coverage-warning-bar); opacity: 0.7; }
+  .bubble-danger { fill: var(--coverage-danger-bar); opacity: 0.7; }
+  .bubble-success:hover, .bubble-warning:hover, .bubble-danger:hover { opacity: 1; stroke: var(--text); stroke-width: 1.5; }
+  .chart-grid { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 4,4; opacity: 0.5; }
+  .chart-axis { stroke: var(--border); stroke-width: 1; }
+  .chart-label { fill: var(--text); font-size: 11px; font-family: var(--font-sans); }
+  .chart-title { fill: var(--text); font-size: 12px; font-family: var(--font-sans); }
+ </style>
+ <line x1="60.0" y1="20" x2="60.0" y2="350" class="chart-grid"/>
+ <text x="60.0" y="368" text-anchor="middle" class="chart-label">0%</text>
+ <line x1="204.0" y1="20" x2="204.0" y2="350" class="chart-grid"/>
+ <text x="204.0" y="368" text-anchor="middle" class="chart-label">20%</text>
+ <line x1="348.0" y1="20" x2="348.0" y2="350" class="chart-grid"/>
+ <text x="348.0" y="368" text-anchor="middle" class="chart-label">40%</text>
+ <line x1="492.0" y1="20" x2="492.0" y2="350" class="chart-grid"/>
+ <text x="492.0" y="368" text-anchor="middle" class="chart-label">60%</text>
+ <line x1="636.0" y1="20" x2="636.0" y2="350" class="chart-grid"/>
+ <text x="636.0" y="368" text-anchor="middle" class="chart-label">80%</text>
+ <line x1="780.0" y1="20" x2="780.0" y2="350" class="chart-grid"/>
+ <text x="780.0" y="368" text-anchor="middle" class="chart-label">100%</text>
+ <line x1="60" y1="350.0" x2="780" y2="350.0" class="chart-grid"/>
+ <text x="52" y="350.0" text-anchor="end" dominant-baseline="middle" class="chart-label">0</text>
+ <line x1="60" y1="240.0" x2="780" y2="240.0" class="chart-grid"/>
+ <text x="52" y="240.0" text-anchor="end" dominant-baseline="middle" class="chart-label">5</text>
+ <line x1="60" y1="130.0" x2="780" y2="130.0" class="chart-grid"/>
+ <text x="52" y="130.0" text-anchor="end" dominant-baseline="middle" class="chart-label">10</text>
+ <line x1="60" y1="20.0" x2="780" y2="20.0" class="chart-grid"/>
+ <text x="52" y="20.0" text-anchor="end" dominant-baseline="middle" class="chart-label">15</text>
+ <line x1="60" y1="20" x2="60" y2="350" class="chart-axis"/>
+ <line x1="60" y1="350" x2="780" y2="350" class="chart-axis"/>
+ <text x="420.0" y="395" text-anchor="middle" class="chart-title">Line Coverage (%)</text>
+ <text x="15" y="185.0" text-anchor="middle" transform="rotate(-90, 15, 185.0)" class="chart-title">Cyclomatic Complexity</text>
+ <a href="../../Action/Resize.php.html#122"><circle cx="735.0" cy="218.0" r="20.0" class="bubble-success"><title>Karla\Action\Resize::perform — Coverage: 93.8% | Lines: 16 | Complexity: 6</title></circle></a>
+ <a href="../../Action/Profile.php.html#64"><circle cx="724.6" cy="130.0" r="18.0" class="bubble-success"><title>Karla\Action\Profile::__construct — Coverage: 92.3% | Lines: 13 | Complexity: 10</title></circle></a>
+ <a href="../../Action/Crop.php.html#85"><circle cx="780.0" cy="284.0" r="16.6" class="bubble-success"><title>Karla\Action\Crop::perform — Coverage: 100.0% | Lines: 11 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Resize.php.html#92"><circle cx="518.2" cy="262.0" r="16.6" class="bubble-warning"><title>Karla\Action\Resize::__construct — Coverage: 63.6% | Lines: 11 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Quality.php.html#48"><circle cx="780.0" cy="262.0" r="13.2" class="bubble-success"><title>Karla\Action\Quality::__construct — Coverage: 100.0% | Lines: 7 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Density.php.html#78"><circle cx="780.0" cy="306.0" r="12.2" class="bubble-success"><title>Karla\Action\Density::perform — Coverage: 100.0% | Lines: 6 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Profile.php.html#93"><circle cx="780.0" cy="262.0" r="12.2" class="bubble-success"><title>Karla\Action\Profile::perform — Coverage: 100.0% | Lines: 6 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Background.php.html#63"><circle cx="780.0" cy="306.0" r="11.2" class="bubble-success"><title>Karla\Action\Background::perform — Coverage: 100.0% | Lines: 5 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Bordercolor.php.html#63"><circle cx="780.0" cy="306.0" r="11.2" class="bubble-success"><title>Karla\Action\Bordercolor::perform — Coverage: 100.0% | Lines: 5 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Resample.php.html#67"><circle cx="780.0" cy="328.0" r="11.2" class="bubble-success"><title>Karla\Action\Resample::perform — Coverage: 100.0% | Lines: 5 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Colorspace.php.html#49"><circle cx="780.0" cy="306.0" r="10.0" class="bubble-success"><title>Karla\Action\Colorspace::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Crop.php.html#70"><circle cx="780.0" cy="328.0" r="10.0" class="bubble-success"><title>Karla\Action\Crop::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Gravity.php.html#50"><circle cx="780.0" cy="306.0" r="10.0" class="bubble-success"><title>Karla\Action\Gravity::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Layers.php.html#49"><circle cx="780.0" cy="306.0" r="10.0" class="bubble-success"><title>Karla\Action\Layers::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Polaroid.php.html#46"><circle cx="780.0" cy="284.0" r="10.0" class="bubble-success"><title>Karla\Action\Polaroid::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Sepia.php.html#46"><circle cx="780.0" cy="284.0" r="10.0" class="bubble-success"><title>Karla\Action\Sepia::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 3</title></circle></a>
+ <a href="../../Action/Type.php.html#50"><circle cx="780.0" cy="306.0" r="10.0" class="bubble-success"><title>Karla\Action\Type::__construct — Coverage: 100.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Background.php.html#47"><circle cx="780.0" cy="262.0" r="8.7" class="bubble-success"><title>Karla\Action\Background::__construct — Coverage: 100.0% | Lines: 3 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Bordercolor.php.html#47"><circle cx="780.0" cy="262.0" r="8.7" class="bubble-success"><title>Karla\Action\Bordercolor::__construct — Coverage: 100.0% | Lines: 3 | Complexity: 4</title></circle></a>
+ <a href="../../Action/Colorspace.php.html#65"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Colorspace::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Density.php.html#63"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Density::__construct — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Flatten.php.html#39"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Flatten::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Flip.php.html#39"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Flip::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Flop.php.html#39"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Flop::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Gravity.php.html#66"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Gravity::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Polaroid.php.html#62"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Polaroid::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Quality.php.html#68"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Quality::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Rotate.php.html#58"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Rotate::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Sepia.php.html#62"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Sepia::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Size.php.html#65"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Size::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Strip.php.html#40"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Strip::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Type.php.html#66"><circle cx="780.0" cy="328.0" r="8.7" class="bubble-success"><title>Karla\Action\Type::perform — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Layers.php.html#65"><circle cx="780.0" cy="328.0" r="7.1" class="bubble-success"><title>Karla\Action\Layers::perform — Coverage: 100.0% | Lines: 2 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Resample.php.html#54"><circle cx="780.0" cy="306.0" r="7.1" class="bubble-success"><title>Karla\Action\Resample::__construct — Coverage: 100.0% | Lines: 2 | Complexity: 2</title></circle></a>
+ <a href="../../Action/Size.php.html#52"><circle cx="780.0" cy="328.0" r="7.1" class="bubble-success"><title>Karla\Action\Size::__construct — Coverage: 100.0% | Lines: 2 | Complexity: 1</title></circle></a>
+ <a href="../../Action/Rotate.php.html#46"><circle cx="780.0" cy="328.0" r="5.0" class="bubble-success"><title>Karla\Action\Rotate::__construct — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+</svg>
+     </div>
+     <div>
+      <p class="hint">Sorted by descending <abbr title="Change Risk Anti-Patterns">CRAP</abbr> index.</p>
+      <div class="scrollbox">
+     <table class="crap">
+      <thead>
+       <tr>
+        <th scope="col">Method</th>
+        <th scope="col" class="number"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        <th scope="col" class="number">Coverage</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr><td><a href="../../Action/Profile.php.html#64">Karla\Action\Profile::__construct</a></td><td class="number">10.05</td><td class="number">92.3%</td></tr>
+       <tr><td><a href="../../Action/Resize.php.html#122">Karla\Action\Resize::perform</a></td><td class="number">6.01</td><td class="number">93.8%</td></tr>
+       <tr><td><a href="../../Action/Resize.php.html#92">Karla\Action\Resize::__construct</a></td><td class="number">4.77</td><td class="number">63.6%</td></tr>
+       <tr><td><a href="../../Action/Background.php.html#47">Karla\Action\Background::__construct</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Bordercolor.php.html#47">Karla\Action\Bordercolor::__construct</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Profile.php.html#93">Karla\Action\Profile::perform</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Quality.php.html#48">Karla\Action\Quality::__construct</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Crop.php.html#85">Karla\Action\Crop::perform</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Polaroid.php.html#46">Karla\Action\Polaroid::__construct</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Sepia.php.html#46">Karla\Action\Sepia::__construct</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Background.php.html#63">Karla\Action\Background::perform</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Bordercolor.php.html#63">Karla\Action\Bordercolor::perform</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Colorspace.php.html#49">Karla\Action\Colorspace::__construct</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Density.php.html#78">Karla\Action\Density::perform</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Gravity.php.html#50">Karla\Action\Gravity::__construct</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Layers.php.html#49">Karla\Action\Layers::__construct</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Resample.php.html#54">Karla\Action\Resample::__construct</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Type.php.html#50">Karla\Action\Type::__construct</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Colorspace.php.html#65">Karla\Action\Colorspace::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Crop.php.html#70">Karla\Action\Crop::__construct</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Density.php.html#63">Karla\Action\Density::__construct</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Flatten.php.html#39">Karla\Action\Flatten::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Flip.php.html#39">Karla\Action\Flip::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Flop.php.html#39">Karla\Action\Flop::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Gravity.php.html#66">Karla\Action\Gravity::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Layers.php.html#65">Karla\Action\Layers::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Polaroid.php.html#62">Karla\Action\Polaroid::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Quality.php.html#68">Karla\Action\Quality::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Resample.php.html#67">Karla\Action\Resample::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Rotate.php.html#46">Karla\Action\Rotate::__construct</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Rotate.php.html#58">Karla\Action\Rotate::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Sepia.php.html#62">Karla\Action\Sepia::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Size.php.html#52">Karla\Action\Size::__construct</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Size.php.html#65">Karla\Action\Size::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Strip.php.html#40">Karla\Action\Strip::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Action/Type.php.html#66">Karla\Action\Type::perform</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+      </tbody>
+     </table>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <p class="credits">Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 14.6.3</a> using <a href="https://www.php.net/" target="_top">PHP 8.6.0</a> and <a href="https://phpunit.de/">PHPUnit 13.5.4</a> at Thu Dec 17 14:14:07 UTC 2026.</p>
+  </footer>
+ </body>
+</html>

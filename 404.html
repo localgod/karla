@@ -15,12 +15,17 @@
 
         if (appearance === 'force-dark') {
           isDark = true
+        } else if (appearance === 'force-light') {
+          isDark = false
         } else if (appearance === 'force-auto') {
           isDark = prefersDark
-        } else if (appearance === 'light') {
-          isDark = false
         } else {
-          const fallback = appearance === 'dark' ? 'dark' : 'auto'
+          // `light` and `dark` only set the initial value, the stored
+          // preference still wins
+          const fallback =
+            appearance === 'light' || appearance === 'dark'
+              ? appearance
+              : 'auto'
           const preference =
             localStorage.getItem('vuepress-color-scheme') || fallback
 
@@ -58,12 +63,12 @@
       }
     </style>
     <title>Karla</title><meta name="description" content="Php ImageMagick wrapper with method chaining">
-    <link rel="preload" href="/karla/assets/style-Chob_XZj.css" as="style"><link rel="stylesheet" href="/karla/assets/style-Chob_XZj.css">
-    <link rel="modulepreload" href="/karla/assets/app-BJihVw9_.js"><link rel="modulepreload" href="/karla/assets/404.html-I0di-tya.js">
+    <link rel="preload" href="/karla/assets/style-C9jLRMHQ.css" as="style"><link rel="stylesheet" href="/karla/assets/style-C9jLRMHQ.css">
+    <link rel="modulepreload" href="/karla/assets/app-BMvXU7oe.js"><link rel="modulepreload" href="/karla/assets/404.html-DubwhPHS.js">
     
   </head>
   <body>
-    <div id="app"><!--[--><!----><!--[--><!----><!--]--><!--]--></div>
-    <script type="module" src="/karla/assets/app-BJihVw9_.js" defer></script>
+    <div id="app"><!--[--><div class="vp-theme-container" data-v-cf1a1bdf><!--[--><!--]--><!--[--><span tabindex="-1" data-v-16d4d462></span><a href="#vp-content" class="vp-skip-link visually-hidden" data-v-16d4d462>Skip to content</a><!--]--><!----><header class="vp-nav" data-v-cf1a1bdf data-v-2017473d><div class="vp-navbar top" data-v-2017473d data-v-c4420ae2><div class="wrapper" data-v-c4420ae2><div class="container" data-v-c4420ae2><div class="title" data-v-c4420ae2><div class="vp-navbar-title" data-v-c4420ae2 data-v-f70c33e7><a class="route-link title" href="/karla/" title="Karla" data-v-f70c33e7><!--[--><!--]--><!----><span data-v-f70c33e7>Karla</span><!--[--><!--]--></a></div></div><div class="content" data-v-c4420ae2><div class="content-body" data-v-c4420ae2><!--[--><!--]--><div class="vp-navbar-search search" data-v-c4420ae2 data-v-0918cbd6><!----></div><!----><!----><div class="vp-nav-appearance vp-navbar-appearance appearance" data-v-c4420ae2 data-v-5a67a889><!----><button class="vp-switch vp-switch-appearance" type="button" role="switch" title="Switch to dark theme" aria-checked="false" aria-label="Appearance" data-v-5a67a889 data-v-a360bfd6 data-v-148ac241><span class="check" data-v-148ac241><span class="icon" data-v-148ac241><!--[--><span class="vpi-sun sun" aria-hidden="true" data-v-a360bfd6></span><span class="vpi-moon moon" aria-hidden="true" data-v-a360bfd6></span><!--]--></span></span></button></div><!----><!----><!--[--><!--]--><button type="button" class="vp-navbar-hamburger hamburger" aria-label="Menu" aria-expanded="false" data-v-c4420ae2 data-v-9c07c5fe><span class="container" aria-hidden="true" data-v-9c07c5fe><span class="top" data-v-9c07c5fe></span><span class="middle" data-v-9c07c5fe></span><span class="bottom" data-v-9c07c5fe></span></span></button></div></div></div></div><div class="divider" data-v-c4420ae2><div class="divider-line" data-v-c4420ae2></div></div></div><!----></header><div class="vp-local-nav empty fixed" data-v-cf1a1bdf data-v-c526bfcd><div class="container" data-v-c526bfcd><!----><div class="vp-local-nav-outline-dropdown" style="--vp-vh:0px;" data-allow-mismatch="style" data-v-c526bfcd data-v-cbe2f268><button type="button" data-v-cbe2f268>Return to top</button><!----></div></div></div><!----><div class="vp-content" id="vp-content" vp-content data-v-cf1a1bdf data-v-d2477e1c><!--[--><div class="vp-not-found" data-v-d2477e1c data-v-c445fbaf><p class="code" data-v-c445fbaf>404</p><h1 class="title" data-v-c445fbaf><bdi data-v-c445fbaf>PAGE NOT FOUND</bdi></h1><div class="divider" data-v-c445fbaf></div><blockquote class="quote" data-v-c445fbaf><bdi data-v-c445fbaf>But if you don&#39;t change your direction, and if you keep looking, you may end up where you are heading.</bdi></blockquote><div class="action" data-v-c445fbaf><a class="link" href="/karla/" data-v-c445fbaf><bdi data-v-c445fbaf>Take me home</bdi></a></div></div><!--]--></div><!----><!--[--><!--]--></div><!--[--><!----><!--]--><!--]--></div>
+    <script type="module" src="/karla/assets/app-BMvXU7oe.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard for Karla\Program</title>
+  <link rel="stylesheet" href="../../_css/style.css?v=14.6.3">
+  <link rel="stylesheet" href="../../_css/custom.css">
+ </head>
+ <body>
+  <header class="masthead">
+   <nav aria-label="Breadcrumb">
+    <ol class="breadcrumbs">
+     <li><a href="../index.html">Karla</a></li>
+     <li><a href="index.html">Program</a></li>
+     <li class="current">Dashboard</li>
+    </ol>
+   </nav>
+   <ul class="tabs">
+    <li><a href="../../dashboard.html">Files</a></li>
+    <li><a href="../../_classes/index.html" aria-current="page">Classes</a></li>
+   </ul>
+  </header>
+  <main class="dashboard">
+   <section>
+    <h2>Classes</h2>
+    <div class="panel">
+     <div class="chart">
+      <p class="hint">Line coverage against cyclomatic complexity. Bubble size is the number of executable lines; hover for details, click to navigate.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+ <style>
+  .bubble-success { fill: var(--coverage-success-bar); opacity: 0.7; }
+  .bubble-warning { fill: var(--coverage-warning-bar); opacity: 0.7; }
+  .bubble-danger { fill: var(--coverage-danger-bar); opacity: 0.7; }
+  .bubble-success:hover, .bubble-warning:hover, .bubble-danger:hover { opacity: 1; stroke: var(--text); stroke-width: 1.5; }
+  .chart-grid { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 4,4; opacity: 0.5; }
+  .chart-axis { stroke: var(--border); stroke-width: 1; }
+  .chart-label { fill: var(--text); font-size: 11px; font-family: var(--font-sans); }
+  .chart-title { fill: var(--text); font-size: 12px; font-family: var(--font-sans); }
+ </style>
+ <line x1="60.0" y1="20" x2="60.0" y2="350" class="chart-grid"/>
+ <text x="60.0" y="368" text-anchor="middle" class="chart-label">0%</text>
+ <line x1="204.0" y1="20" x2="204.0" y2="350" class="chart-grid"/>
+ <text x="204.0" y="368" text-anchor="middle" class="chart-label">20%</text>
+ <line x1="348.0" y1="20" x2="348.0" y2="350" class="chart-grid"/>
+ <text x="348.0" y="368" text-anchor="middle" class="chart-label">40%</text>
+ <line x1="492.0" y1="20" x2="492.0" y2="350" class="chart-grid"/>
+ <text x="492.0" y="368" text-anchor="middle" class="chart-label">60%</text>
+ <line x1="636.0" y1="20" x2="636.0" y2="350" class="chart-grid"/>
+ <text x="636.0" y="368" text-anchor="middle" class="chart-label">80%</text>
+ <line x1="780.0" y1="20" x2="780.0" y2="350" class="chart-grid"/>
+ <text x="780.0" y="368" text-anchor="middle" class="chart-label">100%</text>
+ <line x1="60" y1="350.0" x2="780" y2="350.0" class="chart-grid"/>
+ <text x="52" y="350.0" text-anchor="end" dominant-baseline="middle" class="chart-label">0</text>
+ <line x1="60" y1="240.0" x2="780" y2="240.0" class="chart-grid"/>
+ <text x="52" y="240.0" text-anchor="end" dominant-baseline="middle" class="chart-label">20</text>
+ <line x1="60" y1="130.0" x2="780" y2="130.0" class="chart-grid"/>
+ <text x="52" y="130.0" text-anchor="end" dominant-baseline="middle" class="chart-label">40</text>
+ <line x1="60" y1="20.0" x2="780" y2="20.0" class="chart-grid"/>
+ <text x="52" y="20.0" text-anchor="end" dominant-baseline="middle" class="chart-label">60</text>
+ <line x1="60" y1="20" x2="60" y2="350" class="chart-axis"/>
+ <line x1="60" y1="350" x2="780" y2="350" class="chart-axis"/>
+ <text x="420.0" y="395" text-anchor="middle" class="chart-title">Line Coverage (%)</text>
+ <text x="15" y="185.0" text-anchor="middle" transform="rotate(-90, 15, 185.0)" class="chart-title">Cyclomatic Complexity</text>
+ <a href="../../Program/Convert.php.html#55"><circle cx="657.2" cy="97.0" r="20.0" class="bubble-warning"><title>Karla\Program\Convert — Coverage: 82.9% | Lines: 129 | Complexity: 46</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#31"><circle cx="681.8" cy="201.5" r="14.3" class="bubble-warning"><title>Karla\Program\ImageMagick — Coverage: 86.4% | Lines: 66 | Complexity: 27</title></circle></a>
+ <a href="../../Program/Identify.php.html#30"><circle cx="754.3" cy="273.0" r="9.3" class="bubble-success"><title>Karla\Program\Identify — Coverage: 96.4% | Lines: 28 | Complexity: 14</title></circle></a>
+ <a href="../../Program/Composite.php.html#27"><circle cx="780.0" cy="328.0" r="4.0" class="bubble-success"><title>Karla\Program\Composite — Coverage: 100.0% | Lines: 5 | Complexity: 4</title></circle></a>
+</svg>
+     </div>
+     <div>
+      <p class="hint">Sorted by descending <abbr title="Change Risk Anti-Patterns">CRAP</abbr> index.</p>
+      <div class="scrollbox">
+     <table class="crap">
+      <thead>
+       <tr>
+        <th scope="col">Class</th>
+        <th scope="col" class="number"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        <th scope="col" class="number">Coverage</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr><td><a href="../../Program/Convert.php.html#55">Karla\Program\Convert</a></td><td class="number">56.50</td><td class="number">82.9%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#31">Karla\Program\ImageMagick</a></td><td class="number">28.85</td><td class="number">86.4%</td></tr>
+       <tr><td><a href="../../Program/Identify.php.html#30">Karla\Program\Identify</a></td><td class="number">14</td><td class="number">96.4%</td></tr>
+       <tr><td><a href="../../Program/Composite.php.html#27">Karla\Program\Composite</a></td><td class="number">4</td><td class="number">100.0%</td></tr>
+      </tbody>
+     </table>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section>
+    <h2>Methods</h2>
+    <div class="panel">
+     <div class="chart">
+      <p class="hint">Line coverage against cyclomatic complexity. Bubble size is the number of executable lines; hover for details, click to navigate.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+ <style>
+  .bubble-success { fill: var(--coverage-success-bar); opacity: 0.7; }
+  .bubble-warning { fill: var(--coverage-warning-bar); opacity: 0.7; }
+  .bubble-danger { fill: var(--coverage-danger-bar); opacity: 0.7; }
+  .bubble-success:hover, .bubble-warning:hover, .bubble-danger:hover { opacity: 1; stroke: var(--text); stroke-width: 1.5; }
+  .chart-grid { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 4,4; opacity: 0.5; }
+  .chart-axis { stroke: var(--border); stroke-width: 1; }
+  .chart-label { fill: var(--text); font-size: 11px; font-family: var(--font-sans); }
+  .chart-title { fill: var(--text); font-size: 12px; font-family: var(--font-sans); }
+ </style>
+ <line x1="60.0" y1="20" x2="60.0" y2="350" class="chart-grid"/>
+ <text x="60.0" y="368" text-anchor="middle" class="chart-label">0%</text>
+ <line x1="204.0" y1="20" x2="204.0" y2="350" class="chart-grid"/>
+ <text x="204.0" y="368" text-anchor="middle" class="chart-label">20%</text>
+ <line x1="348.0" y1="20" x2="348.0" y2="350" class="chart-grid"/>
+ <text x="348.0" y="368" text-anchor="middle" class="chart-label">40%</text>
+ <line x1="492.0" y1="20" x2="492.0" y2="350" class="chart-grid"/>
+ <text x="492.0" y="368" text-anchor="middle" class="chart-label">60%</text>
+ <line x1="636.0" y1="20" x2="636.0" y2="350" class="chart-grid"/>
+ <text x="636.0" y="368" text-anchor="middle" class="chart-label">80%</text>
+ <line x1="780.0" y1="20" x2="780.0" y2="350" class="chart-grid"/>
+ <text x="780.0" y="368" text-anchor="middle" class="chart-label">100%</text>
+ <line x1="60" y1="350.0" x2="780" y2="350.0" class="chart-grid"/>
+ <text x="52" y="350.0" text-anchor="end" dominant-baseline="middle" class="chart-label">0</text>
+ <line x1="60" y1="267.5" x2="780" y2="267.5" class="chart-grid"/>
+ <text x="52" y="267.5" text-anchor="end" dominant-baseline="middle" class="chart-label">2</text>
+ <line x1="60" y1="185.0" x2="780" y2="185.0" class="chart-grid"/>
+ <text x="52" y="185.0" text-anchor="end" dominant-baseline="middle" class="chart-label">4</text>
+ <line x1="60" y1="102.5" x2="780" y2="102.5" class="chart-grid"/>
+ <text x="52" y="102.5" text-anchor="end" dominant-baseline="middle" class="chart-label">6</text>
+ <line x1="60" y1="20.0" x2="780" y2="20.0" class="chart-grid"/>
+ <text x="52" y="20.0" text-anchor="end" dominant-baseline="middle" class="chart-label">8</text>
+ <line x1="60" y1="20" x2="60" y2="350" class="chart-axis"/>
+ <line x1="60" y1="350" x2="780" y2="350" class="chart-axis"/>
+ <text x="420.0" y="395" text-anchor="middle" class="chart-title">Line Coverage (%)</text>
+ <text x="15" y="185.0" text-anchor="middle" transform="rotate(-90, 15, 185.0)" class="chart-title">Cyclomatic Complexity</text>
+ <a href="../../Program/ImageMagick.php.html#280"><circle cx="742.1" cy="185.0" r="20.0" class="bubble-success"><title>Karla\Program\ImageMagick::executeCommand — Coverage: 94.7% | Lines: 19 | Complexity: 4</title></circle></a>
+ <a href="../../Program/Convert.php.html#185"><circle cx="60.0" cy="226.2" r="18.4" class="bubble-danger"><title>Karla\Program\Convert::execute — Coverage: 0.0% | Lines: 16 | Complexity: 3</title></circle></a>
+ <a href="../../Program/Convert.php.html#133"><circle cx="574.3" cy="143.8" r="17.2" class="bubble-warning"><title>Karla\Program\Convert::out — Coverage: 71.4% | Lines: 14 | Complexity: 5</title></circle></a>
+ <a href="../../Program/Convert.php.html#285"><circle cx="780.0" cy="226.2" r="14.5" class="bubble-success"><title>Karla\Program\Convert::changeProfile — Coverage: 100.0% | Lines: 10 | Complexity: 3</title></circle></a>
+ <a href="../../Program/Identify.php.html#46"><circle cx="708.0" cy="185.0" r="14.5" class="bubble-success"><title>Karla\Program\Identify::in — Coverage: 90.0% | Lines: 10 | Complexity: 4</title></circle></a>
+ <a href="../../Program/Identify.php.html#72"><circle cx="780.0" cy="61.2" r="14.5" class="bubble-success"><title>Karla\Program\Identify::execute — Coverage: 100.0% | Lines: 10 | Complexity: 7</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#166"><circle cx="636.0" cy="226.2" r="14.5" class="bubble-warning"><title>Karla\Program\ImageMagick::__construct — Coverage: 80.0% | Lines: 10 | Complexity: 3</title></circle></a>
+ <a href="../../Program/Convert.php.html#104"><circle cx="700.0" cy="185.0" r="13.8" class="bubble-warning"><title>Karla\Program\Convert::in — Coverage: 88.9% | Lines: 9 | Complexity: 4</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#252"><circle cx="540.0" cy="143.8" r="13.8" class="bubble-warning"><title>Karla\Program\ImageMagick::getCommand — Coverage: 66.7% | Lines: 9 | Complexity: 5</title></circle></a>
+ <a href="../../Program/Convert.php.html#163"><circle cx="780.0" cy="226.2" r="13.0" class="bubble-success"><title>Karla\Program\Convert::getCommand — Coverage: 100.0% | Lines: 8 | Complexity: 3</title></circle></a>
+ <a href="../../Program/Convert.php.html#339"><circle cx="677.1" cy="143.8" r="12.1" class="bubble-warning"><title>Karla\Program\Convert::resample — Coverage: 85.7% | Lines: 7 | Complexity: 5</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#362"><circle cx="780.0" cy="226.2" r="11.2" class="bubble-success"><title>Karla\Program\ImageMagick::validProgram — Coverage: 100.0% | Lines: 6 | Complexity: 3</title></circle></a>
+ <a href="../../Program/Convert.php.html#311"><circle cx="780.0" cy="308.8" r="9.2" class="bubble-success"><title>Karla\Program\Convert::rotate — Coverage: 100.0% | Lines: 4 | Complexity: 1</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#226"><circle cx="780.0" cy="308.8" r="9.2" class="bubble-success"><title>Karla\Program\ImageMagick::__clone — Coverage: 100.0% | Lines: 4 | Complexity: 1</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#238"><circle cx="600.0" cy="226.2" r="9.2" class="bubble-warning"><title>Karla\Program\ImageMagick::getBinary — Coverage: 75.0% | Lines: 4 | Complexity: 3</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#316"><circle cx="600.0" cy="267.5" r="9.2" class="bubble-warning"><title>Karla\Program\ImageMagick::execute — Coverage: 75.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#331"><circle cx="780.0" cy="267.5" r="9.2" class="bubble-success"><title>Karla\Program\ImageMagick::executeWithResult — Coverage: 100.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#347"><circle cx="600.0" cy="267.5" r="9.2" class="bubble-warning"><title>Karla\Program\ImageMagick::raw — Coverage: 75.0% | Lines: 4 | Complexity: 2</title></circle></a>
+ <a href="../../Program/Convert.php.html#228"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::gravity — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#243"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::density — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#256"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::profile — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#270"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::removeProfile — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#324"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::background — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#363"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::size — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#373"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::flatten — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#383"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::strip — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#393"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::flip — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#403"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::flop — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#415"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::type — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#427"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::layers — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#443"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::resize — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#463"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::crop — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#476"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::quality — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#488"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::colorspace — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#500"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::sepia — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#512"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::polaroid — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#524"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Convert::bordercolor — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Identify.php.html#94"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Identify::verbose — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Identify.php.html#107"><circle cx="780.0" cy="308.8" r="7.9" class="bubble-success"><title>Karla\Program\Identify::getCommand — Coverage: 100.0% | Lines: 3 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Composite.php.html#61"><circle cx="780.0" cy="308.8" r="6.5" class="bubble-success"><title>Karla\Program\Composite::raw — Coverage: 100.0% | Lines: 2 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#216"><circle cx="780.0" cy="308.8" r="6.5" class="bubble-success"><title>Karla\Program\Convert::raw — Coverage: 100.0% | Lines: 2 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Identify.php.html#122"><circle cx="780.0" cy="308.8" r="6.5" class="bubble-success"><title>Karla\Program\Identify::raw — Coverage: 100.0% | Lines: 2 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Composite.php.html#32"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\Composite::basefile — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Composite.php.html#40"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\Composite::changefile — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Composite.php.html#48"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\Composite::outputfile — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#78"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\Convert::input — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+ <a href="../../Program/Convert.php.html#91"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\Convert::output — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#189"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\ImageMagick::getQuery — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+ <a href="../../Program/ImageMagick.php.html#199"><circle cx="780.0" cy="308.8" r="4.6" class="bubble-success"><title>Karla\Program\ImageMagick::setQuery — Coverage: 100.0% | Lines: 1 | Complexity: 1</title></circle></a>
+</svg>
+     </div>
+     <div>
+      <p class="hint">Sorted by descending <abbr title="Change Risk Anti-Patterns">CRAP</abbr> index.</p>
+      <div class="scrollbox">
+     <table class="crap">
+      <thead>
+       <tr>
+        <th scope="col">Method</th>
+        <th scope="col" class="number"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        <th scope="col" class="number">Coverage</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr><td><a href="../../Program/Convert.php.html#185">Karla\Program\Convert::execute</a></td><td class="number">12</td><td class="number">0.0%</td></tr>
+       <tr><td><a href="../../Program/Identify.php.html#72">Karla\Program\Identify::execute</a></td><td class="number">7</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#252">Karla\Program\ImageMagick::getCommand</a></td><td class="number">5.93</td><td class="number">66.7%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#133">Karla\Program\Convert::out</a></td><td class="number">5.58</td><td class="number">71.4%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#339">Karla\Program\Convert::resample</a></td><td class="number">5.07</td><td class="number">85.7%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#104">Karla\Program\Convert::in</a></td><td class="number">4.02</td><td class="number">88.9%</td></tr>
+       <tr><td><a href="../../Program/Identify.php.html#46">Karla\Program\Identify::in</a></td><td class="number">4.02</td><td class="number">90.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#280">Karla\Program\ImageMagick::executeCommand</a></td><td class="number">4.00</td><td class="number">94.7%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#238">Karla\Program\ImageMagick::getBinary</a></td><td class="number">3.14</td><td class="number">75.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#166">Karla\Program\ImageMagick::__construct</a></td><td class="number">3.07</td><td class="number">80.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#163">Karla\Program\Convert::getCommand</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#285">Karla\Program\Convert::changeProfile</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#362">Karla\Program\ImageMagick::validProgram</a></td><td class="number">3</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#316">Karla\Program\ImageMagick::execute</a></td><td class="number">2.06</td><td class="number">75.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#347">Karla\Program\ImageMagick::raw</a></td><td class="number">2.06</td><td class="number">75.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#331">Karla\Program\ImageMagick::executeWithResult</a></td><td class="number">2</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Composite.php.html#32">Karla\Program\Composite::basefile</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Composite.php.html#40">Karla\Program\Composite::changefile</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Composite.php.html#48">Karla\Program\Composite::outputfile</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Composite.php.html#61">Karla\Program\Composite::raw</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#78">Karla\Program\Convert::input</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#91">Karla\Program\Convert::output</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#216">Karla\Program\Convert::raw</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#228">Karla\Program\Convert::gravity</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#243">Karla\Program\Convert::density</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#256">Karla\Program\Convert::profile</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#270">Karla\Program\Convert::removeProfile</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#311">Karla\Program\Convert::rotate</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#324">Karla\Program\Convert::background</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#363">Karla\Program\Convert::size</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#373">Karla\Program\Convert::flatten</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#383">Karla\Program\Convert::strip</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#393">Karla\Program\Convert::flip</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#403">Karla\Program\Convert::flop</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#415">Karla\Program\Convert::type</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#427">Karla\Program\Convert::layers</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#443">Karla\Program\Convert::resize</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#463">Karla\Program\Convert::crop</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#476">Karla\Program\Convert::quality</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#488">Karla\Program\Convert::colorspace</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#500">Karla\Program\Convert::sepia</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#512">Karla\Program\Convert::polaroid</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Convert.php.html#524">Karla\Program\Convert::bordercolor</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Identify.php.html#94">Karla\Program\Identify::verbose</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Identify.php.html#107">Karla\Program\Identify::getCommand</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/Identify.php.html#122">Karla\Program\Identify::raw</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#189">Karla\Program\ImageMagick::getQuery</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#199">Karla\Program\ImageMagick::setQuery</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+       <tr><td><a href="../../Program/ImageMagick.php.html#226">Karla\Program\ImageMagick::__clone</a></td><td class="number">1</td><td class="number">100.0%</td></tr>
+      </tbody>
+     </table>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <p class="credits">Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 14.6.3</a> using <a href="https://www.php.net/" target="_top">PHP 8.6.0</a> and <a href="https://phpunit.de/">PHPUnit 13.5.4</a> at Thu Dec 17 14:14:07 UTC 2026.</p>
+  </footer>
+ </body>
+</html>
