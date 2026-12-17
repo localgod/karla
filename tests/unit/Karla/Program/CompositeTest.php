@@ -1,10 +1,11 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Karla ImageMagick wrapper library
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -43,10 +44,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function basefile()
     {
         $this->assertInstanceOf('Karla\Program\Composite', Karla::perform(PATH_TO_IMAGEMAGICK)->composite()
@@ -56,10 +57,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function changefile()
     {
         $this->assertInstanceOf('Karla\Program\Composite', Karla::perform(PATH_TO_IMAGEMAGICK)->composite()
@@ -69,10 +70,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function outputfile()
     {
         $this->assertInstanceOf('Karla\Program\Composite', Karla::perform(PATH_TO_IMAGEMAGICK)->composite()
@@ -82,10 +83,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function raw()
     {
         $this->assertInstanceOf('Karla\Program\Composite', Karla::perform(PATH_TO_IMAGEMAGICK)->composite()
@@ -95,9 +96,9 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function __clone()
     {
         $this->expectException(BadMethodCallException::class);
@@ -107,10 +108,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getCommand()
     {
         $this->assertNotNull(Karla::perform(PATH_TO_IMAGEMAGICK)->composite()
@@ -120,10 +121,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function execute()
     {
         $this->markTestIncomplete('This test has not been implemented yet.');
@@ -132,10 +133,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function reset()
     {
         $this->markTestIncomplete('This test has not been implemented yet.');
@@ -144,10 +145,10 @@ class CompositeTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function validProgram()
     {
         $this->assertTrue(Karla::perform(PATH_TO_IMAGEMAGICK)->composite()

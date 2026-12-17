@@ -3,7 +3,7 @@
 /**
  * CommandBuilder Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -12,6 +12,7 @@
  */
 
 use Karla\CommandBuilder;
+use PHPUnit\Framework\Attributes\Test;
 use Karla\Platform;
 use Karla\Query;
 
@@ -71,8 +72,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function buildConvertIM6NoOptions(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'convert', 6);
@@ -90,8 +91,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function buildConvertIM6WithInputOptions(): void
     {
         $query = $this->makeQuery(['-density 72x72']);
@@ -110,8 +111,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function buildConvertIM6WithOutputOptions(): void
     {
         $query = $this->makeQuery([], ['-quality 85']);
@@ -130,8 +131,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function buildConvertIM6WithBothOptions(): void
     {
         $query = $this->makeQuery(['-density 72x72'], ['-quality 85']);
@@ -150,8 +151,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — ImageMagick 7 uses the unified "magick" binary for convert.
      *
-     * @test
      */
+    #[Test]
     public function buildConvertIM7NoOptions(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'convert', 7);
@@ -170,8 +171,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — IM7 identify uses "magick identify".
      *
-     * @test
      */
+    #[Test]
     public function buildIdentifyIM7NoOptions(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'identify', 7);
@@ -189,8 +190,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — IM6 identify.
      *
-     * @test
      */
+    #[Test]
     public function buildIdentifyIM6NoOptions(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'identify', 6);
@@ -207,8 +208,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — IM6 identify with input option.
      *
-     * @test
      */
+    #[Test]
     public function buildIdentifyIM6WithInputOption(): void
     {
         $query = $this->makeQuery(['-verbose']);
@@ -226,8 +227,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — null version falls back to the legacy binary.
      *
-     * @test
      */
+    #[Test]
     public function buildWithNullVersionUsesLegacyBinary(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'convert', null);
@@ -245,8 +246,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — build() without setting input or output still returns a valid string.
      *
-     * @test
      */
+    #[Test]
     public function buildWithNoFilesReturnsBaseCommand(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'convert', 6);
@@ -259,8 +260,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — setInput() and setOutput() return the builder for fluent chaining.
      *
-     * @test
      */
+    #[Test]
     public function setInputAndSetOutputReturnSelf(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'convert', 6);
@@ -272,8 +273,8 @@ class CommandBuilderTest extends PHPUnit\Framework\TestCase
     /**
      * Test — IM7 composite uses "magick composite".
      *
-     * @test
      */
+    #[Test]
     public function buildCompositeIM7(): void
     {
         $builder = new CommandBuilder($this->makeQuery(), $this->binPath, 'composite', 7);

@@ -52,7 +52,7 @@ convert -version
 
 ## Running Tests
 
-Karla is tested with PHP 8.2, 8.3, and 8.4 on Linux, macOS, and Windows.
+Karla is tested with PHP 8.2 to 8.6 on Linux, and with PHP 8.6 on macOS and Windows.
 
 ### Unit Tests
 
@@ -60,14 +60,11 @@ Karla is tested with PHP 8.2, 8.3, and 8.4 on Linux, macOS, and Windows.
 # Run all tests
 composer run unit
 
-# Run with coverage
-./bin/phpunit --coverage-html coverage --configuration ./tests/unit/phpunit.xml
-
 # Run specific test
-./bin/phpunit --filter BackgroundTest --configuration ./tests/unit/phpunit.xml
+composer run unit -- --filter BackgroundTest
 ```
 
-Once no test fails, you can check code coverage here: ./coverage/index.html
+With Xdebug or PCOV enabled, an HTML coverage report is written to ./coverage/index.html
 
 ### Code Style
 
@@ -78,17 +75,10 @@ Karla is [PSR-12](https://www.php-fig.org/psr/psr-12/) compliant.
 composer run cs
 
 # Fix code style automatically
-composer run cbf
+composer run cs-fix
 ```
 
 Please keep pull requests compliant.
-
-### Clean Up
-
-```bash
-# Remove test artifacts
-composer run clean
-```
 
 ## Project Structure
 
@@ -178,7 +168,7 @@ Before submitting a pull request:
 
 CI automatically runs on:
 - **Platforms:** Linux, macOS, Windows
-- **PHP versions:** 8.2, 8.3, 8.4
+- **PHP versions:** 8.2, 8.3, 8.4, 8.5, 8.6
 - **ImageMagick:** Automatically installed (latest stable)
 
 The workflow:

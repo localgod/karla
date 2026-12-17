@@ -3,7 +3,7 @@
 /**
  * Karla ImageMagick wrapper library
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>

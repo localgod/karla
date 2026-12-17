@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * MetaData Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -60,10 +61,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getResolutionHeight()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -75,10 +76,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getResolutionHeightVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -91,10 +92,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getResolutionWidthVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -107,10 +108,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getResolutionWidth()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -122,10 +123,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function parseMethods()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -137,10 +138,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function parseMethodsVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -153,10 +154,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getFormatVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -169,10 +170,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getFormat()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -184,10 +185,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getDepthVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -200,10 +201,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getDepth()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -215,10 +216,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getColorspaceVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -231,10 +232,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getColorspace()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -246,10 +247,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getGeometryVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -263,10 +264,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getGeometry()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -279,10 +280,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getHeightVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -295,10 +296,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getHeight()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -310,10 +311,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getWidthVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -326,10 +327,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getWidth()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -341,10 +342,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function listRawVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -357,10 +358,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function listRaw()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -372,10 +373,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getUnitVerbose()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -388,10 +389,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getUnit()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -403,10 +404,10 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
      /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getHash()
     {
         $this->object = Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
@@ -418,9 +419,9 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function getHashWithInvalidAlgorithm()
     {
         $this->expectException(InvalidArgumentException::class);

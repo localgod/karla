@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Resample Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class ResampleTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function resample()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -62,9 +63,9 @@ class ResampleTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function resampleTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -79,9 +80,9 @@ class ResampleTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function resampleWithResize()
     {
         $this->expectException(BadMethodCallException::class);
@@ -97,9 +98,9 @@ class ResampleTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function resampleWithDensity()
     {
         $this->expectException(BadMethodCallException::class);
@@ -114,10 +115,10 @@ class ResampleTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function resampleWithOnlyWidth()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()

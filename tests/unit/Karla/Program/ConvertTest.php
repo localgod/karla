@@ -2,7 +2,7 @@
 /**
  * Convert Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -10,6 +10,7 @@
  * @since    2012-04-05
  */
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Convert Test class
@@ -43,9 +44,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function invalidInputfile()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -57,9 +58,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function inputfileWithoutOutputfile()
     {
         $this->expectException(RuntimeException::class);
@@ -71,9 +72,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function outputfileWithoutInputfile()
     {
         $this->expectException(RuntimeException::class);
@@ -85,9 +86,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function invalidOutputfile()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -99,10 +100,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function inputfileAndOutputfile()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -116,10 +117,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function removeProfile()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -134,10 +135,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function density()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -152,9 +153,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function densityWithResample()
     {
         $this->expectException(BadMethodCallException::class);
@@ -169,10 +170,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function profile()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -187,9 +188,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function profileWithInvalidPath()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -203,10 +204,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function changeProfile()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -221,9 +222,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function changeProfileTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -238,9 +239,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function changeProfileInvalidNewProfile()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -254,9 +255,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function changeProfileInvalidOldProfile()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -270,10 +271,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function gravity()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -288,9 +289,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function gravityTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -305,9 +306,9 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function __clone()
     {
         $this->expectException(BadMethodCallException::class);
@@ -317,10 +318,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function getCommand()
     {
         $command = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -333,10 +334,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function execute()
     {
         $this->markTestIncomplete('This test has not been implemented yet.');
@@ -345,8 +346,8 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function executeWithResultReturnsCommandResult()
     {
         $outputFile = sys_get_temp_dir() . '/karla-test-executeWithResult.jpg';
@@ -364,10 +365,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function raw()
     {
         $this->assertInstanceOf('Karla\Program\Convert', Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -377,10 +378,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function validProgram()
     {
         $this->assertTrue(Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -392,10 +393,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function rotate()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -410,10 +411,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      *
      */
+    #[Test]
     public function rotateTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -428,10 +429,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test that file paths with spaces are properly escaped using escapeshellarg()
      *
-     * @test
      *
      *
      */
+    #[Test]
     public function inputfileWithSpacesIsEscaped()
     {
         $tempDir = sys_get_temp_dir() . '/karla-security-test';
@@ -462,10 +463,10 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test that output file paths with spaces are properly escaped using escapeshellarg()
      *
-     * @test
      *
      *
      */
+    #[Test]
     public function outputfileWithSpacesIsEscaped()
     {
         $tempOutputDir = sys_get_temp_dir() . '/karla-output-test';
@@ -492,8 +493,8 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test that input() method works identically to in()
      *
-     * @test
      */
+    #[Test]
     public function inputMethodWorksLikeIn()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -507,8 +508,8 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test that input() throws InvalidArgumentException for non-existent file
      *
-     * @test
      */
+    #[Test]
     public function inputMethodThrowsOnInvalidFile()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -520,8 +521,8 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test that output() throws InvalidArgumentException for non-existent directory
      *
-     * @test
      */
+    #[Test]
     public function outputMethodThrowsOnInvalidPath()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -533,8 +534,8 @@ class ConvertTest extends PHPUnit\Framework\TestCase
     /**
      * Test that input() and output() can be mixed with in() and out()
      *
-     * @test
      */
+    #[Test]
     public function inputAndOutputCanMixWithInAndOut()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()

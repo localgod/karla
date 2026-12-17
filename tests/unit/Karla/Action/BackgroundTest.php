@@ -1,10 +1,11 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Background Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function background()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -62,9 +63,9 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function backgroundTwice()
     {
         $this->expectException(BadMethodCallException::class);
@@ -79,9 +80,9 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * 
      */
+    #[Test]
     public function backgroundWithInvalidColor()
     {
         $this->expectException(InvalidArgumentException::class);
@@ -95,10 +96,10 @@ class BackgroundTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function backgroundWithHexColor()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()

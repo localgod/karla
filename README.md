@@ -14,7 +14,7 @@ Karla is an ImageMagick wrapper written in PHP with support for method chaining.
 
 ## Requirements
 
-- PHP 8.0+ (8.2+ recommended)
+- PHP 8.2+
 - ImageMagick 6.x or 7.x
 - PHP extensions: pcre, SPL (default in most distributions)
 - [shell_exec()](http://php.net/manual/en/function.shell-exec.php) must be enabled
@@ -27,7 +27,9 @@ CI matrix tests the following combinations:
 |-----|:-------------:|:-------------:|
 | 8.2 | ✅ Linux      | ✅ Linux      |
 | 8.3 | ✅ Linux      | ✅ Linux      |
-| 8.4 | ✅ Linux/macOS | ✅ Linux/macOS/Windows |
+| 8.4 | ✅ Linux      | ✅ Linux      |
+| 8.5 | ✅ Linux      | ✅ Linux      |
+| 8.6 | ✅ Linux/macOS | ✅ Linux/macOS/Windows |
 
 ## Installation
 

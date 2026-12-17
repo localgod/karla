@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Density Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -44,10 +45,10 @@ class DensityTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function density()
     {
         $actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -62,10 +63,10 @@ class DensityTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function densityAsAnInputputArgument()
     {
     	$actual = Karla::perform(PATH_TO_IMAGEMAGICK)->convert()
@@ -80,9 +81,9 @@ class DensityTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      * @return crop
      */
+    #[Test]
     public function callDensityWithInvalidOutputSelection()
     {
         //$this->expectException(InvalidArgumentException::class);

@@ -3,7 +3,7 @@
 /**
  * CommandResult Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -12,6 +12,7 @@
  */
 
 use Karla\CommandResult;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * CommandResult Test class
@@ -25,8 +26,8 @@ class CommandResultTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function isSuccessReturnsTrueWhenExitCodeIsZero()
     {
         $result = new CommandResult('output', '', 0);
@@ -36,8 +37,8 @@ class CommandResultTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function isSuccessReturnsFalseWhenExitCodeIsNonZero()
     {
         $result = new CommandResult('', 'some error', 1);
@@ -47,8 +48,8 @@ class CommandResultTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function getOutputOrThrowReturnsOutputOnSuccess()
     {
         $result = new CommandResult('expected output', '', 0);
@@ -58,8 +59,8 @@ class CommandResultTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function getOutputOrThrowThrowsOnFailure()
     {
         $this->expectException(\RuntimeException::class);
@@ -71,8 +72,8 @@ class CommandResultTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      */
+    #[Test]
     public function propertiesAreReadonlyAndAccessible()
     {
         $result = new CommandResult('out', 'err', 42);

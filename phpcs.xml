@@ -4,9 +4,6 @@
 
 	<file>src</file>
 
-	<exclude-pattern>*/vendor/*</exclude-pattern>
-	<exclude-pattern>*/bin/*</exclude-pattern>
-
 	<arg name="report" value="full" />
 	<arg value="sp" />
 

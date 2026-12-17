@@ -1,11 +1,12 @@
 <?php
 use Karla\Karla;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
  * Karla Test file
  *
- * PHP Version 8.0<
+ * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
@@ -65,10 +66,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function perform()
     {
         $this->requireImageMagick();
@@ -78,10 +79,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test that the constructor is public and creates a valid Karla instance.
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function constructor()
     {
         $this->requireImageMagick();
@@ -91,40 +92,38 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test that the constructor accepts an explicit version and skips detection.
      *
-     * @test
      */
+    #[Test]
     public function constructorWithExplicitVersion()
     {
         $karla = new Karla(sys_get_temp_dir(), null, 7);
         $this->assertInstanceOf('Karla\Karla', $karla);
 
         $ref = new \ReflectionProperty(Karla::class, 'version');
-        $ref->setAccessible(true);
         $this->assertSame(7, $ref->getValue($karla));
     }
 
     /**
      * Test that perform() accepts and passes through an explicit version.
      *
-     * @test
      */
+    #[Test]
     public function performWithExplicitVersion()
     {
         $karla = Karla::perform(sys_get_temp_dir(), null, 6);
         $this->assertInstanceOf('Karla\Karla', $karla);
 
         $ref = new \ReflectionProperty(Karla::class, 'version');
-        $ref->setAccessible(true);
         $this->assertSame(6, $ref->getValue($karla));
     }
 
     /**
      * Test that the constructor throws an exception for an invalid path.
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function constructorWithInvalidPath()
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -134,10 +133,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test that each call to perform() returns a fresh instance.
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function performReturnsFreshInstance()
     {
         $this->requireImageMagick();
@@ -149,10 +148,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function raw()
     {
         $this->requireImageMagick();
@@ -163,10 +162,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function convert()
     {
         $this->requireImageMagick();
@@ -177,10 +176,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function identify()
     {
         $this->requireImageMagick();
@@ -191,10 +190,10 @@ class KarlaTest extends PHPUnit\Framework\TestCase
     /**
      * Test
      *
-     * @test
      *
      * 
      */
+    #[Test]
     public function composite()
     {
         $this->requireImageMagick();
