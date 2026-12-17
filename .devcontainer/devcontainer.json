@@ -6,7 +6,7 @@
 	"image": "mcr.microsoft.com/devcontainers/php:8.5-trixie",
 	"features": {
 		// Node is only needed for the VuePress docs.
-		"ghcr.io/devcontainers/features/node:1": {
+		"ghcr.io/devcontainers/features/node:2": {
 			"version": "24"
 		},
 		"ghcr.io/devcontainers/features/github-cli:1": {}
