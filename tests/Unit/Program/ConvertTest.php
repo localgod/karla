@@ -347,7 +347,9 @@ final class ConvertTest extends TestCase
 
         $command = self::karlaFor(6)->convert()->input($input)->output($output)->getCommand();
 
-        self::assertCommand(6, 'convert', escapeshellarg($input) . ' ' . escapeshellarg($output), $command);
+        // Karla resolves the input path (on Windows that also turns / into \)
+        $resolved = (string) realpath($input);
+        self::assertCommand(6, 'convert', escapeshellarg($resolved) . ' ' . escapeshellarg($output), $command);
     }
 
     #[Test]

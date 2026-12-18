@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   height are now `null`, as for plain output.
 - `Convert::output()` with a null byte in the file name threw PHP's `ValueError` instead of the documented
   `InvalidArgumentException`.
+- On ImageMagick 6, `Support::gravity()` always rejected names for `Composite`. `composite` can't list gravities, and
+  the fallback to `convert` built an invalid path from the command prefix, so it ran `composite -list` anyway.
 
 ### Security
 - File paths in commands are escaped with `escapeshellarg()`, so a file name can no longer inject shell commands.

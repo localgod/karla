@@ -65,20 +65,14 @@ class Support
                 return $binary;
             }
 
-            // IM6 - replace composite with convert
-            // Get the directory and construct convert path
-            $dirPath = dirname($binary);
-            $convertBin = Platform::getBinary('convert');
-
-            $result = $dirPath . DIRECTORY_SEPARATOR . $convertBin;
-
-            // If convert doesn't exist, try using the original binary anyway
-            // (it might work in some configurations)
-            if (!file_exists($result) && !is_executable($result)) {
+            // IM6 - use convert from the same place. The binary is a bin path prefix plus the program (on Unix
+            // "export PATH=...;composite"), so swap the program name rather than building a path from dirname().
+            $compositeBin = Platform::getBinary('composite');
+            if (! str_ends_with($binary, $compositeBin)) {
                 return $binary;
             }
 
-            return $result;
+            return substr($binary, 0, -strlen($compositeBin)) . Platform::getBinary('convert');
         }
 
         // For Convert and Identify, use their binary as-is (they support -list)
