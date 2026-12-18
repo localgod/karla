@@ -4,120 +4,268 @@ declare(strict_types=1);
 
 namespace Karla\Tests\Unit;
 
+use Karla\Command;
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\ProcessFailedException;
+use Karla\Exception\RuntimeException;
+use Karla\ImageInfo;
 use Karla\Karla;
-use Karla\Program\Composite;
-use Karla\Program\Convert;
-use Karla\Program\Identify;
+use Karla\Listing;
+use Karla\Option;
+use Karla\Resolution;
+use Karla\ResolutionUnit;
+use Karla\Resource;
+use Karla\Tests\Support\FakeProcessRunner;
 use Karla\Tests\TestCase;
+use Karla\Tool;
+use Karla\Version;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\IgnoreDeprecations;
-use PHPUnit\Framework\Attributes\RequiresOperatingSystem;
 use PHPUnit\Framework\Attributes\Test;
 
 #[CoversClass(Karla::class)]
+#[CoversClass(ImageInfo::class)]
+#[CoversClass(Resolution::class)]
+#[CoversClass(Option::class)]
+#[CoversClass(Command::class)]
+#[CoversClass(ProcessFailedException::class)]
 final class KarlaTest extends TestCase
 {
     #[Test]
-    public function createsEachProgram(): void
+    public function rejectsAMissingFolder(): void
     {
-        $karla = self::karlaFor(7);
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('does not exist');
 
-        self::assertInstanceOf(Convert::class, $karla->convert());
-        self::assertInstanceOf(Identify::class, $karla->identify());
-        self::assertInstanceOf(Composite::class, $karla->composite());
+        new Karla($this->tempDir() . '/missing', Version::Seven);
     }
 
     /**
-     * @return iterable<string, array{int}>
+     * @return iterable<string, array{array<string, string>, Version}>
      */
-    public static function versions(): iterable
+    public static function installations(): iterable
     {
-        yield 'ImageMagick 6' => [6];
-        yield 'ImageMagick 7' => [7];
-    }
-
-    #[Test]
-    #[DataProvider('versions')]
-    public function usesTheGivenVersionWithoutDetectingIt(int $version): void
-    {
-        // The bin path has no ImageMagick, so the commands show the version wasn't detected
-        $command = self::karlaFor($version)->identify()->in(self::fixture('demo.jpg'))->getCommand();
-
-        self::assertCommand($version, 'identify', self::demoImage(), $command);
-    }
-
-    #[Test]
-    public function rejectsAMissingBinPath(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Bin path not found');
-
-        new Karla($this->tempDir() . '/missing/');
-    }
-
-    #[Test]
-    public function rejectsABinPathWithoutImageMagick(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('ImageMagick could not be located');
-
-        new Karla($this->tempDir());
-    }
-
-    #[Test]
-    public function rawOnlyRunsImageMagickPrograms(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage("'notaprogram' is not an ImageMagick program");
-
-        self::karlaFor(7)->raw('notaprogram');
-    }
-
-    #[Test]
-    #[DataProvider('versions')]
-    #[IgnoreDeprecations]
-    public function deprecatedPerformReturnsANewInstanceEachTime(int $version): void
-    {
-        $binPath = dirname(self::fixture('demo.jpg'));
-        self::expectPerformDeprecation($this);
-
-        self::assertNotSame(Karla::perform($binPath, null, $version), Karla::perform($binPath, null, $version));
-    }
-
-    #[Test]
-    #[IgnoreDeprecations]
-    public function deprecatedPerformNamesTheMissingBinPath(): void
-    {
-        $binPath = $this->tempDir() . '/missing/';
-
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage($binPath);
-        self::expectPerformDeprecation($this);
-
-        Karla::perform($binPath);
+        yield 'ImageMagick 7' => [['magick' => 'Version: ImageMagick 7.1.1-43 Q16'], Version::Seven];
+        yield 'ImageMagick 6' => [['convert' => 'Version: ImageMagick 6.9.12-98 Q16'], Version::Six];
+        yield 'magick that is not ImageMagick' => [
+            ['magick' => 'something else', 'convert' => 'Version: ImageMagick 6.9.12-98'],
+            Version::Six,
+        ];
     }
 
     /**
-     * PHP 8.4 reports calls to methods marked #[\Deprecated]; earlier versions ignore the attribute.
+     * @param array<string, string> $binaries Binary name => its -version output
      */
-    private static function expectPerformDeprecation(self $test): void
+    #[Test]
+    #[DataProvider('installations')]
+    public function detectsTheVersion(array $binaries, Version $expected): void
     {
-        if (PHP_VERSION_ID >= 80400) {
-            $test->expectUserDeprecationMessage('Method Karla\\Karla::perform() is deprecated since 1.2.0, '
-                . 'use new Karla($binPath, $cache, $version) instead');
+        $runner = $this->fakeInstallation($this->tempDir(), $binaries);
+
+        self::assertSame($expected, (new Karla($this->tempDir(), null, $runner))->version());
+    }
+
+    #[Test]
+    public function rejectsAFolderWithoutImageMagick(): void
+    {
+        // Such as Windows' own convert.exe, which converts disks
+        $runner = $this->fakeInstallation($this->tempDir(), ['convert' => 'Converts FAT volumes to NTFS']);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('ImageMagick was not found');
+
+        new Karla($this->tempDir(), null, $runner);
+    }
+
+    #[Test]
+    public function detectsImageMagickOnThePath(): void
+    {
+        $folder = $this->tempDir() . '/bin';
+        mkdir($folder);
+        $runner = $this->fakeInstallation($folder, ['magick' => 'Version: ImageMagick 7.1.1-43']);
+        $path = (string) getenv('PATH');
+        putenv('PATH=' . $this->tempDir() . '/empty' . PATH_SEPARATOR . $folder);
+
+        try {
+            $karla = Karla::detect($runner);
+        } finally {
+            putenv('PATH=' . $path);
+        }
+
+        $karla->raw(Tool::Convert, '-version');
+
+        self::assertSame(Version::Seven, $karla->version());
+        self::assertSame(Version::binary($folder, 'magick'), $runner->lastCommand()->arguments[0]);
+    }
+
+    #[Test]
+    public function failsWhenNoImageMagickIsOnThePath(): void
+    {
+        $path = (string) getenv('PATH');
+        putenv('PATH=' . $this->tempDir());
+
+        try {
+            $this->expectException(InvalidArgumentException::class);
+            $this->expectExceptionMessage('ImageMagick was not found on PATH');
+
+            Karla::detect(new FakeProcessRunner());
+        } finally {
+            putenv('PATH=' . $path);
         }
     }
 
     #[Test]
-    #[RequiresOperatingSystem('Linux|Darwin')]
-    public function putsTheBinPathFirstOnPathAndQuotesIt(): void
+    public function identifiesAnImage(): void
     {
-        $binPath = $this->tempDir() . '/image magick/';
-        mkdir($binPath);
+        $runner = (new FakeProcessRunner())->answer('-format', "100|80|JPEG|8|sRGB|72|72|Undefined\n");
 
-        $command = (new Karla($binPath, null, 7))->identify()->in(self::fixture('demo.jpg'))->getCommand();
+        $info = self::karlaFor(Version::Seven, $runner)->identify(self::fixture('demo.jpg'));
 
-        self::assertStringStartsWith('export PATH=' . escapeshellarg($binPath) . ':"$PATH";magick identify ', $command);
+        self::assertEquals(new ImageInfo(self::fixture('demo.jpg'), 100, 80, 'JPEG', 8, 'sRGB', null), $info);
+        self::assertArguments(
+            Version::Seven,
+            Tool::Identify,
+            ['-ping', '-format', '%w|%h|%m|%z|%[colorspace]|%x|%y|%U', self::fixture('demo.jpg') . '[0]'],
+            $runner->lastCommand()
+        );
+    }
+
+    #[Test]
+    public function readsTheResolutionAndItsUnit(): void
+    {
+        $runner = (new FakeProcessRunner())->answer('-format', '100|100|PNG|8|sRGB|118.11|118.11|PixelsPerCentimeter');
+
+        $resolution = self::karlaFor(Version::Six, $runner)->identify(self::fixture('demo.jpg'))->resolution;
+
+        self::assertEquals(new Resolution(118.11, 118.11, ResolutionUnit::PixelsPerCentimeter), $resolution);
+    }
+
+    #[Test]
+    public function identifiesWithAnExplicitFormat(): void
+    {
+        $runner = (new FakeProcessRunner())->answer('-format', '1|1|JPEG|8|sRGB|72|72|Undefined');
+
+        self::karlaFor(Version::Seven, $runner)->identify(self::fixture('demo.jpg'), 'jpeg');
+
+        self::assertContains('jpeg:' . self::fixture('demo.jpg') . '[0]', $runner->lastCommand()->arguments);
+    }
+
+    #[Test]
+    public function rejectsUnexpectedIdentifyOutput(): void
+    {
+        $runner = (new FakeProcessRunner())->answer('-format', 'garbage');
+
+        $this->expectException(RuntimeException::class);
+
+        self::karlaFor(Version::Seven, $runner)->identify(self::fixture('demo.jpg'));
+    }
+
+    #[Test]
+    public function readsAListOnceAndIgnoresCase(): void
+    {
+        $runner = (new FakeProcessRunner())->answer('-list', "sRGB\nGray\n  CMYK  \n");
+        $karla = self::karlaFor(Version::Seven, $runner);
+
+        self::assertTrue($karla->supports(Listing::Colorspace, 'srgb'));
+        self::assertTrue($karla->supports(Listing::Colorspace, ' CMYK'));
+        self::assertFalse($karla->supports(Listing::Colorspace, 'brg'));
+        self::assertCount(1, $runner->commands);
+        self::assertArguments(Version::Seven, Tool::Convert, ['-list', 'colorspace'], $runner->lastCommand());
+    }
+
+    #[Test]
+    public function readsFormatNamesFromTheFormatList(): void
+    {
+        $list = "   Format  Mode  Description\n------\n"
+            . "      JPEG* JPEG      rw-   Joint Photographic\n"
+            . "       PNG* PNG       rw+\n";
+        $karla = self::karlaFor(Version::Six, (new FakeProcessRunner())->answer('-list', $list));
+
+        self::assertTrue($karla->supports(Listing::Format, 'png'));
+        self::assertTrue($karla->supports(Listing::Format, 'JPEG'));
+        self::assertFalse($karla->supports(Listing::Format, 'heic'));
+    }
+
+    #[Test]
+    public function addsLimitsToACopy(): void
+    {
+        $runner = new FakeProcessRunner();
+        $karla = self::karlaFor(Version::Seven, $runner);
+
+        $limited = $karla->withLimit(Resource::Memory, '256MiB')->withLimit(Resource::Time, '30');
+        $limited->raw(Tool::Convert, '-version');
+        $karla->raw(Tool::Convert, '-version');
+
+        self::assertNotSame($karla, $limited);
+        self::assertArguments(
+            Version::Seven,
+            Tool::Convert,
+            ['-limit', 'memory', '256MiB', '-limit', 'time', '30', '-version'],
+            $runner->commands[0]
+        );
+        self::assertArguments(Version::Seven, Tool::Convert, ['-version'], $runner->commands[1]);
+    }
+
+    #[Test]
+    public function rejectsALimitThatIsNotAnAmount(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        self::karlaFor(Version::Seven)->withLimit(Resource::Memory, '1; rm -rf /');
+    }
+
+    #[Test]
+    public function putsTheBinPathFirstOnThePath(): void
+    {
+        $runner = new FakeProcessRunner();
+
+        self::karlaFor(Version::Seven, $runner)->raw(Tool::Convert, '-version');
+
+        $environment = $runner->lastCommand()->environment;
+        $path = $environment['PATH'] ?? $environment['Path'] ?? '';
+        self::assertStringStartsWith(self::BIN_PATH . PATH_SEPARATOR, $path);
+    }
+
+    #[Test]
+    public function throwsWithImageMagicksErrorWhenACommandFails(): void
+    {
+        $runner = (new FakeProcessRunner())->answer('-bogus', '', "unrecognized option `-bogus'", 1);
+
+        try {
+            self::karlaFor(Version::Seven, $runner)->raw(Tool::Convert, '-bogus');
+            self::fail('No exception');
+        } catch (ProcessFailedException $exception) {
+            $expected = "ImageMagick failed (exit code 1): unrecognized option `-bogus'";
+            self::assertSame($expected, $exception->getMessage());
+            self::assertSame(1, $exception->result->exitCode);
+            self::assertSame($runner->lastCommand(), $exception->command);
+        }
+    }
+
+    #[Test]
+    public function rejectsMissingInputImages(): void
+    {
+        $karla = self::karlaFor(Version::Seven);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        $karla->composite(self::fixture('demo.jpg'), '/no/such/overlay.png');
+    }
+
+    /**
+     * Create empty binaries in a folder and a runner that answers their -version.
+     *
+     * @param array<string, string> $binaries Binary name => its -version output
+     */
+    private function fakeInstallation(string $folder, array $binaries): FakeProcessRunner
+    {
+        $runner = new FakeProcessRunner();
+        foreach ($binaries as $name => $output) {
+            $binary = Version::binary($folder, $name);
+            touch($binary);
+            $runner->answer($binary, $output);
+        }
+
+        return $runner;
     }
 }

@@ -50,13 +50,11 @@
         <div class="hero-code">
           <pre><code>use Karla\Karla;
 
-$karla = new Karla('/usr/bin/');
-$karla-&gt;convert()
-    -&gt;input('photo.jpg')
+$karla = Karla::detect();
+$karla-&gt;convert('photo.jpg')
     -&gt;resize(800, 600)
     -&gt;quality(85)
-    -&gt;output('photo-small.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('photo-small.jpg');</code></pre>
         </div>
       </div>
     </section>
@@ -67,7 +65,7 @@ $karla-&gt;convert()
         <div class="cards">
           <div class="card">
             <h3>Reads like the operation</h3>
-            <p>Each method adds one ImageMagick option, so a chain reads top to bottom like the edit it describes.</p>
+            <p>Each method adds one ImageMagick option, so a chain reads top to bottom like the edit it describes. Edits are immutable, so one edit can branch into several results.</p>
           </div>
           <div class="card">
             <h3>All of ImageMagick</h3>
@@ -93,7 +91,7 @@ $karla-&gt;convert()
           <ul class="checklist">
             <li>PHP 8.2 or later</li>
             <li>ImageMagick 6 or 7, found automatically</li>
-            <li><code>shell_exec()</code> and <code>proc_open()</code> enabled</li>
+            <li><code>proc_open()</code> enabled</li>
           </ul>
           <p class="muted">Tested combinations are listed in the <a href="https://github.com/localgod/karla#supported-versions">README</a>.</p>
         </div>
@@ -103,7 +101,7 @@ $karla-&gt;convert()
     <section class="section" id="examples" aria-labelledby="examples-title">
       <div class="container">
         <h2 id="examples-title" class="section-title">Examples</h2>
-        <p class="section-intro">Each example shows the Karla code next to the same edit with the <a href="https://www.php.net/manual/en/book.imagick.php">Imagick extension</a> and the ImageMagick command Karla runs. The examples use <code>$karla = new Karla('/usr/bin/');</code>. On ImageMagick 6 the command starts with <code>convert</code> instead of <code>magick</code>.</p>
+        <p class="section-intro">Each example shows the Karla code next to the same edit with the <a href="https://www.php.net/manual/en/book.imagick.php">Imagick extension</a> and the ImageMagick command Karla runs. The examples use <code>$karla = Karla::detect();</code>, which finds ImageMagick on the <code>PATH</code>. On ImageMagick 6 the command starts with <code>convert</code> instead of <code>magick</code>.</p>
 
     <article class="example" id="format">
       <div class="example-text">
@@ -122,10 +120,8 @@ $karla-&gt;convert()
         </div>
         <div class="panel" role="tabpanel" id="panel-format-karla" aria-labelledby="tab-format-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
-    -&gt;output('demo.png')
-    -&gt;execute();</code></pre>
+          <pre><code>$karla-&gt;convert('demo.jpg')
+    -&gt;save('demo.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-format-imagick" aria-labelledby="tab-format-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -157,11 +153,9 @@ $image-&gt;writeImage('demo.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-resize-karla" aria-labelledby="tab-resize-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;resize(100, 100)
-    -&gt;output('demo-100x100.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-100x100.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-resize-imagick" aria-labelledby="tab-resize-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -193,11 +187,9 @@ $image-&gt;writeImage('demo-100x100.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-quality-karla" aria-labelledby="tab-quality-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;quality(10)
-    -&gt;output('demo-low.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-low.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-quality-imagick" aria-labelledby="tab-quality-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -229,11 +221,9 @@ $image-&gt;writeImage('demo-low.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-crop-karla" aria-labelledby="tab-crop-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;crop(100, 100, 50, 50)
-    -&gt;output('demo-crop.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-crop.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-crop-imagick" aria-labelledby="tab-crop-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -266,11 +256,9 @@ $image-&gt;writeImage('demo-crop.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-flip-karla" aria-labelledby="tab-flip-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;flip()
-    -&gt;output('demo-flip.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-flip.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-flip-imagick" aria-labelledby="tab-flip-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -302,11 +290,9 @@ $image-&gt;writeImage('demo-flip.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-flop-karla" aria-labelledby="tab-flop-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;flop()
-    -&gt;output('demo-flop.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-flop.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-flop-imagick" aria-labelledby="tab-flop-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -338,11 +324,9 @@ $image-&gt;writeImage('demo-flop.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-grayscale-karla" aria-labelledby="tab-grayscale-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
-    -&gt;type('Grayscale')
-    -&gt;output('demo-grayscale.jpg')
-    -&gt;execute();</code></pre>
+          <pre><code>$karla-&gt;convert('demo.jpg')
+    -&gt;type(ImageType::Grayscale)
+    -&gt;save('demo-grayscale.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-grayscale-imagick" aria-labelledby="tab-grayscale-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -374,11 +358,9 @@ $image-&gt;writeImage('demo-grayscale.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-sepia-karla" aria-labelledby="tab-sepia-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;sepia(80)
-    -&gt;output('demo-sepia.jpg')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-sepia.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-sepia-imagick" aria-labelledby="tab-sepia-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -410,13 +392,11 @@ $image-&gt;writeImage('demo-sepia.jpg');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-polaroid-karla" aria-labelledby="tab-polaroid-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
-    -&gt;polaroid(10)
-    -&gt;bordercolor('#ffffff')
+          <pre><code>$karla-&gt;convert('demo.jpg')
+    -&gt;borderColor('#ffffff')
     -&gt;background('#000000')
-    -&gt;output('demo-polaroid.png')
-    -&gt;execute();</code></pre>
+    -&gt;polaroid(10)
+    -&gt;save('demo-polaroid.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-polaroid-imagick" aria-labelledby="tab-polaroid-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -449,11 +429,9 @@ $image-&gt;writeImage('demo-polaroid.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-rotate-karla" aria-labelledby="tab-rotate-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
+          <pre><code>$karla-&gt;convert('demo.jpg')
     -&gt;rotate(-45, 'gray')
-    -&gt;output('demo-rotate.png')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-rotate.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-rotate-imagick" aria-labelledby="tab-rotate-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -485,13 +463,10 @@ $image-&gt;writeImage('demo-rotate.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-composite-karla" aria-labelledby="tab-composite-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;composite()
-    -&gt;changefile('logo.png')
-    -&gt;basefile('demo.jpg')
-    -&gt;gravity('southeast')
+          <pre><code>$karla-&gt;composite('demo.jpg', 'logo.png')
+    -&gt;gravity(Gravity::SouthEast)
     -&gt;dissolve(60)
-    -&gt;outputfile('demo-composite.png')
-    -&gt;execute();</code></pre>
+    -&gt;save('demo-composite.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-composite-imagick" aria-labelledby="tab-composite-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
@@ -530,11 +505,10 @@ $image-&gt;writeImage('demo-composite.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-raw-karla" aria-labelledby="tab-raw-karla" data-view="karla">
           <p class="panel-label">Karla</p>
-          <pre><code>$karla-&gt;convert()
-    -&gt;input('demo.jpg')
-    -&gt;raw('-vignette 5x65000 -gaussian-blur 20')
-    -&gt;output('demo-magic.png')
-    -&gt;execute();</code></pre>
+          <pre><code>$karla-&gt;convert('demo.jpg')
+    -&gt;raw('-vignette', '5x65000')
+    -&gt;raw('-gaussian-blur', '20')
+    -&gt;save('demo-magic.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-raw-imagick" aria-labelledby="tab-raw-imagick" data-view="imagick">
           <p class="panel-label">Imagick</p>
