@@ -1,0 +1,99 @@
+Image:
+  Filename: ppc.jpg
+  Permissions: rw-r--r--
+  Format: JPEG (Joint Photographic Experts Group JFIF format)
+  Mime type: image/jpeg
+  Class: DirectClass
+  Geometry: 100x100+0+0
+  Resolution: 118x118
+  Print size: 0.847458x0.847458
+  Units: PixelsPerCentimeter
+  Colorspace: sRGB
+  Type: Palette
+  Base type: Undefined
+  Endianness: Undefined
+  Depth: 8-bit
+  Channels: 3.0
+  Channel depth:
+    Red: 1-bit
+    Green: 1-bit
+    Blue: 8-bit
+  Channel statistics:
+    Pixels: 10000
+    Red:
+      min: 0  (0)
+      max: 0 (0)
+      mean: 0 (0)
+      median: 0 (0)
+      standard deviation: 0 (0)
+      kurtosis: 0
+      skewness: 0
+      entropy: 0
+    Green:
+      min: 0  (0)
+      max: 0 (0)
+      mean: 0 (0)
+      median: 0 (0)
+      standard deviation: 0 (0)
+      kurtosis: 0
+      skewness: 0
+      entropy: 0
+    Blue:
+      min: 254  (0.996078)
+      max: 254 (0.996078)
+      mean: 254 (0.996078)
+      median: 254 (0.996078)
+      standard deviation: 0 (0)
+      kurtosis: 0
+      skewness: 0
+      entropy: 0
+  Image statistics:
+    Overall:
+      min: 0  (0)
+      max: 254 (0.996078)
+      mean: 84.6667 (0.332026)
+      median: 84.6667 (0.332026)
+      standard deviation: 0 (0)
+      kurtosis: 0
+      skewness: 0
+      entropy: 0
+  Colors: 1
+  Histogram:
+         10000: (0,0,254) #0000FE srgb(0,0,254)
+  Rendering intent: Perceptual
+  Gamma: 0.454545
+  Chromaticity:
+    red primary: (0.64,0.33,0.03)
+    green primary: (0.3,0.6,0.1)
+    blue primary: (0.15,0.06,0.79)
+    white point: (0.3127,0.329,0.3583)
+  Matte color: grey74
+  Background color: white
+  Border color: srgb(223,223,223)
+  Transparent color: black
+  Interlace: None
+  Intensity: Undefined
+  Compose: Over
+  Page geometry: 100x100+0+0
+  Dispose: Undefined
+  Iterations: 0
+  Compression: JPEG
+  Quality: 92
+  Orientation: Undefined
+  Properties:
+    date:create: 2026-12-18T15:55:57+00:00
+    date:modify: 2026-12-18T15:55:57+00:00
+    date:timestamp: 2026-12-18T15:55:57+00:00
+    jpeg:colorspace: 2
+    jpeg:sampling-factor: 1x1,1x1,1x1
+    signature: 821f0a673eef6195fe519d7db354ea320d940e2573eef607d101e50e1c516457
+  Artifacts:
+    verbose: true
+  Tainted: False
+  Filesize: 415B
+  Number pixels: 10000
+  Pixel cache type: Memory
+  Pixels per second: 52.2761MP
+  User time: 0.000u
+  Elapsed time: 0:01.000
+  Version: ImageMagick 7.1.1-43 Q16 aarch64 22550 https://imagemagick.org

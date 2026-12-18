@@ -115,12 +115,15 @@ class MetaData extends \SplFileInfo
             $this->parseColorspace();
             parent::__construct($this->parseFilename());
         } else {
-            $info = explode(" ", $imageinfo);
-            $this->imageinfo['Image'] = $info[0];
-            $this->imageinfo['Format'] = $info[1];
-            $this->imageinfo['Geometry'] = $info[3];
-            $this->imageinfo['Depth'] = $info[4];
-            $this->imageinfo['Colorspace'] = $info[5];
+            // "<file> <format> <size> <page geometry> <depth> <colorspace> ...". Match from the format onwards, as the
+            // file name may contain spaces.
+            $info = [];
+            preg_match('/^(.*) (\S+) (\d+x\d+) (\d+x\d+[+-]\d+[+-]\d+) (\S+) (\S+)/', $imageinfo, $info);
+            $this->imageinfo['Image'] = $info[1] ?? '';
+            $this->imageinfo['Format'] = $info[2] ?? '';
+            $this->imageinfo['Geometry'] = $info[4] ?? '';
+            $this->imageinfo['Depth'] = $info[5] ?? '';
+            $this->imageinfo['Colorspace'] = $info[6] ?? '';
             $this->imageinfo['Resolution'] = 'x';
             $this->imageinfo['Units'] = '';
             $this->parseFileformat();
@@ -252,7 +255,12 @@ class MetaData extends \SplFileInfo
      */
     private function parseFilename(): string
     {
-        return $this->verbose ? $this->parseVerbose('Image') : $this->parse('Image');
+        if (! $this->verbose) {
+            return $this->parse('Image');
+        }
+
+        // ImageMagick 6 prints "Image: <file>"; ImageMagick 7 prints "Image:" and the name under "Filename:"
+        return $this->parseVerbose('Image') ?: $this->parseVerbose('Filename');
     }
 
     /**
@@ -311,7 +319,8 @@ class MetaData extends \SplFileInfo
     private function parseResolution(): void
     {
         $resolution = $this->verbose ? $this->parseVerbose('Resolution') : $this->parse('Resolution');
-        $this->resolution = array_map('intval', explode("x", $resolution));
+        // Images without a resolution have no Resolution line
+        $this->resolution = $resolution === '' ? [] : array_map('intval', explode("x", $resolution));
     }
 
     /**
