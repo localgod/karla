@@ -99,7 +99,13 @@ abstract class TestCase extends PHPUnitTestCase
                 continue;
             }
             $path = $dir . DIRECTORY_SEPARATOR . $entry;
-            is_dir($path) && ! is_link($path) ? self::removeDirectory($path) : unlink($path);
+            if (is_dir($path) && ! is_link($path)) {
+                self::removeDirectory($path);
+                continue;
+            }
+            // Windows can't delete read-only files
+            @chmod($path, 0644);
+            unlink($path);
         }
         rmdir($dir);
     }

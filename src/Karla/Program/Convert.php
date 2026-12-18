@@ -112,10 +112,7 @@ class Convert extends ImageMagick implements Program
         }
 
         $filePath = PathValidator::validatePath($filePath);
-
-        if (is_writeable($filePath)) {
-            $this->inputFile = escapeshellarg($filePath);
-        }
+        $this->inputFile = escapeshellarg($filePath);
 
         return $this;
     }

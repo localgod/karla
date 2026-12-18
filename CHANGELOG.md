@@ -59,6 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `InvalidArgumentException`.
 - On Linux and macOS, Karla added its bin path to the end of `PATH`, so an ImageMagick elsewhere on `PATH` ran instead
   of the one in the configured folder. The bin path now comes first, and a path with spaces is quoted.
+- `Convert::input()` ignored a read-only input file, so the command then failed with "without an input file". It
+  only needs to be readable.
 - On ImageMagick 6, `Support::gravity()` always rejected names for `Composite`. `composite` can't list gravities, and
   the fallback to `convert` built an invalid path from the command prefix, so it ran `composite -list` anyway.
 
