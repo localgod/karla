@@ -115,9 +115,13 @@ class Query
      */
     final public function isOptionSet(string $lookop, array $optionList): bool
     {
+        // Compare whole flags (-resize, +profile), so "size" doesn't match "-resize" and values never match
+        $flag = ltrim(trim($lookop), '-+');
         foreach ($optionList as $option) {
-            if (strstr($option, trim($lookop))) {
-                return true;
+            foreach (preg_split('/\s+/', trim($option)) ?: [] as $token) {
+                if (in_array($token[0] ?? '', ['-', '+'], true) && substr($token, 1) === $flag) {
+                    return true;
+                }
             }
         }
 
