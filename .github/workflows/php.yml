@@ -60,10 +60,8 @@ jobs:
             php-versions: '8.6'
             imagemagick: '7'
             coverage: true
-          # Only test the latest PHP on Windows and macOS to reduce matrix size.
-          - os: macos-latest
-            php-versions: '8.6'
-            imagemagick: '6'
+          # Only test the latest PHP on Windows and macOS to reduce matrix size. ImageMagick 6 is covered on Linux;
+          # Homebrew's imagemagick@6 is end of life and will be disabled on 2029-04-01.
           - os: macos-latest
             php-versions: '8.6'
             imagemagick: '7'
@@ -104,9 +102,8 @@ jobs:
             MAGICK_DIR=/usr/local/bin
           fi
         elif [ "$RUNNER_OS" == "macOS" ]; then
-          FORMULA=${{ matrix.imagemagick == '6' && 'imagemagick@6' || 'imagemagick' }}
-          brew install "$FORMULA"
-          MAGICK_DIR="$(brew --prefix "$FORMULA")/bin"
+          brew install imagemagick
+          MAGICK_DIR="$(brew --prefix imagemagick)/bin"
         else
           # Windows runner images ship ImageMagick 7; install it only if that ever changes
           command -v magick &> /dev/null || choco install imagemagick -y --no-progress
