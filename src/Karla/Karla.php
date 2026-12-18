@@ -96,8 +96,10 @@ class Karla
             // On Windows, just use the direct path
             $this->binPath = rtrim($binPath, '/\\') . '/';
         } else {
-            // On Unix, use export PATH
-            $this->binPath = 'export PATH=$PATH:' . $binPath . ';';
+            // On Unix, put the bin path first on PATH, so its binaries win over any other ImageMagick on PATH and
+            // ImageMagick still finds helper programs (such as Ghostscript) installed next to it. Quoted, so a path
+            // with spaces stays one entry.
+            $this->binPath = 'export PATH=' . escapeshellarg($binPath) . ':"$PATH";';
         }
 
         $this->cache = $cache;

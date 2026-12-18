@@ -11,6 +11,7 @@ use Karla\Program\Identify;
 use Karla\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RequiresOperatingSystem;
 use PHPUnit\Framework\Attributes\Test;
 
 #[CoversClass(Karla::class)]
@@ -90,5 +91,17 @@ final class KarlaTest extends TestCase
         $this->expectExceptionMessage($binPath);
 
         Karla::perform($binPath);
+    }
+
+    #[Test]
+    #[RequiresOperatingSystem('Linux|Darwin')]
+    public function putsTheBinPathFirstOnPathAndQuotesIt(): void
+    {
+        $binPath = $this->tempDir() . '/image magick/';
+        mkdir($binPath);
+
+        $command = (new Karla($binPath, null, 7))->identify()->in(self::fixture('demo.jpg'))->getCommand();
+
+        self::assertStringStartsWith('export PATH=' . escapeshellarg($binPath) . ':"$PATH";magick identify ', $command);
     }
 }
