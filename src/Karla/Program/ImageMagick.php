@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -19,134 +18,64 @@ namespace Karla\Program;
 use Karla\Cache;
 use Karla\CommandResult;
 use Karla\Query;
+use Karla\Exception\BadMethodCallException;
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\RuntimeException;
 
 /**
  * Class for wrapping ImageMagick arguments used by all tools
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 abstract class ImageMagick implements \Karla\Program
 {
-    /**
-     * ImageMagick tool animate
-     *
-     * @var string
-     */
+    /** ImageMagick tool animate */
     public const IMAGEMAGICK_ANIMATE = 'animate';
 
-    /**
-     * ImageMagick tool compare
-     *
-     * @var string
-     */
+    /** ImageMagick tool compare */
     public const IMAGEMAGICK_COMPARE = 'compare';
 
-    /**
-     * ImageMagick tool composite
-     *
-     * @var string
-     */
+    /** ImageMagick tool composite */
     public const IMAGEMAGICK_COMPOSITE = 'composite';
 
-    /**
-     * ImageMagick tool
-     *
-     * @var string
-     */
+    /** ImageMagick tool */
     public const IMAGEMAGICK_CONJURE = 'conjure';
 
-    /**
-     * ImageMagick tool conjure
-     *
-     * @var string
-     */
+    /** ImageMagick tool conjure */
     public const IMAGEMAGICK_CONVERT = 'convert';
 
-    /**
-     * ImageMagick tool display
-     *
-     * @var string
-     */
+    /** ImageMagick tool display */
     public const IMAGEMAGICK_DISPLAY = 'display';
 
-    /**
-     * ImageMagick tool identify
-     *
-     * @var string
-     */
+    /** ImageMagick tool identify */
     public const IMAGEMAGICK_IDENTIFY = 'identify';
 
-    /**
-     * ImageMagick tool import
-     *
-     * @var string
-     */
+    /** ImageMagick tool import */
     public const IMAGEMAGICK_IMPORT = 'import';
 
-    /**
-     * ImageMagick tool mogrify
-     *
-     * @var string
-     */
+    /** ImageMagick tool mogrify */
     public const IMAGEMAGICK_MOGRIFY = 'mogrify';
 
-    /**
-     * ImageMagick tool montage
-     *
-     * @var string
-     */
+    /** ImageMagick tool montage */
     public const IMAGEMAGICK_MONTAGE = 'montage';
 
-    /**
-     * ImageMagick tool stream
-     *
-     * @var string
-     */
+    /** ImageMagick tool stream */
     public const IMAGEMAGICK_STREAM = 'stream';
 
-    /**
-     * ImageMagick unified command (v7+)
-     *
-     * @var string
-     */
+    /** ImageMagick unified command (v7+) */
     public const IMAGEMAGICK_MAGICK = 'magick';
 
-    /**
-     * Path to binaries
-     *
-     * @var string
-     */
+    /** Path to binaries */
     public string $binPath;
 
-    /**
-     * ImageMagick major version
-     *
-     * @var int|null
-     */
+    /** ImageMagick major version */
     protected int|null $version = null;
 
-    /**
-     * Name of binary
-     *
-     * @var string
-     */
+    /** Name of binary */
     protected string $bin;
 
-    /**
-     * Cache controller
-     *
-     * @var Cache
-     */
+    /** Cache controller */
     protected Cache|null $cache;
 
-    /**
-     * The current query
-     *
-     * @var Query
-     */
+    /** The current query */
     private Query $query;
 
     /**
@@ -169,11 +98,11 @@ abstract class ImageMagick implements \Karla\Program
         \Karla\Cache|null $cache = null,
         int|null $version = null
     ) {
-        if ($binPath == '') {
-            throw new \InvalidArgumentException('Invalid bin path');
+        if ($binPath === '') {
+            throw new InvalidArgumentException('Invalid bin path');
         }
-        if ($bin == '') {
-            throw new \InvalidArgumentException('Invalid bin');
+        if ($bin === '') {
+            throw new InvalidArgumentException('Invalid bin');
         }
         $this->binPath = $binPath;
         $this->bin = $bin;
@@ -225,7 +154,7 @@ abstract class ImageMagick implements \Karla\Program
      */
     final public function __clone(): void
     {
-        throw new \BadMethodCallException(
+        throw new BadMethodCallException(
             'Cloning ImageMagick command builders is not supported due to shared mutable state. ' .
             'Create a new instance instead: $karla->convert() or $karla->identify()'
         );
@@ -235,6 +164,7 @@ abstract class ImageMagick implements \Karla\Program
      * Get the binary executable path (for use in -list commands, etc.)
      * This returns just the base binary without full command setup
      */
+    #[\Override]
     public function getBinary(): string
     {
         // For ImageMagick 7+, use 'magick' instead of separate tools
@@ -249,6 +179,7 @@ abstract class ImageMagick implements \Karla\Program
     /**
      * Get the command to run
      */
+    #[\Override]
     public function getCommand(): string
     {
         // For ImageMagick 7+, use 'magick' instead of separate tools
@@ -288,7 +219,7 @@ abstract class ImageMagick implements \Karla\Program
         $process = proc_open($command, $descriptors, $pipes);
 
         if (!is_resource($process)) {
-            throw new \RuntimeException("Failed to execute command: {$command}");
+            throw new RuntimeException("Failed to execute command: {$command}");
         }
 
         fclose($pipes[0]);
@@ -313,6 +244,7 @@ abstract class ImageMagick implements \Karla\Program
      *
      * @deprecated Since 1.2.0, use executeWithResult() for better error handling. Will be removed in 2.0.0.
      */
+    #[\Override]
     public function execute(bool $reset = true): string|object
     {
         $result = $this->executeCommand($this->getCommand());
@@ -364,7 +296,7 @@ abstract class ImageMagick implements \Karla\Program
         $class = new \ReflectionClass(__CLASS__);
         $constants = $class->getConstants();
         foreach ($constants as $constant) {
-            if ($constant == $program) {
+            if ($constant === $program) {
                 return true;
             }
         }

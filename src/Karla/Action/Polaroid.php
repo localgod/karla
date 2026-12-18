@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -18,24 +17,13 @@ namespace Karla\Action;
 
 use Karla\Query;
 use Karla\Action;
+use Karla\Exception\InvalidArgumentException;
 
 /**
  * Class for handling polaroid action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Polaroid implements Action
 {
-    /**
-     * Angle
-     *
-     * @var int
-     */
-    private int $angle;
-
     /**
      * Construct a new polaroid action
      *
@@ -43,22 +31,15 @@ class Polaroid implements Action
      *
      * @throws \InvalidArgumentException If the supplied angle is not an integer between 0 and 360.
      */
-    public function __construct(int $angle)
+    public function __construct(private readonly int $angle)
     {
         if ($angle > 360 || $angle < 0) {
             $message = 'The supplied angle (' . $angle . ') must be an integer between 0 and 360';
-            throw new \InvalidArgumentException($message);
+            throw new InvalidArgumentException($message);
         }
-        $this->angle = $angle;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('polaroid', Query::ARGUMENT_TYPE_INPUT);

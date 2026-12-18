@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -18,22 +17,14 @@ namespace Karla\Program;
 
 use Karla\CommandBuilder;
 use Karla\PathValidator;
+use Karla\Exception\InvalidArgumentException;
 
 /**
  * Class for wrapping ImageMagicks identify tool
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Identify extends ImageMagick
 {
-    /**
-     * Input file
-     *
-     * @var string
-     */
+    /** Input file */
     protected string $inputFile;
 
     /**
@@ -46,11 +37,11 @@ class Identify extends ImageMagick
     public function in(string $filePath): self
     {
         if (str_contains($filePath, "\0")) {
-            throw new \InvalidArgumentException('Path contains null bytes');
+            throw new InvalidArgumentException('Path contains null bytes');
         }
         if (! file_exists($filePath)) {
             $message = 'The input file path (' . $filePath . ') is invalid or the file could not be located.';
-            throw new \InvalidArgumentException($message);
+            throw new InvalidArgumentException($message);
         }
         $filePath = PathValidator::validatePath($filePath);
         $file = new \SplFileObject($filePath);
@@ -69,6 +60,7 @@ class Identify extends ImageMagick
      *
      * @see Imagemagick#execute()
      */
+    #[\Override]
     public function execute(bool $reset = true, bool $raw = true): string|object
     {
         $result = parent::execute(false);
@@ -99,11 +91,7 @@ class Identify extends ImageMagick
         return $this;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @see Imagemagick#getCommand()
-     */
+    #[\Override]
     public function getCommand(): string
     {
         return (new CommandBuilder($this->getQuery(), $this->binPath, $this->bin, $this->version))
@@ -119,6 +107,7 @@ class Identify extends ImageMagick
      *
      * @see ImageMagick::raw()
      */
+    #[\Override]
     public function raw(string $arguments, bool $input = true): self
     {
         parent::raw($arguments, $input);

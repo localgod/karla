@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -18,11 +17,6 @@ namespace Karla;
 
 /**
  * Helper class for color operations
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Color
 {

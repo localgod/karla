@@ -24,10 +24,7 @@ final class KarlaTest extends IntegrationTestCase
     #[Test]
     public function detectsTheInstalledVersion(): void
     {
-        // Karla caches the detected version per bin path; "./" gives a path it hasn't seen, so detection really runs
-        $karla = new Karla(InstalledImageMagick::binPath() . './');
-
-        $command = $karla->identify()->in(self::fixture('demo.jpg'))->getCommand();
+        $command = self::karla()->identify()->in(self::fixture('demo.jpg'))->getCommand();
 
         self::assertCommand(self::imageMagickVersion(), 'identify', self::demoImage(), $command);
     }

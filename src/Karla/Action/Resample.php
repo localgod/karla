@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -21,27 +20,12 @@ use Karla\Action;
 
 /**
  * Class for handling resample action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Resample implements Action
 {
-    /**
-     * New width
-     *
-     * @var int
-     */
-    private int $newWidth;
+    private readonly int $newWidth;
 
-    /**
-     * New height
-     *
-     * @var int
-     */
-    private int $newHeight;
+    private readonly int $newHeight;
 
     /**
      * Construct a new size action
@@ -54,16 +38,10 @@ class Resample implements Action
     public function __construct(int $newWidth, int|null $newHeight)
     {
         $this->newWidth = $newWidth;
-        $newHeight == null ? $this->newHeight = 0 : $this->newHeight = $newHeight;
+        $this->newHeight = $newHeight ?? 0;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('resample', Query::ARGUMENT_TYPE_INPUT);

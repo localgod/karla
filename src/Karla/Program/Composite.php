@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,13 +15,13 @@ declare(strict_types=1);
 
 namespace Karla\Program;
 
-use InvalidArgumentException;
-use RuntimeException;
 use Karla\Action\Dissolve;
 use Karla\Action\Gravity;
 use Karla\CommandBuilder;
 use Karla\PathValidator;
 use Karla\Platform;
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\RuntimeException;
 
 /**
  * Class for wrapping ImageMagicks composite tool, which places a change image on top of a base image
@@ -36,11 +35,6 @@ use Karla\Platform;
  *     ->outputfile('photo-with-logo.jpg')
  *     ->execute();
  * </code>
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Composite extends ImageMagick
 {
@@ -144,6 +138,7 @@ class Composite extends ImageMagick
      *
      * @see ImageMagick::raw()
      */
+    #[\Override]
     public function raw(string $arguments, bool $input = true): self
     {
         parent::raw($arguments, $input);
@@ -157,6 +152,7 @@ class Composite extends ImageMagick
      *
      * @see ImageMagick::getCommand()
      */
+    #[\Override]
     public function getCommand(): string
     {
         $files = ['change' => $this->changeFile, 'base' => $this->baseFile, 'output' => $this->outputFile];
@@ -189,6 +185,7 @@ class Composite extends ImageMagick
      *
      * @see ImageMagick::execute()
      */
+    #[\Override]
     public function execute(bool $reset = true): string
     {
         parent::execute($reset);

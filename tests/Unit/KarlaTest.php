@@ -11,6 +11,7 @@ use Karla\Program\Identify;
 use Karla\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RequiresOperatingSystem;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -75,22 +76,37 @@ final class KarlaTest extends TestCase
 
     #[Test]
     #[DataProvider('versions')]
+    #[IgnoreDeprecations]
     public function deprecatedPerformReturnsANewInstanceEachTime(int $version): void
     {
         $binPath = dirname(self::fixture('demo.jpg'));
+        self::expectPerformDeprecation($this);
 
         self::assertNotSame(Karla::perform($binPath, null, $version), Karla::perform($binPath, null, $version));
     }
 
     #[Test]
+    #[IgnoreDeprecations]
     public function deprecatedPerformNamesTheMissingBinPath(): void
     {
         $binPath = $this->tempDir() . '/missing/';
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage($binPath);
+        self::expectPerformDeprecation($this);
 
         Karla::perform($binPath);
+    }
+
+    /**
+     * PHP 8.4 reports calls to methods marked #[\Deprecated]; earlier versions ignore the attribute.
+     */
+    private static function expectPerformDeprecation(self $test): void
+    {
+        if (PHP_VERSION_ID >= 80400) {
+            $test->expectUserDeprecationMessage('Method Karla\\Karla::perform() is deprecated since 1.2.0, '
+                . 'use new Karla($binPath, $cache, $version) instead');
+        }
     }
 
     #[Test]

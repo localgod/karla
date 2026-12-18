@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -18,24 +17,14 @@ namespace Karla\Action;
 
 use Karla\Query;
 use Karla\Action;
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\RangeException;
 
 /**
  * Class for handling quality action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Quality implements Action
 {
-    /**
-     * The quality to use
-     *
-     * @var int
-     */
-    private int $quality;
-
     /**
      * Construct a new quality action
      *
@@ -45,26 +34,19 @@ class Quality implements Action
      * @throws \InvalidArgumentException
      * @throws \RangeException
      */
-    public function __construct(int $quality, string $format)
+    public function __construct(private readonly int $quality, string $format)
     {
         if (! preg_match('/^jpeg|jpg|png$/', $format)) {
             $message = "'quality()' is only supported for the jpeg and png format. Used (" . $format . ")";
-            throw new \InvalidArgumentException($message);
+            throw new InvalidArgumentException($message);
         }
         if (! ($quality >= 0 && $quality <= 100)) {
             $message = "quality argument must be between 0 and 100 both inclusive. Used (" . $quality . ")";
-            throw new \RangeException($message);
+            throw new RangeException($message);
         }
-        $this->quality = $quality;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('quality', Query::ARGUMENT_TYPE_INPUT);

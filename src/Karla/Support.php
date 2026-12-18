@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -22,14 +21,10 @@ use Karla\Program\Identify;
 use Karla\Program\Convert;
 use Karla\Program\ImageMagick;
 use Karla\Program\Composite;
+use Karla\Exception\BadMethodCallException;
 
 /**
  * Class for querying for supported features
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Support
 {
@@ -61,7 +56,7 @@ class Support
         // because 'composite' doesn't support -list commands
         if ($program instanceof Composite) {
             // If binary contains 'magick', it's IM7 - use as-is
-            if (strpos($binary, 'magick') !== false) {
+            if (str_contains($binary, 'magick')) {
                 return $binary;
             }
 
@@ -89,133 +84,58 @@ class Support
      */
     public static function gravity(Program $program, string $gravity): bool
     {
-        if (! ($program instanceof Convert) && ! ($program instanceof Composite)) {
-            $message = 'This method can not be used in this context. (' . get_class($program) . ')';
-            throw new \BadMethodCallException($message);
-        }
+        self::requireProgram($program, Convert::class, Composite::class);
 
-        // Use the appropriate binary for -list commands
-        // Redirect stderr to stdout to capture all output
-        $command = self::getListBinary($program) . ' -list gravity 2>&1';
-
-        $gravities = shell_exec($command);
-
-        // If command fails, try without stderr redirect as fallback
-        if ($gravities === null || $gravities === false || trim($gravities) === '') {
-            $command = self::getListBinary($program) . ' -list gravity';
-            $gravities = shell_exec($command);
-        }
-
-        if ($gravities === null || $gravities === false || trim($gravities) === '') {
-            return false;
-        }
-
-        $gravities = explode("\n", $gravities);
-        $count = count($gravities);
-        for ($i = 0; $i < $count; $i++) {
-            $gravities[$i] = trim(strtolower($gravities[$i]));
-        }
-
-        return in_array(strtolower(trim($gravity)), $gravities);
+        return self::isListed($program, 'gravity', $gravity);
     }
 
     /**
-     * Check if an image type is supported by the ImageMagick program.
+     * Check if a image type is supported by ImageMagick.
      *
      * @param Program $program Program to check
-     * @param string $type Type to check
+     * @param string $type Image type to check
+     *
+     * @throws \BadMethodCallException if called in a wrong context
      */
     public static function imageTypes(Program $program, string $type): bool
     {
-        if (! ($program instanceof Convert) && ! ($program instanceof Identify)) {
-            $message = 'This method can not be used in this context. (' . get_class($program) . ')';
-            throw new \BadMethodCallException($message);
-        }
+        self::requireProgram($program, Convert::class, Identify::class);
 
-        // Use the appropriate binary for -list commands
-        // Redirect stderr to stdout to capture all output
-        $command = self::getListBinary($program) . ' -list type 2>&1';
-
-        $types = shell_exec($command);
-        if ($types === null || $types === false || trim($types) === '') {
-            return false;
-        }
-
-        $types = explode("\n", $types);
-        $count = count($types);
-        for ($i = 0; $i < $count; $i++) {
-            $types[$i] = trim(strtolower($types[$i]));
-        }
-
-        return in_array(strtolower(trim($type)), $types);
+        return self::isListed($program, 'type', $type);
     }
 
     /**
-     * Check if a colorspace is supported by the ImageMagick program.
+     * Check if a colorspace is supported by ImageMagick.
      *
      * @param Program $program Program to check
      * @param string $colorSpace Colorspace to check
+     *
+     * @throws \BadMethodCallException if called in a wrong context
      */
     public static function colorSpace(Program $program, string $colorSpace): bool
     {
-        if (! ($program instanceof Convert) && ! ($program instanceof Identify)) {
-            $message = 'This method can not be used in this context. (' . get_class($program) . ')';
-            throw new \BadMethodCallException($message);
-        }
+        self::requireProgram($program, Convert::class, Identify::class);
 
-        // Use the appropriate binary for -list commands
-        // Redirect stderr to stdout to capture all output
-        $command = self::getListBinary($program) . ' -list colorspace 2>&1';
-
-        $colorspaces = shell_exec($command);
-        if ($colorspaces === null || $colorspaces === false || trim($colorspaces) === '') {
-            // Command failed, return false
-            return false;
-        }
-
-        $colorspaces = explode("\n", $colorspaces);
-        $count = count($colorspaces);
-        for ($i = 0; $i < $count; $i++) {
-            $colorspaces[$i] = trim(strtolower($colorspaces[$i]));
-        }
-
-        return in_array(strtolower(trim($colorSpace)), $colorspaces);
+        return self::isListed($program, 'colorspace', $colorSpace);
     }
 
     /**
-     * Check if a method is supported by ImageMagick.
+     * Check if a layer method is supported by ImageMagick.
      *
      * @param Program $program Program to check
-     * @param string $method Method to check
+     * @param string $method Layer method to check
      *
      * @throws \BadMethodCallException if called in a wrong context
      */
     public static function layerMethod(Program $program, string $method): bool
     {
-        if (! ($program instanceof Convert) && ! ($program instanceof Identify)) {
-            throw new \BadMethodCallException('This method can not be used in this context');
-        }
+        self::requireProgram($program, Convert::class, Identify::class);
 
-        // Use the appropriate binary for -list commands
-        // Redirect stderr to stdout to capture all output
-        $command = self::getListBinary($program) . ' -list layers 2>&1';
-
-        $methods = shell_exec($command);
-        if ($methods === null || $methods === false || trim($methods) === '') {
-            return false;
-        }
-
-        $methods = explode("\n", $methods);
-        $count = count($methods);
-        for ($i = 0; $i < $count; $i++) {
-            $methods[$i] = trim(strtolower($methods[$i]));
-        }
-
-        return in_array(strtolower(trim($method)), $methods);
+        return self::isListed($program, 'layers', $method);
     }
 
     /**
-     * Check if a format is supported by ImageMagick.
+     * Check if a file format is supported by ImageMagick.
      *
      * @param Program $program Program to check
      * @param string $format Format to check
@@ -224,29 +144,63 @@ class Support
      */
     public static function supportedFormat(Program $program, string $format): bool
     {
-        if (! ($program instanceof Convert) && ! ($program instanceof Identify)) {
-            throw new \BadMethodCallException('This method can not be used in this context');
-        }
+        self::requireProgram($program, Convert::class, Identify::class);
 
-        // Use the appropriate binary for -list commands
-        // Redirect stderr to stdout to capture all output
-        $command = self::getListBinary($program) . ' -list format 2>&1';
+        // Format lines start with the name, e.g. "     JPEG* JPEG      rw-   Joint Photographic Experts Group"
+        $formats = array_map(
+            static fn (string $line): string => preg_match('/^\s*([A-Z0-9]+)/', $line, $matches) === 1
+                ? strtolower($matches[1])
+                : '',
+            self::listEntries($program, 'format')
+        );
 
-        $formats = shell_exec($command);
-        if ($formats === null || $formats === false || trim($formats) === '') {
-            return false;
-        }
+        return in_array(strtolower(trim($format)), $formats, true);
+    }
 
-        $formats = explode("\n", $formats);
-        $count = count($formats);
-        for ($i = 0; $i < $count; $i++) {
-            $matches = [];
-            preg_match("/^[\s]*[A-Z0-9]+/", $formats[$i], $matches);
-            if (isset($matches[0]) && ! strpos($matches[0], 'Format')) {
-                $formats[$i] = strtolower(trim($matches[0]));
+    /**
+     * Throw unless the program is one of the given classes, the programs whose binary can list the values.
+     *
+     * @param class-string<Program> ...$classes
+     *
+     * @throws \BadMethodCallException
+     */
+    private static function requireProgram(Program $program, string ...$classes): void
+    {
+        foreach ($classes as $class) {
+            if ($program instanceof $class) {
+                return;
             }
         }
 
-        return in_array(strtolower(trim($format)), $formats);
+        $message = 'This method can not be used in this context. (' . $program::class . ')';
+        throw new BadMethodCallException($message);
+    }
+
+    /**
+     * Whether a name is in one of ImageMagick's lists, ignoring case and surrounding spaces.
+     */
+    private static function isListed(Program $program, string $list, string $name): bool
+    {
+        $entries = array_map(
+            static fn (string $entry): string => strtolower(trim($entry)),
+            self::listEntries($program, $list)
+        );
+
+        return in_array(strtolower(trim($name)), $entries, true);
+    }
+
+    /**
+     * The lines of "<binary> -list <list>", or none when ImageMagick printed nothing.
+     *
+     * @return list<string>
+     */
+    private static function listEntries(Program $program, string $list): array
+    {
+        $output = shell_exec(self::getListBinary($program) . ' -list ' . $list . ' 2>&1');
+        if (! is_string($output) || trim($output) === '') {
+            return [];
+        }
+
+        return explode("\n", $output);
     }
 }

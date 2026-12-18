@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -21,42 +20,9 @@ use Karla\Action;
 
 /**
  * Class for handling crop action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Crop implements Action
 {
-    /**
-     * Width
-     *
-     * @var int
-     */
-    private int|null $width;
-
-    /**
-     * Height
-     *
-     * @var int
-     */
-    private int|null $height;
-
-    /**
-     * X offset
-     *
-     * @var int
-     */
-    private int $xOffset;
-
-    /**
-     * Y offset
-     *
-     * @var int
-     */
-    private int $yOffset;
-
     /**
      * Construct a new crop action
      *
@@ -67,21 +33,15 @@ class Crop implements Action
      *
      * @throws \InvalidArgumentException
      */
-    public function __construct(int|null $width, int|null $height, int $xOffset, int $yOffset)
-    {
-        $this->width = $width;
-        $this->height = $height;
-        $this->xOffset = $xOffset;
-        $this->yOffset = $yOffset;
+    public function __construct(
+        private readonly int|null $width,
+        private readonly int|null $height,
+        private readonly int $xOffset,
+        private readonly int $yOffset
+    ) {
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('crop', Query::ARGUMENT_TYPE_INPUT);

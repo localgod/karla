@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,28 +15,17 @@ declare(strict_types=1);
 
 namespace Karla;
 
+use Karla\Exception\BadMethodCallException;
+
 /**
  * Class for maintaining query info
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Query
 {
-    /**
-     * This argument is to be considered for the input image
-     *
-     * @var int
-     */
+    /** This argument is to be considered for the input image */
     public const ARGUMENT_TYPE_INPUT = 0;
 
-    /**
-     * This argument is to be considered for the output image
-     *
-     * @var int
-     */
+    /** This argument is to be considered for the output image */
     public const ARGUMENT_TYPE_OUTPUT = 1;
 
     /**
@@ -61,7 +49,7 @@ class Query
      */
     public function setInputOption(string $option): void
     {
-        if ($option != "") {
+        if ($option !== '') {
             $this->inputOptions[] = $option;
         }
     }
@@ -83,7 +71,7 @@ class Query
      */
     public function setOutputOption(string $option): void
     {
-        if ($option != "") {
+        if ($option !== '') {
             $this->outputOptions[] = $option;
         }
     }
@@ -138,15 +126,15 @@ class Query
      */
     public function notWith(string $method, int $argumentType): void
     {
-        if ($argumentType == Query::ARGUMENT_TYPE_INPUT) {
+        if ($argumentType === Query::ARGUMENT_TYPE_INPUT) {
             if ($this->isOptionSet($method, $this->inputOptions)) {
                 $message = "'" . $method . "()' can only be called once as in input argument..";
-                throw new \BadMethodCallException($message);
+                throw new BadMethodCallException($message);
             }
-        } elseif ($argumentType == Query::ARGUMENT_TYPE_OUTPUT) {
+        } elseif ($argumentType === Query::ARGUMENT_TYPE_OUTPUT) {
             if ($this->isOptionSet($method, $this->outputOptions)) {
                 $message = "'" . $method . "()' can only be called once as in output argument..";
-                throw new \BadMethodCallException($message);
+                throw new BadMethodCallException($message);
             }
         }
     }
@@ -164,7 +152,7 @@ class Query
         });
 
         $options = implode(' ', $options);
-        if (trim($options) == '') {
+        if (trim($options) === '') {
             return '';
         }
 

@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -18,24 +17,14 @@ namespace Karla\Action;
 
 use Karla\Query;
 use Karla\Action;
+use Karla\Exception\BadMethodCallException;
+use Karla\Exception\InvalidArgumentException;
 
 /**
  * Class for handling the composite dissolve action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Dissolve implements Action
 {
-    /**
-     * Opacity of the change image, in percent
-     *
-     * @var int
-     */
-    private int $percent;
-
     /**
      * Construct a new dissolve action
      *
@@ -43,27 +32,20 @@ class Dissolve implements Action
      *
      * @throws \InvalidArgumentException If the percentage is not between 0 and 100
      */
-    public function __construct(int $percent)
+    public function __construct(private readonly int $percent)
     {
         if ($percent > 100 || $percent < 0) {
             $message = 'The supplied percentage (' . $percent . ') must be between 0 and 100';
-            throw new \InvalidArgumentException($message);
+            throw new InvalidArgumentException($message);
         }
-        $this->percent = $percent;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         // The option is "-compose dissolve ...", so look for its -compose flag
         if ($query->isOptionSet('compose', $query->getInputOptions())) {
-            throw new \BadMethodCallException("'dissolve()' can only be called once as in input argument..");
+            throw new BadMethodCallException("'dissolve()' can only be called once as in input argument..");
         }
         // The -composite operator's equivalent of the composite tool's -dissolve
         $query->setInputOption(' -compose dissolve -define compose:args=' . $this->percent);

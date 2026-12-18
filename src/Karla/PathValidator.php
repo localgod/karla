@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,13 +15,10 @@ declare(strict_types=1);
 
 namespace Karla;
 
+use Karla\Exception\InvalidArgumentException;
+
 /**
  * Class for validating file system paths to prevent directory traversal attacks
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class PathValidator
 {
@@ -39,13 +35,13 @@ class PathValidator
     public static function validatePath(string $path): string
     {
         if (str_contains($path, "\0")) {
-            throw new \InvalidArgumentException('Path contains null bytes');
+            throw new InvalidArgumentException('Path contains null bytes');
         }
 
         $realPath = realpath($path);
 
         if ($realPath === false) {
-            throw new \InvalidArgumentException("Invalid path: {$path}");
+            throw new InvalidArgumentException("Invalid path: {$path}");
         }
 
         return $realPath;
@@ -66,7 +62,7 @@ class PathValidator
         $realPath = self::validatePath($path);
 
         if (!is_dir($realPath)) {
-            throw new \InvalidArgumentException("Path is not a directory: {$path}");
+            throw new InvalidArgumentException("Path is not a directory: {$path}");
         }
 
         return $realPath;

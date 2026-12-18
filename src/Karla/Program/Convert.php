@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,8 +15,6 @@ declare(strict_types=1);
 
 namespace Karla\Program;
 
-use InvalidArgumentException;
-use RuntimeException;
 use Karla\Action\Resize;
 use Karla\Action\Gravity;
 use Karla\Action\Density;
@@ -43,29 +40,18 @@ use Karla\Cache;
 use Karla\CommandBuilder;
 use Karla\Query;
 use Karla\PathValidator;
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\RuntimeException;
 
 /**
  * Class for wrapping ImageMagicks convert tool
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Convert extends ImageMagick implements Program
 {
-    /**
-     * Input file
-     *
-     * @var string
-     */
+    /** Input file */
     protected string $inputFile = '';
 
-    /**
-     * Output file
-     *
-     * @var string
-     */
+    /** Output file */
     protected string $outputFile = '';
 
     /**
@@ -73,35 +59,9 @@ class Convert extends ImageMagick implements Program
      *
      * @param string $filePath Input file path
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException If the path contains a null byte or the file doesn't exist
      */
     public function input(string $filePath): self
-    {
-        return $this->in($filePath);
-    }
-
-    /**
-     * Add output file
-     *
-     * @param string $filePath Output file path
-     * @param bool $includeOptions Include the used options as part of the filename
-     *
-     * @throws \InvalidArgumentException
-     */
-    public function output(string $filePath, bool $includeOptions = false): self
-    {
-        return $this->out($filePath, $includeOptions);
-    }
-
-    /**
-     * Add input argument
-     *
-     * @param string $filePath Input file path
-     *
-     * @throws \InvalidArgumentException
-     * @deprecated Since 1.2.0, use input() instead. Will be removed in 2.0.0.
-     */
-    public function in(string $filePath): self
     {
         if (str_contains($filePath, "\0")) {
             throw new InvalidArgumentException('Path contains null bytes');
@@ -111,23 +71,20 @@ class Convert extends ImageMagick implements Program
             throw new InvalidArgumentException($message);
         }
 
-        $filePath = PathValidator::validatePath($filePath);
-        $this->inputFile = escapeshellarg($filePath);
+        $this->inputFile = escapeshellarg(PathValidator::validatePath($filePath));
 
         return $this;
     }
 
     /**
-     * Add output argument
+     * Add output file
      *
      * @param string $filePath Output file path
-     * @param bool $includeOptions Include the used options as part of the filename
+     * @param bool $includeOptions Not implemented; has no effect
      *
-     * @throws \InvalidArgumentException
-     * @todo Implement include options to filename
-     * @deprecated Since 1.2.0, use output() instead. Will be removed in 2.0.0.
+     * @throws InvalidArgumentException If the path contains a null byte or its folder is missing or not writable
      */
-    public function out(string $filePath, bool $includeOptions = false): self
+    public function output(string $filePath, bool $includeOptions = false): self
     {
         // Check the whole path: pathinfo() stops at a null byte, so it can't be checked afterwards
         if (str_contains($filePath, "\0")) {
@@ -139,18 +96,40 @@ class Convert extends ImageMagick implements Program
             $message = 'The output file path (' . $dirname . ') is invalid or could not be located.';
             throw new InvalidArgumentException($message);
         }
-        if (! is_writeable($dirname)) {
+        if (! is_writable($dirname)) {
             $message = 'The output file path (' . $dirname . ') is not writable.';
             throw new InvalidArgumentException($message);
         }
-        if (! $includeOptions) {
-            $this->outputFile = escapeshellarg($dirname . '/' . $pathinfo['basename']);
-        } else {
-            // TODO implement this feature
-            $this->outputFile = escapeshellarg($dirname . '/' . $pathinfo['basename']);
-        }
+        $this->outputFile = escapeshellarg($dirname . '/' . $pathinfo['basename']);
 
         return $this;
+    }
+
+    /**
+     * Add input argument
+     *
+     * @param string $filePath Input file path
+     *
+     * @deprecated Since 1.2.0, use input() instead. Will be removed in 2.0.0.
+     */
+    #[\Deprecated('use input() instead', since: '1.2.0')]
+    public function in(string $filePath): self
+    {
+        return $this->input($filePath);
+    }
+
+    /**
+     * Add output argument
+     *
+     * @param string $filePath Output file path
+     * @param bool $includeOptions Not implemented; has no effect
+     *
+     * @deprecated Since 1.2.0, use output() instead. Will be removed in 2.0.0.
+     */
+    #[\Deprecated('use output() instead', since: '1.2.0')]
+    public function out(string $filePath, bool $includeOptions = false): self
+    {
+        return $this->output($filePath, $includeOptions);
     }
 
     /**
@@ -158,12 +137,13 @@ class Convert extends ImageMagick implements Program
      *
      * @see ImageMagick::getCommand()
      */
+    #[\Override]
     public function getCommand(): string
     {
-        if ($this->outputFile == '') {
+        if ($this->outputFile === '') {
             throw new RuntimeException('Can not perform convert without an output file');
         }
-        if ($this->inputFile == '') {
+        if ($this->inputFile === '') {
             throw new RuntimeException('Can not perform convert without an input file');
         }
 
@@ -180,6 +160,7 @@ class Convert extends ImageMagick implements Program
      *
      * @see ImageMagick::execute()
      */
+    #[\Override]
     public function execute(bool $reset = true): string
     {
         if ($this->cache instanceof Cache) {
@@ -212,6 +193,7 @@ class Convert extends ImageMagick implements Program
      *
      * @see ImageMagick::raw()
      */
+    #[\Override]
     public function raw(string $arguments, bool $input = true): self
     {
         parent::raw($arguments, $input);
@@ -341,10 +323,10 @@ class Convert extends ImageMagick implements Program
         int|null $originalWidth = null,
         int|null $originalHeight = null
     ): self {
-        if ($originalWidth != null && $originalHeight != null) {
+        if ($originalWidth !== null && $originalWidth !== 0 && $originalHeight !== null && $originalHeight !== 0) {
             $this->density($originalWidth, $originalHeight, false);
         }
-        if ($originalWidth != null && $originalHeight == null) {
+        if ($originalWidth !== null && $originalWidth !== 0 && ($originalHeight === null || $originalHeight === 0)) {
             $this->density($originalWidth, $originalWidth, false);
         }
 
