@@ -244,4 +244,15 @@ class IdentifyTest extends PHPUnit\Framework\TestCase
         $this->assertFalse(Karla::perform(PATH_TO_IMAGEMAGICK)->identify()
             ->validProgram('git'));
     }
+
+    /**
+     * Test that the input path is rejected when it contains a null byte.
+     *
+     */
+    #[Test]
+    public function inWithNullByte(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new Karla(PATH_TO_IMAGEMAGICK))->identify()->in($this->testDataPath."/demo.jpg\0.png");
+    }
 }
