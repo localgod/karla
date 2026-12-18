@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-18
+
 A redesign; see [UPGRADE-2.0.md](UPGRADE-2.0.md) for how each 1.x call maps to 2.0.
 
 ### Added
@@ -157,7 +159,8 @@ A redesign; see [UPGRADE-2.0.md](UPGRADE-2.0.md) for how each 1.x call maps to 2
 - First stable release after 4 years of development
 - Complete ImageMagick wrapper functionality
 
-[Unreleased]: https://github.com/localgod/karla/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/localgod/karla/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/localgod/karla/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/localgod/karla/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/localgod/karla/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/localgod/karla/releases/tag/v1.0.2
