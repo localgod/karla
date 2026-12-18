@@ -29,7 +29,7 @@ CI matrix tests the following combinations:
 | 8.3 | ✅ Linux      | ✅ Linux      |
 | 8.4 | ✅ Linux      | ✅ Linux      |
 | 8.5 | ✅ Linux      | ✅ Linux      |
-| 8.6 | ✅ Linux/macOS | ✅ Linux/macOS/Windows |
+| 8.6 | ✅ Linux      | ✅ Linux/macOS/Windows |
 
 ## Installation
 
