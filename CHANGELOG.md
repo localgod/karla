@@ -14,12 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Convert::input()` and `Convert::output()`, replacing `in()` and `out()`.
 - `executeWithResult()`, which returns a `CommandResult` with the command's `output`, `error` and `exitCode`, plus
   `isSuccess()` and `getOutputOrThrow()`.
+- `Composite` works: `changefile()`, `basefile()` and `outputfile()` take the images, `gravity()` and `dissolve()` set
+  how they are combined, and `execute()` writes the result and returns its path. Options added with `raw()` are now
+  part of the command.
 
 ### Changed
 - Requires PHP 8.2 or later. The previous `^8.0` constraint was incorrect: the library already used PHP 8.1 syntax.
 - Commands run through `proc_open()`, so ImageMagick's error output is captured separately from its normal output.
   `proc_open()` must be enabled, as well as `shell_exec()`.
 - `Karla::perform()` no longer caches a singleton instance; each call returns a new object.
+- `Composite::basefile()`, `changefile()` and `outputfile()` now require a file path. They were placeholders that did
+  nothing.
 - Tested on PHP 8.2 to 8.6.
 
 ### Deprecated
