@@ -6,10 +6,14 @@ Before you make a pull request make sure all tests still run and, if you have ad
 
 ## Prerequisites
 
-- PHP 8.0 or newer (8.2+ recommended)
+- PHP 8.4 or newer. Karla itself runs on PHP 8.2, but `composer.lock` pins PHPUnit 13, which needs PHP 8.4. On PHP 8.2
+  or 8.3, run `composer update` instead of `composer install` to get PHPUnit 11 or 12.
 - Composer
 - ImageMagick 6.x or 7.x
 - Git
+
+Alternatively, open the repository in the [dev container](.devcontainer/devcontainer.json) (VS Code, GitHub Codespaces),
+which comes with PHP, Composer, ImageMagick 7 and Xdebug.
 
 ## Quick Start
 
@@ -38,6 +42,15 @@ Karla automatically detects and supports both ImageMagick 6 and 7:
 
 No code changes needed - it just works! ✨
 
+### Argument order
+
+ImageMagick 6's `convert` applies options in any position, but ImageMagick 7's `magick` processes arguments in order and
+fails with "no images found" on an operation placed before the input file. Actions add their option with
+`setInputOption()`, and `CommandBuilder` builds each version's order. On ImageMagick 7 it puts read settings
+(`-density`, `-size`) before the input file, then image settings such as `-background` and `-gravity`, then the
+operations. When you add an action for a setting that later operations use, add its flag to `IMAGE_SETTINGS` in
+`src/Karla/CommandBuilder.php`.
+
 ### Verifying Your Installation
 
 Check which version you have:
@@ -64,7 +77,16 @@ composer run unit
 composer run unit -- --filter BackgroundTest
 ```
 
+The tests find ImageMagick automatically. To test against another installation, set `IMAGEMAGICK_PATH` to the folder
+that contains its binaries, e.g. `IMAGEMAGICK_PATH=/opt/im6/bin/ composer run unit`.
+
 With Xdebug or PCOV enabled, an HTML coverage report is written to ./coverage/index.html
+
+### Static Analysis
+
+```bash
+composer run phpstan
+```
 
 ### Code Style
 
@@ -110,7 +132,8 @@ its example changes.
 
 ## Adding New Features
 
-1. **Write tests first** - Use TestHelper for cross-platform compatibility
+1. **Write tests first** - Use TestHelper for cross-platform compatibility. For a new `convert` operation, also add it
+   to `ConvertExecutionTest::operations()`, which runs every operation against the installed ImageMagick
 2. **Follow PSR-12** - Run `composer run cs` to check
 3. **Update documentation** - Keep README and docs in sync
 4. **Test on multiple platforms** - CI runs on Linux, macOS, and Windows
@@ -122,20 +145,29 @@ its example changes.
 When writing tests, use `TestHelper` for platform-aware assertions:
 
 ```php
-use TestHelper;
-
 // In setUp() method
 if (!TestHelper::isImageMagickAvailable(PATH_TO_IMAGEMAGICK)) {
     $this->markTestSkipped('ImageMagick not available');
 }
 
-// For command assertions
+// For command assertions, pin ImageMagick 6 so the expected argument order doesn't depend on the installed version
+// Input files must exist; tests use the images in tests/unit/_data/
+$input = $this->testDataPath . '/demo.jpg';
+$actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+    ->input($input)
+    ->flip()
+    ->output('output.png')
+    ->getCommand();
 $expected = TestHelper::buildExpectedCommand(
     PATH_TO_IMAGEMAGICK,
     'convert',
-    '-resize 100x100 input.jpg output.png'
+    '-flip ' . TestHelper::escapePath($input) . ' ' . escapeshellarg('./output.png'),
+    6
 );
 ```
+
+Don't pin the version in tests that run ImageMagick, including actions that validate names with `-list` (gravity,
+colorspace, type, layers): an ImageMagick 7 installation may have no `convert` binary.
 
 ### Path Handling
 
@@ -157,13 +189,6 @@ Windows has a built-in `convert.exe` for disk operations. Solutions:
 1. Use ImageMagick 7 (uses `magick` instead)
 2. Ensure ImageMagick path comes before `C:\Windows\System32` in PATH
 3. Update the `$possiblePaths` array in `tests/unit/bootstrap.php` with your custom path
-
-### PSR-4 Autoloading Issues
-
-After updating from PSR-0 to PSR-4:
-```bash
-composer dump-autoload
-```
 
 ## Pull Request Checklist
 
@@ -198,17 +223,14 @@ creates the version tag, which Packagist picks up.
 
 ## Continuous Integration
 
-CI automatically runs on:
-- **Platforms:** Linux, macOS, Windows
-- **PHP versions:** 8.2, 8.3, 8.4, 8.5, 8.6
-- **ImageMagick:** Automatically installed (latest stable)
+Every pull request and every push to `master` runs:
 
-The workflow:
-1. Installs ImageMagick
-2. Sets up PHP with required extensions
-3. Runs code style checks
-4. Runs unit tests
-5. Generates coverage reports
+- **Lint:** `composer validate`, PHP_CodeSniffer and PHPStan on PHP 8.6
+- **Tests on Linux:** PHP 8.2 to 8.6, each with ImageMagick 6 and 7
+- **Tests on macOS and Windows:** PHP 8.6 with ImageMagick 7
+
+On PHP 8.2 and 8.3, CI installs the newest PHPUnit that version supports instead of the locked PHPUnit 13. Pushes to
+`master` also publish the documentation site and the coverage report to GitHub Pages.
 
 ## Resources
 
@@ -219,8 +241,7 @@ The workflow:
 
 ## Getting Help
 
-- 📖 [Documentation](http://localgod.github.io/karla/)
+- 📖 [Documentation](https://localgod.github.io/karla/)
 - 🐛 [Issue Tracker](https://github.com/localgod/karla/issues)
-- 💬 [Discussions](https://github.com/localgod/karla/discussions)
 
 Thank you for contributing! 🚀

@@ -7,37 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Public constructor for `Karla`: create an instance with `new Karla($binPath, $cache, $version)`.
+- Optional `$version` argument (`6` or `7`) for `new Karla()` and `Karla::perform()`, which skips ImageMagick version
+  detection.
+- `Convert::input()` and `Convert::output()`, replacing `in()` and `out()`.
+- `executeWithResult()`, which returns a `CommandResult` with the command's `output`, `error` and `exitCode`, plus
+  `isSuccess()` and `getOutputOrThrow()`.
+
+### Changed
+- Requires PHP 8.2 or later. The previous `^8.0` constraint was incorrect: the library already used PHP 8.1 syntax.
+- Commands run through `proc_open()`, so ImageMagick's error output is captured separately from its normal output.
+  `proc_open()` must be enabled, as well as `shell_exec()`.
+- `Karla::perform()` no longer caches a singleton instance; each call returns a new object.
+- Tested on PHP 8.2 to 8.6.
+
+### Deprecated
+- `Karla::perform()` will be removed in 2.0.0. Replace `Karla::perform($binPath)` with `new Karla($binPath)`.
+- `Convert::in()` will be removed in 2.0.0. Use `input()` instead.
+- `Convert::out()` will be removed in 2.0.0. Use `output()` instead.
+
 ### Fixed
 - With ImageMagick 7, most `convert` operations (resize, crop, flip, flop, rotate, polaroid, strip, flatten, `raw()` and
   more) failed with "no images found", because their options were placed before the input file. Options now follow the
   input file on ImageMagick 7, with settings such as `-background` ahead of the operations that use them, as ImageMagick
   6 applies them. ImageMagick 6 commands are unchanged.
+- On Windows, every command failed when ImageMagick was installed in a folder with a space in its path, such as the
+  default `C:\Program Files\ImageMagick-7...`. The binary path is now quoted.
 - On Windows, `resize()` with its default "don't enlarge" flag wrote an unreadable file, because the command shell read
   `>` as an output redirect, and `resample()` wrote no file, because single quotes aren't stripped there. Both geometries
   are now double-quoted, which works in both shells.
 
-### Changed
-- Requires PHP 8.2 or later. The previous `^8.0` constraint was incorrect: the library already used PHP 8.1 syntax.
-- Tested on PHP 8.2 to 8.6.
+### Security
+- File paths in commands are escaped with `escapeshellarg()`, so a file name can no longer inject shell commands.
+- Input files, `identify()` files and colour profile paths are resolved to absolute paths. A path that contains a null
+  byte or doesn't exist throws an `InvalidArgumentException`.
 
-
-## [1.2.0]
-
-### Added
-- Public constructor for `Karla`: you can now instantiate directly with `new Karla($binPath, $cache)`.
-- `Convert::input()` method as the preferred alternative to `in()`.
-- `Convert::output()` method as the preferred alternative to `out()`.
-
-### Deprecated
-- `Karla::perform()` static factory method is deprecated since 1.2.0 and will be removed in 2.0.0.
-  Migrate by replacing `Karla::perform($binPath)` with `new Karla($binPath)`.
-- `Convert::in()` is deprecated since 1.2.0 and will be removed in 2.0.0. Use `input()` instead.
-- `Convert::out()` is deprecated since 1.2.0 and will be removed in 2.0.0. Use `output()` instead.
-
-### Changed
-- `Karla::perform()` no longer caches a singleton instance; each call returns a fresh object.
-
-## [1.1.0]
+## [1.1.0] - 2025-12-18
 
 ### Added
 - ImageMagick 7 support with automatic version detection and cross-platform compatibility (Windows, macOS, Linux)
@@ -57,7 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Modernized PHPDoc annotations for PHP 8.4 compatibility
 - Updated test expectations to match new test data
 
-## [1.0.2] - 2024-07-15
+## [1.0.2] - 2025-07-15
 
 ### Changed
 - Updated to support PHP 8.4
@@ -83,8 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First stable release after 4 years of development
 - Complete ImageMagick wrapper functionality
 
-[Unreleased]: https://github.com/localgod/karla/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/localgod/karla/compare/v1.1.0...v1.2.0
+[Unreleased]: https://github.com/localgod/karla/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/localgod/karla/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/localgod/karla/releases/tag/v1.0.2
 [1.0.1]: https://github.com/localgod/karla/releases/tag/v1.0.1
