@@ -132,7 +132,9 @@ The documentation site is plain HTML and CSS in `docs/`, with no build step. Pre
 php -S localhost:8080 -t docs
 ```
 
-Every push to `master` publishes `docs/` to GitHub Pages, together with the latest coverage report under `coverage/`.
+Publishing a release publishes that release's `docs/` to GitHub Pages, together with its coverage report under
+`coverage/`, so the site always matches the latest release. To republish a release's site, run the CI workflow by hand
+on its tag (Actions → CI/CD Pipeline → Run workflow → use workflow from the tag).
 The example images in `docs/images/` were produced by running each example with Karla; regenerate an image whenever
 its example changes.
 
@@ -243,8 +245,8 @@ Every pull request and every push to `master` runs:
 - **Tests on Linux:** PHP 8.2 to 8.6, each with ImageMagick 6 and 7
 - **Tests on macOS and Windows:** PHP 8.6 with ImageMagick 7
 
-On PHP 8.2 and 8.3, CI installs the newest PHPUnit that version supports instead of the locked PHPUnit 13. Pushes to
-`master` also publish the documentation site and the coverage report to GitHub Pages.
+On PHP 8.2 and 8.3, CI installs the newest PHPUnit that version supports instead of the locked PHPUnit 13. Published
+releases also publish the documentation site and the coverage report to GitHub Pages.
 
 ## Resources
 
