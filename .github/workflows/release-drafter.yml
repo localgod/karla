@@ -1,0 +1,30 @@
+name: 📝 Release Drafter
+on:
+  # Update the draft release whenever a pull request is merged
+  push:
+    branches: [ master ]
+  # Check that each pull request lands in a release-notes category, by title (feat:, fix:, ...) or label
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-draft:
+    name: Update draft release
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+    - uses: release-drafter/release-drafter@v8
+
+  check-pr:
+    name: Check release-notes category
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-slim
+    steps:
+    - uses: release-drafter/release-drafter/check-pr@v8

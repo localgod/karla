@@ -172,7 +172,7 @@ class Karla
     public function raw(string $program, string $arguments = ""): string
     {
         if (! Program\ImageMagick::validProgram($program)) {
-            throw new \InvalidArgumentException('ImageMagick could not be located at specified path');
+            throw new \InvalidArgumentException("'" . $program . "' is not an ImageMagick program");
         }
         $bin = Platform::getBinary($program);
         // For ImageMagick 7+, prepend with magick command

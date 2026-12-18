@@ -551,4 +551,99 @@ class ConvertTest extends PHPUnit\Framework\TestCase
         $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' '.escapeshellarg('./test-1920x1200.png'), 6);
         $this->assertEquals($expected, $actual);
     }
+
+    /**
+     * Test that the input path is rejected when it contains a null byte.
+     *
+     */
+    #[Test]
+    public function inputWithNullByte(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()->input($this->testDataPath."/demo.jpg\0.png");
+    }
+
+    /**
+     * Test that the output path is rejected when it contains a null byte.
+     *
+     */
+    #[Test]
+    public function outputWithNullByte(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()->output(sys_get_temp_dir()."/out\0dir/test.png");
+    }
+
+    /**
+     * Test that the output folder must exist.
+     *
+     */
+    #[Test]
+    public function outputToMissingFolder(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('could not be located');
+        (new Karla(PATH_TO_IMAGEMAGICK))->convert()->output(sys_get_temp_dir().'/karla-missing-'.uniqid().'/test.png');
+    }
+
+    /**
+     * Test that the output folder must be writable.
+     *
+     */
+    #[Test]
+    public function outputToReadOnlyFolder(): void
+    {
+        $folder = sys_get_temp_dir().'/karla-readonly-'.uniqid();
+        mkdir($folder);
+        chmod($folder, 0555);
+        try {
+            if (is_writable($folder)) {
+                $this->markTestSkipped('Permissions are not enforced here (Windows or running as root).');
+            }
+            $this->expectException(InvalidArgumentException::class);
+            $this->expectExceptionMessage('is not writable');
+            (new Karla(PATH_TO_IMAGEMAGICK))->convert()->output($folder.'/test.png');
+        } finally {
+            chmod($folder, 0755);
+            rmdir($folder);
+        }
+    }
+
+    /**
+     * Test that raw() can add an output option, which follows the input file.
+     *
+     */
+    #[Test]
+    public function rawAsOutputOption(): void
+    {
+        $actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+            ->input($this->testDataPath.'/demo.jpg')
+            ->raw('-strip', false)
+            ->output('test-200x200.png')
+            ->getCommand();
+        $expected = TestHelper::buildExpectedCommand(PATH_TO_IMAGEMAGICK, 'convert', TestHelper::escapePath($this->testDataPath.'/demo.jpg').' -strip '.escapeshellarg('./test-200x200.png'), 6);
+        $this->assertEquals($expected, $actual);
+    }
+
+    /**
+     * Test that a program needs a bin path.
+     *
+     */
+    #[Test]
+    public function constructWithoutBinPath(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new \Karla\Program\Convert('', 'convert');
+    }
+
+    /**
+     * Test that a program needs a binary name.
+     *
+     */
+    #[Test]
+    public function constructWithoutBinary(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new \Karla\Program\Convert('/usr/bin/', '');
+    }
 }

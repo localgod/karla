@@ -409,6 +409,7 @@ class MetaData extends \SplFileInfo
      */
     private function ppc2ppi(int $value): int
     {
-        return intval($value / 2.54);
+        // There are 2.54 centimetres in an inch, so an inch holds 2.54 times as many pixels
+        return (int) round($value * 2.54);
     }
 }
