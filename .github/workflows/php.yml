@@ -5,12 +5,15 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [ master ]
+  # The documentation site shows the latest release, so it is published when a release is
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Superseded PR runs are cancelled; master runs always finish so every merge gets published.
+# Superseded PR runs are cancelled; other runs always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -186,7 +189,11 @@ jobs:
 
   publish:
     name: Publish to GitHub Pages
-    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    # On a published release, or run by hand on a release tag (Actions → Run workflow → Use workflow from: v2.0.0) to
+    # republish that release's site. Merges to master don't publish, so the site never shows unreleased changes.
+    if: >-
+      github.event_name == 'release'
+      || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v'))
     needs: [lint, test, coverage]
     runs-on: ubuntu-latest
     permissions:
