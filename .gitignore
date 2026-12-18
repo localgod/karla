@@ -4,3 +4,4 @@
 /tests/unit/_cache/*
 .phpunit.cache/
 .DS_Store
+/build

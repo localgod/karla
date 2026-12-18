@@ -93,4 +93,17 @@ class ProfileTest extends PHPUnit\Framework\TestCase
     	->out('test-200x200.png')
     	->getCommand();
     }
+
+    /**
+     * Test that the profile path is rejected when it contains a null byte.
+     *
+     */
+    #[Test]
+    public function profileWithNullByte(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
+            ->input($this->testDataPath.'/demo.jpg')
+            ->profile($this->testDataPath."/sRGB_Color_Space_Profile.icm\0");
+    }
 }

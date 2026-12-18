@@ -200,4 +200,29 @@ class KarlaTest extends PHPUnit\Framework\TestCase
         $karla = new Karla(PATH_TO_IMAGEMAGICK);
         $this->assertInstanceOf('Karla\Program\Composite', $karla->composite());
     }
+
+    /**
+     * Test that perform() reports a missing bin path as a RuntimeException that names the path.
+     *
+     */
+    #[Test]
+    public function performWithMissingBinPath(): void
+    {
+        $path = sys_get_temp_dir().'/karla-missing-'.uniqid().'/';
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage($path);
+        Karla::perform($path);
+    }
+
+    /**
+     * Test that raw() only runs ImageMagick programs.
+     *
+     */
+    #[Test]
+    public function rawWithUnknownProgram(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage("'notaprogram' is not an ImageMagick program");
+        (new Karla(PATH_TO_IMAGEMAGICK))->raw('notaprogram');
+    }
 }

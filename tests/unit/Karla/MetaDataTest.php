@@ -430,4 +430,18 @@ class MetaDataTest extends PHPUnit\Framework\TestCase
             ->execute(true, false);
         $this->object->getHash('sha');
     }
+
+    /**
+     * Test that unsupported hash algorithms are rejected.
+     *
+     */
+    #[Test]
+    public function getHashWithUnsupportedAlgorithm(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new Karla(PATH_TO_IMAGEMAGICK))->identify()
+            ->in($this->testDataPath.'/demo.jpg')
+            ->execute(true, false)
+            ->getHash('sha1');
+    }
 }
