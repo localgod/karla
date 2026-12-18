@@ -19,8 +19,10 @@
 		"php"
 	],
 	"scripts": {
-		"test": "@unit",
-		"unit": "phpunit --testdox --configuration ./tests/unit/phpunit.xml",
+		"test": "phpunit",
+		"test:unit": "phpunit --testsuite unit",
+		"test:integration": "phpunit --testsuite integration",
+		"coverage": "phpunit --coverage-html coverage",
 		"cs": "phpcs",
 		"cs-fix": "phpcbf",
 		"phpstan": "phpstan analyse"
@@ -41,9 +43,9 @@
 		}
 	},
 	"autoload-dev": {
-		"classmap": [
-			"tests/unit/"
-		]
+		"psr-4": {
+			"Karla\\Tests\\": "tests/"
+		}
 	},
 	"support": {
 		"source": "https://github.com/localgod/karla",
@@ -52,5 +54,11 @@
 	},
 	"config": {
 		"sort-packages": true
+	},
+	"scripts-descriptions": {
+		"test": "Run all tests; the integration tests need ImageMagick",
+		"test:unit": "Run the tests that don't need ImageMagick",
+		"test:integration": "Run the tests against the installed ImageMagick",
+		"coverage": "Write an HTML coverage report to coverage/ (needs Xdebug or PCOV)"
 	}
 }

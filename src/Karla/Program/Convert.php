@@ -132,11 +132,12 @@ class Convert extends ImageMagick implements Program
      */
     public function out(string $filePath, bool $includeOptions = false): self
     {
-        $pathinfo = pathinfo($filePath);
-        $dirname = $pathinfo['dirname'] ?? '.';
-        if (str_contains($dirname, "\0")) {
+        // Check the whole path: pathinfo() stops at a null byte, so it can't be checked afterwards
+        if (str_contains($filePath, "\0")) {
             throw new InvalidArgumentException('Path contains null bytes');
         }
+        $pathinfo = pathinfo($filePath);
+        $dirname = $pathinfo['dirname'] ?? '.';
         if (! file_exists($dirname)) {
             $message = 'The output file path (' . $dirname . ') is invalid or could not be located.';
             throw new InvalidArgumentException($message);

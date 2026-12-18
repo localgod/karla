@@ -30,7 +30,7 @@ which comes with PHP, Composer, ImageMagick 7 and Xdebug.
 
 3. **Run tests:**
    ```bash
-   composer run unit
+   composer run test
    ```
 
 ## ImageMagick Version Support
@@ -67,26 +67,30 @@ convert -version
 
 Karla is tested with PHP 8.2 to 8.6 on Linux, and with PHP 8.6 on macOS and Windows.
 
-### Unit Tests
+### Tests
 
 ```bash
-# Run all tests
-composer run unit
-
-# Run specific test
-composer run unit -- --filter BackgroundTest
+composer run test               # all tests
+composer run test:unit          # only the tests that don't need ImageMagick
+composer run test:integration   # only the tests that run ImageMagick
+composer run test -- --filter ConvertTest
+composer run coverage           # HTML report in coverage/ (needs Xdebug or PCOV)
 ```
 
-The tests find ImageMagick automatically. To test against another installation, set `IMAGEMAGICK_PATH` to the folder
-that contains its binaries, e.g. `IMAGEMAGICK_PATH=/opt/im6/bin/ composer run unit`.
+The tests run in random order, to catch tests that depend on each other. To rerun a failing order, pass the seed
+PHPUnit printed: `composer run test -- --random-order-seed 1234`.
 
-With Xdebug or PCOV enabled, an HTML coverage report is written to ./coverage/index.html
+The integration tests use the first ImageMagick on your `PATH`. To test another installation, set `IMAGEMAGICK_PATH`
+to the folder with its binaries, e.g. `IMAGEMAGICK_PATH=/opt/im6/bin/ composer run test`. Without ImageMagick the
+integration tests are skipped locally; in CI (`CI` set) they fail instead.
 
 ### Static Analysis
 
 ```bash
 composer run phpstan
 ```
+
+PHPStan checks `src/` and `tests/` at level 10.
 
 ### Code Style
 
@@ -112,9 +116,11 @@ karla/
 │       ├── Cache/      # Caching implementations
 │       └── Program/    # ImageMagick program wrappers
 ├── tests/
-│   └── unit/           # PHPUnit tests
-│       ├── TestHelper.php  # Cross-platform test utilities
-│       └── bootstrap.php   # Test bootstrap with auto-detection
+│   ├── Unit/           # Tests that don't need ImageMagick
+│   ├── Integration/    # Tests that run the installed ImageMagick
+│   ├── Support/        # Finds the ImageMagick to test against
+│   ├── fixtures/       # Test images, a colour profile and captured identify output
+│   └── TestCase.php    # Base class: fixtures, temp folders, command assertions
 └── docs/               # Documentation site (static HTML, published to GitHub Pages)
 ```
 
@@ -132,69 +138,77 @@ its example changes.
 
 ## Adding New Features
 
-1. **Write tests first** - Use TestHelper for cross-platform compatibility. For a new `convert` operation, also add it
-   to `ConvertExecutionTest::operations()`, which runs every operation against the installed ImageMagick
+1. **Write tests first** - See [Writing Tests](#writing-tests). For a new `convert` operation, add it to the operations
+   in `tests/Unit/Program/ConvertTest.php` (its command on ImageMagick 6 and 7) and
+   `tests/Integration/ConvertTest.php` (it runs and writes an image)
 2. **Follow PSR-12** - Run `composer run cs` to check
 3. **Update documentation** - Keep README and docs in sync
 4. **Test on multiple platforms** - CI runs on Linux, macOS, and Windows
 
-## Cross-Platform Development
+## Writing Tests
 
-### TestHelper Utilities
+Tests use PHPUnit attributes, live in the `Karla\Tests` namespace and extend `Karla\Tests\TestCase`. Every test
+class declares what it covers with `#[CoversClass]`; PHPUnit fails a test without it, and fails on risky tests,
+warnings and deprecations.
 
-When writing tests, use `TestHelper` for platform-aware assertions:
+- **Unit tests** (`tests/Unit/`) don't run ImageMagick. `self::karlaFor(6)` or `self::karlaFor(7)` gives a Karla
+  instance for that version, so a test can check the command for both versions on any machine.
+- **Integration tests** (`tests/Integration/`) extend `IntegrationTestCase` and run the installed ImageMagick through
+  `self::karla()`. Use them for anything that depends on ImageMagick's behaviour: that a command works, the names
+  ImageMagick accepts (gravity, colorspace, type, layers), and parsing its output.
+
+Prefer a data provider over near-identical tests. Commands are compared with `assertCommand()`, which ignores the
+platform-specific bin path prefix:
 
 ```php
-// In setUp() method
-if (!TestHelper::isImageMagickAvailable(PATH_TO_IMAGEMAGICK)) {
-    $this->markTestSkipped('ImageMagick not available');
-}
+#[Test]
+#[DataProvider('versions')]
+public function flipsTheImage(int $version): void
+{
+    $output = $this->tempDir() . '/out.png';
 
-// For command assertions, pin ImageMagick 6 so the expected argument order doesn't depend on the installed version
-// Input files must exist; tests use the images in tests/unit/_data/
-$input = $this->testDataPath . '/demo.jpg';
-$actual = (new Karla(PATH_TO_IMAGEMAGICK, null, 6))->convert()
-    ->input($input)
-    ->flip()
-    ->output('output.png')
-    ->getCommand();
-$expected = TestHelper::buildExpectedCommand(
-    PATH_TO_IMAGEMAGICK,
-    'convert',
-    '-flip ' . TestHelper::escapePath($input) . ' ' . escapeshellarg('./output.png'),
-    6
-);
+    $command = self::karlaFor($version)->convert()
+        ->input(self::fixture('demo.jpg'))
+        ->flip()
+        ->output($output)
+        ->getCommand();
+
+    $arguments = $version >= 7
+        ? self::demoImage() . ' -flip ' . escapeshellarg($output)
+        : '-flip ' . self::demoImage() . ' ' . escapeshellarg($output);
+    self::assertCommand($version, 'convert', $arguments, $command);
+}
 ```
 
-Don't pin the version in tests that run ImageMagick, including actions that validate names with `-list` (gravity,
-colorspace, type, layers): an ImageMagick 7 installation may have no `convert` binary.
+`self::fixture()` returns a file in `tests/fixtures/`, and `$this->tempDir()` a folder that is removed after the test.
+`tests/fixtures/identify/` holds `identify` output captured from ImageMagick 7 for the `MetaData` unit tests; to
+recapture it, run `magick identify [-verbose] demo.jpg` in a folder with a copy of the image.
 
 ### Path Handling
 
 - Use forward slashes `/` even on Windows
 - The `Karla` class handles platform-specific path conversion
-- Bootstrap auto-detects ImageMagick on Windows in common locations
 
 ## Common Issues
 
-### Tests Failing with "ImageMagick not available"
+### Integration Tests Skipped: "ImageMagick was not found"
 
 1. Verify ImageMagick is installed: `magick -version` or `convert -version`
-2. Check ImageMagick is in a standard location or update `bootstrap.php` detection paths
-3. Ensure the path includes a trailing slash
+2. Add its folder to `PATH`, or set `IMAGEMAGICK_PATH` to it
 
 ### Windows: "convert is not recognized"
 
 Windows has a built-in `convert.exe` for disk operations. Solutions:
 1. Use ImageMagick 7 (uses `magick` instead)
 2. Ensure ImageMagick path comes before `C:\Windows\System32` in PATH
-3. Update the `$possiblePaths` array in `tests/unit/bootstrap.php` with your custom path
+
+The tests skip any `convert` whose `-version` doesn't mention ImageMagick, so Windows' own `convert.exe` is ignored.
 
 ## Pull Request Checklist
 
 Before submitting a pull request:
 
-1. ✅ All tests pass: `composer run unit`
+1. ✅ All tests pass: `composer run test`
 2. ✅ Code style is clean: `composer run cs`
 3. ✅ New features have tests
 4. ✅ Documentation is updated

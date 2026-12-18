@@ -131,7 +131,7 @@ jobs:
 
     - name: 🧪 Run unit tests
       run: >-
-        composer run unit --
+        composer run test --
         ${{ matrix.coverage && format('--coverage-php build/coverage-im{0}.cov', matrix.imagemagick) || '--no-coverage' }}
 
     - name: 📊 Upload coverage data

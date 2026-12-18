@@ -1,7 +1,5 @@
 /vendor
 /coverage
-/tests/unit/.phpunit.result.cache
-/tests/unit/_cache/*
 .phpunit.cache/
 .DS_Store
 /build

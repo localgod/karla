@@ -43,6 +43,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the query when the result came from the cache. It now deletes the file with PHP and honours `$reset` in both cases.
 - `Karla::raw()` with an unknown program name said "ImageMagick could not be located at specified path"; it now names
   the program.
+- `MetaData` from ImageMagick 7's verbose output had an empty file name, so `getHash()` failed. ImageMagick 7 prints
+  the name under `Filename:` rather than after `Image:`.
+- `MetaData` from plain `identify` output misread every property of a file whose name contains a space (the format
+  became empty and the depth 100).
+- `MetaData` from verbose output reported a resolution width of 0 for an image without a resolution; both width and
+  height are now `null`, as for plain output.
+- `Convert::output()` with a null byte in the file name threw PHP's `ValueError` instead of the documented
+  `InvalidArgumentException`.
 
 ### Security
 - File paths in commands are escaped with `escapeshellarg()`, so a file name can no longer inject shell commands.

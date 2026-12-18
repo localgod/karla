@@ -3,6 +3,7 @@
 	<description>Karla</description>
 
 	<file>src</file>
+	<file>tests</file>
 
 	<arg name="report" value="full" />
 	<arg value="sp" />
