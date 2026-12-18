@@ -353,6 +353,20 @@ final class ConvertTest extends TestCase
     }
 
     #[Test]
+    public function acceptsAReadOnlyInputFile(): void
+    {
+        $input = $this->tempDir() . '/read-only.jpg';
+        copy(self::fixture('demo.jpg'), $input);
+        chmod($input, 0444);
+        $output = $this->tempDir() . '/out.png';
+
+        $command = self::karlaFor(7)->convert()->input($input)->output($output)->getCommand();
+
+        $resolved = (string) realpath($input);
+        self::assertCommand(7, 'convert', escapeshellarg($resolved) . ' ' . escapeshellarg($output), $command);
+    }
+
+    #[Test]
     public function deprecatedInAndOutBuildTheSameCommand(): void
     {
         $output = $this->tempDir() . '/out.png';
