@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+A redesign; see [UPGRADE-2.0.md](UPGRADE-2.0.md) for how each 1.x call maps to 2.0.
+
+### Added
+- `Karla::detect()` finds ImageMagick on `PATH`.
+- `Karla::withLimit()` limits ImageMagick's memory, time, image size and more for every command.
+- `convert($input, $format)`, `save($output, $format)` and `identify($file, $format)` pin the file format instead of
+  letting ImageMagick guess it from the content.
+- `Composite::offset()`, `Convert::readDensity()` and `Convert::readSize()`.
+- `Karla::supports(Listing $listing, string $name)` checks names against the installation's lists, read once per
+  instance.
+- A `Process\ProcessRunner` can be passed to `new Karla()` to log, fake or redirect commands.
+
+### Changed
+- Edits are immutable: `$karla->convert('in.jpg')->resize(800)->save('out.jpg')` replaces
+  `convert()->input()->...->output()->execute()`, and every method returns a new edit.
+- `save()` throws `ProcessFailedException` with ImageMagick's error output and exit code. `execute()` returned the
+  output path even when ImageMagick failed.
+- Commands run as argument lists through `proc_open()`, without a shell. `shell_exec()` is no longer needed.
+- Options after the input run in call order, as in ImageMagick, and an operation can be used more than once.
+  ImageMagick 6 and 7 get the same argument order.
+- `Gravity`, `ImageType`, `ResizeMode` and `Version` enums replace strings, integers and boolean flags.
+- `identify()` returns a readonly `ImageInfo`, read with `identify -format`, instead of parsing `identify` output.
+- `composite($base, $overlay)` takes both images up front.
+
+### Removed
+- Caching (`Cache`, `Cache\File`). Its key ignored the input's content, so it could serve stale results.
+- `Karla::perform()`, `Convert::in()`/`out()`, `execute()`/`executeWithResult()` and `getCommand()`.
+- `Query`, `CommandBuilder`, `Action\*`, `Support`, `Color`, `MetaData`, `PathValidator`, `Platform`, `Program\*`
+  and `CommandResult`, and the `BadMethodCallException`, `LogicException` and `RangeException` exceptions.
+- Karla's own colour validation, which only knew 17 CSS colour names. ImageMagick reports invalid colours when saving.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added

@@ -1,14 +1,14 @@
 <?php
 
 /**
- * Karla Imagemagick wrapper library
+ * Karla ImageMagick wrapper library
  *
  * PHP Version 8.2<
  *
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
- * @since    2010-06-05
+ * @since    2026-12-18
  */
 
 declare(strict_types=1);
@@ -16,170 +16,276 @@ declare(strict_types=1);
 namespace Karla;
 
 use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\ProcessFailedException;
 use Karla\Exception\RuntimeException;
+use Karla\Process\NativeProcessRunner;
+use Karla\Process\ProcessResult;
+use Karla\Process\ProcessRunner;
 
 /**
- * Karla core class
+ * An ImageMagick installation, and the entry point to working with images.
+ *
+ * <code>
+ * $karla = Karla::detect();
+ * $karla->convert('photo.jpg')->resize(800, 600)->quality(85)->save('photo-small.jpg');
+ * $info = $karla->identify('photo.jpg');
+ * </code>
  */
-class Karla
+final class Karla
 {
-    /** Path to imagemagick binary */
-    private string $binPath;
+    /** identify -format string for ImageInfo: width, height, format, depth, colorspace, resolution and its unit */
+    private const INFO_FORMAT = '%w|%h|%m|%z|%[colorspace]|%x|%y|%U';
 
-    /** Cache controller */
-    private Cache|null $cache;
+    private readonly Version $version;
 
-    /** ImageMagick major version */
-    private int|null $version = null;
+    /** @var array<string, string> Resource name => limit */
+    private array $limits = [];
+
+    /** @var array<string, list<string>> Listing => lower-case names, filled on first use */
+    private array $lists = [];
 
     /**
-     * Get an instance of Karla.
+     * @param string $binPath Folder with the ImageMagick binaries
+     * @param ?Version $version The ImageMagick version in that folder, or null to detect it
      *
-     * @param string $binPath Path to ImageMagick binaries (optional)
-     * @param Cache|null $cache Cache controller (optional)
-     * @param int|null $version ImageMagick major version (optional, skips auto-detection when provided)
-     *
-     * @deprecated Since 1.2.0, use `new Karla($binPath, $cache, $version)` instead. Will be removed in 2.0.0.
-     *
-     * @throws \RuntimeException
+     * @throws InvalidArgumentException If the folder doesn't exist or has no ImageMagick
      */
-    #[\Deprecated('use new Karla($binPath, $cache, $version) instead', since: '1.2.0')]
-    public static function perform(
-        string $binPath = '/opt/local/bin/',
-        Cache|null $cache = null,
-        int|null $version = null
-    ): Karla {
-        try {
-            return new self($binPath, $cache, $version);
-        } catch (\InvalidArgumentException $e) {
-            throw new RuntimeException($e->getMessage() . ' (' . $binPath . ')', 0, $e);
+    public function __construct(
+        private readonly string $binPath,
+        ?Version $version = null,
+        private readonly ProcessRunner $runner = new NativeProcessRunner()
+    ) {
+        if (str_contains($binPath, "\0") || ! is_dir($binPath)) {
+            throw new InvalidArgumentException('The ImageMagick folder (' . $binPath . ') does not exist');
         }
+        $this->version = $version ?? $this->detectVersion();
     }
 
     /**
-     * Construct a new Karla object.
+     * Use the first ImageMagick found on PATH.
      *
-     * @param string $binPath Path to ImageMagick binaries
-     * @param Cache|null $cache Cache controller
-     * @param int|null $version ImageMagick major version (optional, skips auto-detection when provided)
-     *
-     * @throws \InvalidArgumentException if path for ImageMagick is invalid
+     * @throws InvalidArgumentException If there is none
      */
-    public function __construct(string $binPath, Cache|null $cache = null, int|null $version = null)
+    public static function detect(ProcessRunner $runner = new NativeProcessRunner()): self
     {
-        if (! file_exists($binPath)) {
-            throw new InvalidArgumentException('Bin path not found');
+        foreach (explode(PATH_SEPARATOR, (string) getenv('PATH')) as $folder) {
+            if ($folder === '' || ! is_dir($folder)) {
+                continue;
+            }
+            try {
+                return new self($folder, null, $runner);
+            } catch (InvalidArgumentException) {
+                continue;
+            }
         }
 
-        if ($version !== null) {
-            $this->version = $version;
-        } else {
-            $this->detectVersion($binPath);
-        }
+        throw new InvalidArgumentException('ImageMagick was not found on PATH');
+    }
 
-        // Set binPath appropriately for the OS
-        if (Platform::isWindows()) {
-            // On Windows, just use the direct path
-            $this->binPath = rtrim($binPath, '/\\') . '/';
-        } else {
-            // On Unix, put the bin path first on PATH, so its binaries win over any other ImageMagick on PATH and
-            // ImageMagick still finds helper programs (such as Ghostscript) installed next to it. Quoted, so a path
-            // with spaces stays one entry.
-            $this->binPath = 'export PATH=' . escapeshellarg($binPath) . ':"$PATH";';
-        }
-
-        $this->cache = $cache;
+    public function version(): Version
+    {
+        return $this->version;
     }
 
     /**
-     * Detect the installed ImageMagick version and set $this->version.
-     *
-     * Results are cached statically per bin path to avoid repeated shell_exec calls.
-     *
-     * @param string $binPath Path to ImageMagick binaries
-     *
-     * @throws \InvalidArgumentException if ImageMagick cannot be located at the given path
+     * A copy that limits a resource for every command, such as withLimit(Resource::Memory, '256MiB') or
+     * withLimit(Resource::Time, '30') for 30 seconds. Worth setting for images from untrusted sources.
      */
-    private function detectVersion(string $binPath): void
+    public function withLimit(Resource $resource, string $limit): self
     {
-        // ImageMagick 7 has magick; ImageMagick 6 only convert. Skip anything else named that way, such as Windows'
+        if (preg_match('/^[0-9]+(\.[0-9]+)?\s*[a-z]*$/i', $limit) !== 1) {
+            throw new InvalidArgumentException('Invalid limit: ' . $limit);
+        }
+        $copy = clone $this;
+        $copy->limits[$resource->value] = $limit;
+
+        return $copy;
+    }
+
+    /**
+     * Start editing an image.
+     *
+     * @param string $input Path of an existing image
+     * @param ?string $format Read the input as this format, such as 'jpeg', instead of letting ImageMagick detect it
+     *                        from the content. Recommended for images from untrusted sources.
+     *
+     * @throws InvalidArgumentException If the image doesn't exist
+     */
+    public function convert(string $input, ?string $format = null): Convert
+    {
+        return new Convert($this, Files::withFormat(Files::input($input), $format));
+    }
+
+    /**
+     * Start placing one image on top of another.
+     *
+     * @param string $base Path of the image underneath
+     * @param string $overlay Path of the image on top
+     *
+     * @throws InvalidArgumentException If an image doesn't exist
+     */
+    public function composite(string $base, string $overlay): Composite
+    {
+        return new Composite($this, Files::input($base), Files::input($overlay));
+    }
+
+    /**
+     * Read an image's properties.
+     *
+     * @param ?string $format Read the image as this format, see convert()
+     *
+     * @throws InvalidArgumentException If the image doesn't exist
+     * @throws ProcessFailedException If ImageMagick can't read it
+     */
+    public function identify(string $file, ?string $format = null): ImageInfo
+    {
+        $path = Files::input($file);
+        $command = $this->command(
+            Tool::Identify,
+            [Files::withFormat($path, $format) . '[0]'],
+            [
+                new Option(Placement::BeforeInput, '-ping'),
+                new Option(Placement::BeforeInput, '-format', self::INFO_FORMAT),
+            ]
+        );
+        $fields = explode('|', trim($this->run($command)->output));
+        if (count($fields) !== 8) {
+            throw new RuntimeException('Unexpected identify output for ' . $path);
+        }
+        [$width, $height, $format, $depth, $colorspace, $x, $y, $unit] = $fields;
+        $unit = ResolutionUnit::tryFrom($unit);
+
+        return new ImageInfo(
+            $path,
+            (int) $width,
+            (int) $height,
+            $format,
+            (int) $depth,
+            $colorspace,
+            $unit === null ? null : new Resolution((float) $x, (float) $y, $unit)
+        );
+    }
+
+    /**
+     * Whether this installation knows a name in one of its lists, ignoring case. The list is read once per instance.
+     */
+    public function supports(Listing $listing, string $name): bool
+    {
+        $this->lists[$listing->value] ??= $this->readList($listing);
+
+        return in_array(strtolower(trim($name)), $this->lists[$listing->value], true);
+    }
+
+    /**
+     * Run an ImageMagick tool with arguments Karla doesn't wrap, such as raw(Tool::Identify, '-list', 'font').
+     *
+     * @throws ProcessFailedException If ImageMagick fails
+     */
+    public function raw(Tool $tool, string ...$arguments): ProcessResult
+    {
+        return $this->run($this->command($tool, [], [new Option(Placement::AfterInput, ...array_values($arguments))]));
+    }
+
+    /**
+     * Run a command.
+     *
+     * @throws ProcessFailedException If ImageMagick fails
+     */
+    public function run(Command $command): ProcessResult
+    {
+        $result = $this->runner->run($command);
+        if (! $result->isSuccess()) {
+            throw new ProcessFailedException($command, $result);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Build a command: tool, limits, read settings, inputs, the other options in order, then the output arguments.
+     *
+     * @internal Used by Convert and Composite
+     *
+     * @param list<string> $inputs
+     * @param list<Option> $options
+     * @param list<string> $outputArguments
+     */
+    public function command(Tool $tool, array $inputs, array $options, array $outputArguments = []): Command
+    {
+        $arguments = $this->version->tool($this->binPath, $tool);
+        foreach ($this->limits as $resource => $limit) {
+            array_push($arguments, '-limit', $resource, $limit);
+        }
+        foreach ($options as $option) {
+            if ($option->placement === Placement::BeforeInput) {
+                array_push($arguments, ...$option->arguments());
+            }
+        }
+        array_push($arguments, ...$inputs);
+        foreach ($options as $option) {
+            if ($option->placement === Placement::AfterInput) {
+                array_push($arguments, ...$option->arguments());
+            }
+        }
+        array_push($arguments, ...$outputArguments);
+
+        return new Command($arguments, $this->environment());
+    }
+
+    /**
+     * PHP's environment with the bin path first on PATH, so ImageMagick finds helpers such as Ghostscript next to it.
+     *
+     * @return array<string, string>
+     */
+    private function environment(): array
+    {
+        $environment = getenv();
+        $key = 'PATH';
+        foreach (array_keys($environment) as $name) {
+            // Windows names it Path
+            if (strcasecmp($name, 'PATH') === 0) {
+                $key = $name;
+                break;
+            }
+        }
+        $environment[$key] = rtrim($this->binPath, '/\\') . PATH_SEPARATOR . ($environment[$key] ?? '');
+
+        return $environment;
+    }
+
+    private function detectVersion(): Version
+    {
+        // magick is ImageMagick 7; convert is ImageMagick 6. Skip binaries that aren't ImageMagick, such as Windows'
         // own convert.exe.
-        foreach (['magick' => 7, 'convert' => 6] as $name => $defaultVersion) {
-            $binary = $binPath . Platform::getBinary($name);
-            if (! file_exists($binary)) {
+        foreach (['magick' => Version::Seven, 'convert' => Version::Six] as $name => $default) {
+            $binary = Version::binary($this->binPath, $name);
+            if (! is_file($binary)) {
                 continue;
             }
-            $output = shell_exec(escapeshellarg($binary) . ' -version');
-            if (! is_string($output) || stripos($output, 'ImageMagick') === false) {
-                continue;
+            $output = $this->runner->run(new Command([$binary, '-version']))->output;
+            if (preg_match('/ImageMagick (\d+)/', $output, $matches) === 1) {
+                return Version::tryFrom((int) $matches[1]) ?? $default;
             }
-            $this->version = preg_match('/ImageMagick (\d+)/', $output, $matches) === 1
-                ? (int) $matches[1]
-                : $defaultVersion;
-
-            return;
         }
 
-        throw new InvalidArgumentException('ImageMagick could not be located at specified path');
+        throw new InvalidArgumentException('ImageMagick was not found in ' . $this->binPath);
     }
 
     /**
-     * Run a raw ImageMagick command
-     *
-     * Karla was never intended to wrap all of the functionality of ImageMagick
-     * and likely never will, you will from time to time need to write arguments
-     * to ImageMagick like you would have done directly in the console.
-     *
-     * @param string $program ImageMagick tool to use
-     * @param string $arguments Arguments for the tool
-     *
-     * @throws \InvalidArgumentException if you try to run a non ImageMagick program
+     * @return list<string>
      */
-    public function raw(string $program, string $arguments = ""): string
+    private function readList(Listing $listing): array
     {
-        if (! Program\ImageMagick::validProgram($program)) {
-            throw new InvalidArgumentException("'" . $program . "' is not an ImageMagick program");
-        }
-        $bin = Platform::getBinary($program);
-        // For ImageMagick 7+, prepend with magick command
-        if ($this->version !== null && $this->version >= 7) {
-            $magickBin = Platform::getBinary(Program\ImageMagick::IMAGEMAGICK_MAGICK);
-            $magick = Platform::getExecutable($this->binPath, $magickBin);
-            $result = shell_exec($magick . ' ' . $program . ' ' . $arguments);
-        } else {
-            $result = shell_exec(Platform::getExecutable($this->binPath, $bin) . ' ' . $arguments);
+        $output = $this->raw(Tool::Convert, '-list', $listing->value)->output;
+        $names = [];
+        foreach (explode("\n", $output) as $line) {
+            // Entries start the line; formats are marked with * when they have a native blob support
+            $name = rtrim(strtok(trim($line), " \t") ?: '', '*');
+            if ($name !== '') {
+                $names[] = strtolower($name);
+            }
         }
 
-        return $result !== null && $result !== false ? $result : '';
-    }
-
-    /**
-     * Start a convert operation
-     */
-    public function convert(): Program\Convert
-    {
-        $bin = Platform::getBinary(Program\ImageMagick::IMAGEMAGICK_CONVERT);
-
-        return new Program\Convert($this->binPath, $bin, $this->cache, $this->version);
-    }
-
-    /**
-     * Start an identify operation
-     */
-    public function identify(): Program\Identify
-    {
-        $bin = Platform::getBinary(Program\ImageMagick::IMAGEMAGICK_IDENTIFY);
-
-        return new Program\Identify($this->binPath, $bin, $this->cache, $this->version);
-    }
-
-    /**
-     * Start a composite operation
-     */
-    public function composite(): Program\Composite
-    {
-        $bin = Platform::getBinary(Program\ImageMagick::IMAGEMAGICK_COMPOSITE);
-
-        return new Program\Composite($this->binPath, $bin, $this->cache, $this->version);
+        return $names;
     }
 }

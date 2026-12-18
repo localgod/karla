@@ -4,15 +4,21 @@ declare(strict_types=1);
 
 namespace Karla\Tests;
 
-use Karla\Cache;
+use Karla\Command;
 use Karla\Karla;
+use Karla\Tests\Support\FakeProcessRunner;
+use Karla\Tool;
+use Karla\Version;
 use PHPUnit\Framework\TestCase as PHPUnitTestCase;
 
 /**
- * Base class for all Karla tests: fixtures, a per-test temp folder and command assertions.
+ * Base class for all Karla tests: fixtures, a per-test temp folder, and a Karla instance with a fake runner.
  */
 abstract class TestCase extends PHPUnitTestCase
 {
+    /** Folder Karla is pointed at in unit tests; it only has to exist, as the fake runner runs nothing */
+    protected const BIN_PATH = __DIR__ . '/fixtures';
+
     private ?string $tempDir = null;
 
     protected function tearDown(): void
@@ -54,41 +60,21 @@ abstract class TestCase extends PHPUnitTestCase
     }
 
     /**
-     * A Karla instance pinned to an ImageMagick version, for building commands without ImageMagick installed.
+     * A Karla instance for an ImageMagick version that runs nothing: the fake runner records the commands.
      */
-    protected static function karlaFor(int $version, ?Cache $cache = null): Karla
+    protected static function karlaFor(Version $version, ?FakeProcessRunner $runner = null): Karla
     {
-        // The bin path only has to exist: nothing is executed
-        return new Karla(__DIR__ . '/fixtures', $cache, $version);
+        return new Karla(self::BIN_PATH, $version, $runner ?? new FakeProcessRunner());
     }
 
     /**
-     * Assert that a command runs the expected ImageMagick program with the expected arguments.
+     * Assert a command's arguments after the tool, which differs per version (convert vs magick).
      *
-     * The bin path prefix differs per platform (an exported PATH on Unix, a quoted path on Windows), so only the
-     * program and the arguments are compared.
-     *
-     * @param string $program 'convert', 'identify' or 'composite'
+     * @param list<string> $arguments
      */
-    protected static function assertCommand(int $version, string $program, string $arguments, string $command): void
+    protected static function assertArguments(Version $version, Tool $tool, array $arguments, Command $command): void
     {
-        // ImageMagick 7 runs everything through magick: "magick" for convert, "magick identify" for the others
-        $binary = $version >= 7 ? 'magick' : $program;
-        $subcommand = $version >= 7 && $program !== 'convert' ? ' ' . $program : '';
-        $suffix = $arguments === '' ? '' : ' ' . preg_quote($arguments, '#');
-
-        self::assertMatchesRegularExpression(
-            '#[/;\\\\]' . $binary . '(?:\.exe)?"?' . $subcommand . $suffix . '$#',
-            $command
-        );
-    }
-
-    /**
-     * Escaped path of the demo image, as it appears in commands.
-     */
-    protected static function demoImage(): string
-    {
-        return escapeshellarg(self::fixture('demo.jpg'));
+        self::assertSame([...$version->tool(self::BIN_PATH, $tool), ...$arguments], $command->arguments);
     }
 
     private static function removeDirectory(string $dir): void

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Karla\Tests\Support;
 
-use Karla\Platform;
+use Karla\Version;
 
 /**
  * Finds the ImageMagick installation the integration tests run against.
@@ -58,7 +58,7 @@ final class ImageMagick
             }
             $folder = rtrim($folder, '/\\') . '/';
             foreach (['magick', 'convert'] as $name) {
-                $binary = $folder . Platform::getBinary($name);
+                $binary = Version::binary($folder, $name);
                 if (! is_file($binary)) {
                     continue;
                 }

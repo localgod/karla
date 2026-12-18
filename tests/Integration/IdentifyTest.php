@@ -4,81 +4,79 @@ declare(strict_types=1);
 
 namespace Karla\Tests\Integration;
 
-use Karla\CommandBuilder;
-use Karla\MetaData;
-use Karla\Program\Identify;
-use Karla\Program\ImageMagick;
-use Karla\Query;
+use Karla\Command;
+use Karla\Files;
+use Karla\ImageInfo;
+use Karla\Karla;
+use Karla\Option;
+use Karla\Resolution;
+use Karla\ResolutionUnit;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
- * Identifies the demo image with the installed ImageMagick, and parses its output in that version's format.
+ * Identifies images with the installed ImageMagick, so its -format output is parsed on both versions.
  */
-#[CoversClass(Identify::class)]
-#[CoversClass(ImageMagick::class)]
-#[CoversClass(CommandBuilder::class)]
-#[CoversClass(Query::class)]
-#[CoversClass(MetaData::class)]
+#[CoversClass(Karla::class)]
+#[CoversClass(ImageInfo::class)]
+#[CoversClass(Resolution::class)]
+#[CoversClass(Option::class)]
+#[CoversClass(Command::class)]
+#[CoversClass(Files::class)]
 final class IdentifyTest extends IntegrationTestCase
 {
     #[Test]
-    public function returnsImageMagicksDescription(): void
+    public function readsTheImageProperties(): void
     {
-        $description = self::karla()->identify()->in(self::fixture('demo.jpg'))->execute();
+        $info = self::karla()->identify(self::fixture('demo.jpg'));
 
-        self::assertIsString($description);
-        self::assertMatchesRegularExpression('/demo\.jpg JPEG 100x100 100x100\+0\+0 8-bit sRGB/', $description);
-    }
-
-    /**
-     * @return iterable<string, array{bool}>
-     */
-    public static function outputFormats(): iterable
-    {
-        yield 'plain' => [false];
-        yield 'verbose' => [true];
+        self::assertSame(self::fixture('demo.jpg'), $info->path);
+        self::assertSame([100, 100], [$info->width, $info->height]);
+        self::assertSame('JPEG', $info->format);
+        self::assertSame(8, $info->depth);
+        self::assertSame('sRGB', $info->colorspace);
+        self::assertNull($info->resolution);
     }
 
     #[Test]
-    #[DataProvider('outputFormats')]
-    public function parsesTheImageProperties(bool $verbose): void
+    public function readsTheResolution(): void
     {
-        $identify = self::karla()->identify()->in(self::fixture('demo.jpg'));
-        if ($verbose) {
-            $identify->verbose();
-        }
+        $image = $this->tempDir() . '/300ppi.jpg';
+        self::karla()->convert(self::fixture('demo.jpg'))->raw('-units', 'PixelsPerInch')->density(300)->save($image);
 
-        $metaData = $identify->execute(true, false);
-
-        self::assertInstanceOf(MetaData::class, $metaData);
-        self::assertSame(self::fixture('demo.jpg'), $metaData->getPathname());
-        self::assertSame('jpeg', $metaData->getFormat());
-        self::assertSame([100, 100], $metaData->getGeometry());
-        self::assertSame(8, $metaData->getDepth());
-        self::assertSame('srgb', $metaData->getColorspace());
-        self::assertNull($metaData->getResolutionWidth());
-        self::assertSame(md5_file(self::fixture('demo.jpg')), $metaData->getHash());
+        self::assertEquals(
+            new Resolution(300, 300, ResolutionUnit::PixelsPerInch),
+            self::karla()->identify($image)->resolution
+        );
     }
 
     #[Test]
-    public function keepsTheOptionsWhenAskedNotToReset(): void
+    public function readsTheFirstFrameOfAnAnimation(): void
     {
-        $identify = self::karla()->identify()->in(self::fixture('demo.jpg'))->verbose();
+        $animation = $this->tempDir() . '/animation.gif';
+        $karla = self::karla();
+        // A 20x20 frame followed by a 10x10 frame
+        $karla->convert(self::fixture('demo.jpg'))
+            ->resize(20, 20)
+            ->raw('(', '+clone', '-resize', '10x10', ')')
+            ->save($animation);
 
-        $identify->execute(false);
+        $info = $karla->identify($animation);
 
-        self::assertSame(['-verbose '], $identify->getQuery()->getInputOptions());
+        self::assertSame([20, 20], [$info->width, $info->height]);
+        self::assertSame('GIF', $info->format);
     }
 
     #[Test]
-    public function resetsTheOptionsByDefault(): void
+    public function readsAFileNameWithSpaces(): void
     {
-        $identify = self::karla()->identify()->in(self::fixture('demo.jpg'))->verbose();
+        $image = $this->tempDir() . '/my demo.jpg';
+        copy(self::fixture('demo.jpg'), $image);
 
-        $identify->execute();
+        $info = self::karla()->identify($image);
 
-        self::assertSame([], $identify->getQuery()->getInputOptions());
+        // The path is resolved, which on Windows also turns / into \
+        self::assertSame(realpath($image), $info->path);
+        self::assertSame('JPEG', $info->format);
     }
 }

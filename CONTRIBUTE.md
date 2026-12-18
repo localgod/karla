@@ -33,23 +33,22 @@ which comes with PHP, Composer, ImageMagick 7 and Xdebug.
    composer run test
    ```
 
-## ImageMagick Version Support
+## How Karla Works
 
-Karla automatically detects and supports both ImageMagick 6 and 7:
+`Karla` is an ImageMagick installation. `convert()` and `composite()` return immutable edits: each method adds an
+`Option` and returns a new edit, and `save()` asks `Karla` to build and run the command.
 
-- **ImageMagick 6:** Uses traditional commands (`convert`, `identify`, `composite`)
-- **ImageMagick 7:** Uses unified `magick` command with subcommands
+- **Commands are argument lists** (`Command`), run by a `Process\ProcessRunner` with `proc_open()` and no shell, so
+  nothing is escaped or quoted.
+- **Argument order** is the same for ImageMagick 6 and 7: limits, read settings (`Placement::BeforeInput`, such as
+  `-density` for a PDF), the input images, then every other option in the order it was added, then the output.
+  ImageMagick applies settings such as `-gravity` to the operations after them.
+- **Versions** differ only in their binaries, which `Version::tool()` handles: `convert`/`identify` on ImageMagick 6,
+  `magick`/`magick identify` on ImageMagick 7. Composites use convert's `-composite` operator, because ImageMagick's
+  `composite` tool swaps its images since 7.1.2-37.
 
-No code changes needed - it just works! ✨
-
-### Argument order
-
-ImageMagick 6's `convert` applies options in any position, but ImageMagick 7's `magick` processes arguments in order and
-fails with "no images found" on an operation placed before the input file. Actions add their option with
-`setInputOption()`, and `CommandBuilder` builds each version's order. On ImageMagick 7 it puts read settings
-(`-density`, `-size`) before the input file, then image settings such as `-background` and `-gravity`, then the
-operations. When you add an action for a setting that later operations use, add its flag to `IMAGE_SETTINGS` in
-`src/Karla/CommandBuilder.php`.
+To add an operation, add a method to `Convert` that validates its arguments and calls `$this->with('-flag', ...)`, or
+`withBeforeInput()` for a setting that controls how the input is read.
 
 ### Verifying Your Installation
 
@@ -110,18 +109,21 @@ Please keep pull requests compliant.
 
 ```
 karla/
-├── src/
-│   └── Karla/          # Main source code
-│       ├── Action/     # ImageMagick actions (resize, crop, etc.)
-│       ├── Cache/      # Caching implementations
-│       └── Program/    # ImageMagick program wrappers
+├── src/Karla/
+│   ├── Karla.php        # An ImageMagick installation: detection, limits, identify(), running commands
+│   ├── Convert.php      # Immutable edit of one image
+│   ├── Composite.php    # Immutable overlay of one image on another
+│   ├── Command.php      # Argument list and environment of a command
+│   ├── Process/         # ProcessRunner interface, NativeProcessRunner, ProcessResult
+│   ├── Exception/       # Exceptions; all implement ExceptionInterface
+│   └── ...              # Enums (Gravity, ImageType, ResizeMode, Version, ...) and value objects
 ├── tests/
-│   ├── Unit/           # Tests that don't need ImageMagick
-│   ├── Integration/    # Tests that run the installed ImageMagick
-│   ├── Support/        # Finds the ImageMagick to test against
-│   ├── fixtures/       # Test images, a colour profile and captured identify output
-│   └── TestCase.php    # Base class: fixtures, temp folders, command assertions
-└── docs/               # Documentation site (static HTML, published to GitHub Pages)
+│   ├── Unit/            # Tests that don't run ImageMagick
+│   ├── Integration/     # Tests that run the installed ImageMagick
+│   ├── Support/         # FakeProcessRunner, and the ImageMagick finder for integration tests
+│   ├── fixtures/        # A test image and a colour profile
+│   └── TestCase.php     # Base class: fixtures, temp folders, Karla with a fake runner
+└── docs/                # Documentation site (static HTML, published to GitHub Pages)
 ```
 
 ## Documentation
@@ -141,8 +143,8 @@ its example changes.
 ## Adding New Features
 
 1. **Write tests first** - See [Writing Tests](#writing-tests). For a new `convert` operation, add it to the operations
-   in `tests/Unit/Program/ConvertTest.php` (its command on ImageMagick 6 and 7) and
-   `tests/Integration/ConvertTest.php` (it runs and writes an image)
+   in `tests/Unit/ConvertTest.php` (the arguments it adds) and `tests/Integration/ConvertTest.php` (it runs and writes
+   an image)
 2. **Follow PSR-12** - Run `composer run cs` to check
 3. **Update documentation** - Keep README and docs in sync
 4. **Test on multiple platforms** - CI runs on Linux, macOS, and Windows
@@ -153,38 +155,35 @@ Tests use PHPUnit attributes, live in the `Karla\Tests` namespace and extend `Ka
 class declares what it covers with `#[CoversClass]`; PHPUnit fails a test without it, and fails on risky tests,
 warnings and deprecations.
 
-- **Unit tests** (`tests/Unit/`) don't run ImageMagick. `self::karlaFor(6)` or `self::karlaFor(7)` gives a Karla
-  instance for that version, so a test can check the command for both versions on any machine.
+- **Unit tests** (`tests/Unit/`) don't run ImageMagick. `self::karlaFor(Version::Six)` or `self::karlaFor(Version::Seven)`
+  gives a Karla instance with a `FakeProcessRunner`, which records commands and returns scripted results, so a test
+  can check exact arguments and failure handling on any machine.
 - **Integration tests** (`tests/Integration/`) extend `IntegrationTestCase` and run the installed ImageMagick through
-  `self::karla()`. Use them for anything that depends on ImageMagick's behaviour: that a command works, the names
-  ImageMagick accepts (gravity, colorspace, type, layers), and parsing its output.
+  `self::karla()`. Use them for anything that depends on ImageMagick's behaviour: that a command works, what it
+  produces (`identify()` and `$this->pixel()` read results back), and the names it accepts.
 
-Prefer a data provider over near-identical tests. Commands are compared with `assertCommand()`, which ignores the
-platform-specific bin path prefix:
+Prefer a data provider over near-identical tests. Commands are argument lists, so compare them exactly;
+`assertArguments()` adds the version's binary:
 
 ```php
 #[Test]
-#[DataProvider('versions')]
-public function flipsTheImage(int $version): void
+public function flipsTheImage(): void
 {
     $output = $this->tempDir() . '/out.png';
 
-    $command = self::karlaFor($version)->convert()
-        ->input(self::fixture('demo.jpg'))
-        ->flip()
-        ->output($output)
-        ->getCommand();
+    $command = self::karlaFor(Version::Seven)->convert(self::fixture('demo.jpg'))->flip()->command($output);
 
-    $arguments = $version >= 7
-        ? self::demoImage() . ' -flip ' . escapeshellarg($output)
-        : '-flip ' . self::demoImage() . ' ' . escapeshellarg($output);
-    self::assertCommand($version, 'convert', $arguments, $command);
+    self::assertArguments(Version::Seven, Tool::Convert, [self::fixture('demo.jpg'), '-flip', $output], $command);
 }
 ```
 
+To script ImageMagick's answer, for example a failure or `-list` output:
+
+```php
+$runner = (new FakeProcessRunner())->answer('-flip', '', 'no decode delegate', exitCode: 1);
+```
+
 `self::fixture()` returns a file in `tests/fixtures/`, and `$this->tempDir()` a folder that is removed after the test.
-`tests/fixtures/identify/` holds `identify` output captured from ImageMagick 7 for the `MetaData` unit tests; to
-recapture it, run `magick identify [-verbose] demo.jpg` in a folder with a copy of the image.
 
 ### Path Handling
 
