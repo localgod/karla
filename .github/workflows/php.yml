@@ -74,7 +74,8 @@ jobs:
           - os: windows-latest
             php-versions: '8.6'
             imagemagick: '7'
-    runs-on: ${{ matrix.os }}
+    # Ubuntu 26.04 (ubuntu-latest) only packages ImageMagick 7, so the ImageMagick 6 jobs run on 24.04, which ships 6.9
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && matrix.imagemagick == '6' && 'ubuntu-24.04' || matrix.os }}
     name: Tests - PHP ${{ matrix.php-versions }} - IM ${{ matrix.imagemagick }} (${{ matrix.os }})
     steps:
     - name: 📥 Checkout code
@@ -116,7 +117,11 @@ jobs:
         fi
         # PHP on Windows needs a native path (C:\...), not Git Bash's /c/...
         echo "IMAGEMAGICK_PATH=$([ "$RUNNER_OS" == "Windows" ] && cygpath -w "$MAGICK_DIR" || echo "$MAGICK_DIR")/" >> "$GITHUB_ENV"
-        if [ "${{ matrix.imagemagick }}" == "6" ]; then "$MAGICK_DIR/convert" -version; else "$MAGICK_DIR/magick" -version; fi
+        # Fail if the installed major version isn't the one this job is meant to test (ImageMagick 7 also has a
+        # convert command, so a working convert alone doesn't prove ImageMagick 6)
+        if [ "${{ matrix.imagemagick }}" == "6" ]; then VERSION=$("$MAGICK_DIR/convert" -version); else VERSION=$("$MAGICK_DIR/magick" -version); fi
+        echo "$VERSION"
+        echo "$VERSION" | head -1 | grep -q "ImageMagick ${{ matrix.imagemagick }}\." || { echo "::error::Expected ImageMagick ${{ matrix.imagemagick }}"; exit 1; }
 
     - name: 📦 Install dependencies
       uses: ramsey/composer-install@v4
