@@ -468,6 +468,51 @@ $image-&gt;writeImage('demo-rotate.png');</code></pre>
       </div>
     </article>
 
+    <article class="example" id="composite">
+      <div class="example-text">
+        <h3><a href="#composite">Combine two images</a></h3>
+        <p>Blend a logo into a corner of a photo with <code>composite()</code>; here the logo is a small grayscale copy.</p>
+        <div class="compare">
+          <figure><img src="images/demo.jpg" width="200" height="155" alt="Original photo of a beagle puppy" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="images/demo-composite.png" width="200" height="155" alt="The photo with a faded grayscale copy in the bottom-right corner" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="example-code">
+        <div class="tablist" role="tablist" aria-label="Combine two images code">
+          <button type="button" role="tab" id="tab-composite-karla" aria-controls="panel-composite-karla" data-view="karla">Karla</button>
+          <button type="button" role="tab" id="tab-composite-imagick" aria-controls="panel-composite-imagick" data-view="imagick">Imagick</button>
+          <button type="button" role="tab" id="tab-composite-cli" aria-controls="panel-composite-cli" data-view="cli">Command line</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-composite-karla" aria-labelledby="tab-composite-karla" data-view="karla">
+          <p class="panel-label">Karla</p>
+          <pre><code>$karla-&gt;composite()
+    -&gt;changefile('logo.png')
+    -&gt;basefile('demo.jpg')
+    -&gt;gravity('southeast')
+    -&gt;dissolve(60)
+    -&gt;outputfile('demo-composite.png')
+    -&gt;execute();</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-composite-imagick" aria-labelledby="tab-composite-imagick" data-view="imagick">
+          <p class="panel-label">Imagick</p>
+          <pre><code>$image = new Imagick('demo.jpg');
+$logo = new Imagick('logo.png');
+$image-&gt;setImageArtifact('compose:args', '60');
+$image-&gt;compositeImage(
+    $logo,
+    Imagick::COMPOSITE_DISSOLVE,
+    $image-&gt;getImageWidth() - $logo-&gt;getImageWidth(),
+    $image-&gt;getImageHeight() - $logo-&gt;getImageHeight()
+);
+$image-&gt;writeImage('demo-composite.png');</code></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-composite-cli" aria-labelledby="tab-composite-cli" data-view="cli">
+          <p class="panel-label">Command line</p>
+          <pre><code>magick demo.jpg logo.png -gravity southeast -compose dissolve -define compose:args=60 -composite demo-composite.png</code></pre>
+        </div>
+      </div>
+    </article>
+
     <article class="example" id="raw">
       <div class="example-text">
         <h3><a href="#raw">Anything else</a></h3>
