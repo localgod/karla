@@ -75,7 +75,8 @@ final class IdentifyTest extends IntegrationTestCase
 
         $info = self::karla()->identify($image);
 
-        self::assertSame($image, $info->path);
+        // The path is resolved, which on Windows also turns / into \
+        self::assertSame(realpath($image), $info->path);
         self::assertSame('JPEG', $info->format);
     }
 }
