@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,13 +15,11 @@ declare(strict_types=1);
 
 namespace Karla;
 
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\RuntimeException;
+
 /**
  * Class for wrapping image metadata
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class MetaData extends \SplFileInfo
 {
@@ -40,25 +37,13 @@ class MetaData extends \SplFileInfo
      */
     private array $imageinfo = [];
 
-    /**
-     * The image format.
-     *
-     * @var string
-     */
+    /** The image format. */
     private string $format = '';
 
-    /**
-     * The image depth.
-     *
-     * @var int
-     */
+    /** The image depth. */
     private int $depth = 0;
 
-    /**
-     * The image colorspace.
-     *
-     * @var string
-     */
+    /** The image colorspace. */
     private string $colorspace = '';
 
     /**
@@ -75,25 +60,13 @@ class MetaData extends \SplFileInfo
      */
     private array $resolution = [];
 
-    /**
-     * The resolution unit is measured in Pixels Per Inch
-     *
-     * @var bool
-     */
+    /** The resolution unit is measured in Pixels Per Inch */
     private bool $isPpi = false;
 
-    /**
-     * The resolution unit is measured in Pixels Per Centimeter
-     *
-     * @var bool
-     */
+    /** The resolution unit is measured in Pixels Per Centimeter */
     private bool $isPpc = false;
 
-    /**
-     * Are we scanning in verbose output from identify
-     *
-     * @var bool
-     */
+    /** Are we scanning in verbose output from identify */
     private bool $verbose = false;
 
     /**
@@ -271,7 +244,7 @@ class MetaData extends \SplFileInfo
         $format = $this->verbose ? $this->parseVerbose('Format') : $this->parse('Format');
         $matches = [];
         preg_match("/^[\s]*[A-Z0-9]+/", $format, $matches);
-        if (count($matches) == 1) {
+        if (count($matches) === 1) {
             $this->format = strtolower(trim($matches[0]));
         }
     }
@@ -400,14 +373,14 @@ class MetaData extends \SplFileInfo
      */
     public function getHash(string $hash = 'md5'): string
     {
-        if ($hash == 'md5') {
+        if ($hash === 'md5') {
             $result = md5_file($this->getPathname());
             if ($result === false) {
-                throw new \RuntimeException('Failed to calculate hash for file: ' . $this->getPathname());
+                throw new RuntimeException('Failed to calculate hash for file: ' . $this->getPathname());
             }
             return $result;
         } else {
-            throw new \InvalidArgumentException($hash . ' is not a supported hash algorithm');
+            throw new InvalidArgumentException($hash . ' is not a supported hash algorithm');
         }
     }
 

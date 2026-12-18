@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   operator (`magick` on ImageMagick 7) rather than the `composite` tool, which swaps its images since ImageMagick
   7.1.2-37; options added with `raw()` are settings for that operator, such as `-geometry +10+10`.
 
+- Exceptions implement `Karla\Exception\ExceptionInterface`, so `catch (ExceptionInterface $e)` catches anything Karla
+  throws. They extend the SPL exceptions thrown before (`InvalidArgumentException`, `BadMethodCallException`, ...), so
+  existing catch blocks keep working.
+
 ### Changed
 - Requires PHP 8.2 or later. The previous `^8.0` constraint was incorrect: the library already used PHP 8.1 syntax.
 - Commands run through `proc_open()`, so ImageMagick's error output is captured separately from its normal output.
@@ -29,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tested on PHP 8.2 to 8.6.
 
 ### Deprecated
+- On PHP 8.4 and later, calling a deprecated method triggers a deprecation notice (`#[\Deprecated]`).
 - `Karla::perform()` will be removed in 2.0.0. Replace `Karla::perform($binPath)` with `new Karla($binPath)`.
 - `Convert::in()` will be removed in 2.0.0. Use `input()` instead.
 - `Convert::out()` will be removed in 2.0.0. Use `output()` instead.
@@ -59,6 +64,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `InvalidArgumentException`.
 - On Linux and macOS, Karla added its bin path to the end of `PATH`, so an ImageMagick elsewhere on `PATH` ran instead
   of the one in the configured folder. The bin path now comes first, and a path with spaces is quoted.
+- `type()` with an unknown type said "The supplied colorspace (...)"; it now says "type".
+- Version detection gave up when a `magick` that isn't ImageMagick was in the bin path, instead of trying `convert`.
 - Calling `size()` after `resize()` threw "'size()' can only be called once", because the check for an option that
   was already set matched any part of an option. It now compares whole flags.
 - `Convert::input()` ignored a read-only input file, so the command then failed with "without an input file". It

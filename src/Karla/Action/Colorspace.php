@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -20,24 +19,13 @@ use Karla\Program;
 use Karla\Query;
 use Karla\Action;
 use Karla\Support;
+use Karla\Exception\InvalidArgumentException;
 
 /**
  * Class for handling colorspace action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Colorspace implements Action
 {
-    /**
-     * Colorspace
-     *
-     * @var string
-     */
-    private string $colorspace;
-
     /**
      * Construct a new size action
      *
@@ -46,22 +34,15 @@ class Colorspace implements Action
      *
      * @throws \InvalidArgumentException If the supplied colorspace is not supported by imagemagick.
      */
-    public function __construct(Program $program, string $colorspace)
+    public function __construct(Program $program, private readonly string $colorspace)
     {
         if (! Support::colorSpace($program, $colorspace)) {
             $message = 'The supplied colorspace (' . $colorspace . ') is not supported by imagemagick';
-            throw new \InvalidArgumentException($message);
+            throw new InvalidArgumentException($message);
         }
-        $this->colorspace = $colorspace;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('colorspace', Query::ARGUMENT_TYPE_OUTPUT);

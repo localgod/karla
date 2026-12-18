@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,13 +15,10 @@ declare(strict_types=1);
 
 namespace Karla;
 
+use Karla\Exception\RuntimeException;
+
 /**
  * Represents the result of an executed ImageMagick command
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class CommandResult
 {
@@ -56,7 +52,7 @@ class CommandResult
     public function getOutputOrThrow(): string
     {
         if (!$this->isSuccess()) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 "ImageMagick command failed (exit code {$this->exitCode}): {$this->error}"
             );
         }

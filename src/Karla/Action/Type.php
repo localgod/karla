@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,27 +15,17 @@ declare(strict_types=1);
 
 namespace Karla\Action;
 
+use Karla\Program;
 use Karla\Query;
 use Karla\Support;
 use Karla\Action;
+use Karla\Exception\InvalidArgumentException;
 
 /**
  * Class for handling type action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Type implements Action
 {
-    /**
-     * The type to use
-     *
-     * @var string
-     */
-    private string $type;
-
     /**
      * Create a new type action
      *
@@ -47,22 +36,15 @@ class Type implements Action
      *
      * @throws \InvalidArgumentException If the supplied colorspace is not supported by imagemagick
      */
-    public function __construct($program, $type)
+    public function __construct(Program $program, private readonly string $type)
     {
         if (! Support::imageTypes($program, $type)) {
-            $message = 'The supplied colorspace (' . $type . ') is not supported by imagemagick';
-            throw new \InvalidArgumentException($message);
+            $message = 'The supplied type (' . $type . ') is not supported by imagemagick';
+            throw new InvalidArgumentException($message);
         }
-        $this->type = $type;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('type', Query::ARGUMENT_TYPE_OUTPUT);

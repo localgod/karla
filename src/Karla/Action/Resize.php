@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -18,65 +17,18 @@ namespace Karla\Action;
 
 use Karla\Query;
 use Karla\Action;
-use InvalidArgumentException;
+use Karla\Exception\InvalidArgumentException;
 
 /**
  * Class for handling resize action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Resize implements Action
 {
-    /**
-     * Preserve aspect ratio
-     *
-     * @var string
-     */
+    /** Preserve aspect ratio */
     public const ASPECT_FILL = 'aspect_fill';
 
-    /**
-     * Ignored aspect ratio
-     *
-     * @var string
-     */
+    /** Ignored aspect ratio */
     public const ASPECT_FIT = 'aspect_fit';
-
-    /**
-     * Width of new image
-     *
-     * @var int|null
-     */
-    private int|null $width;
-
-    /**
-     * Height of new image
-     *
-     * @var int|null
-     */
-    private int|null $height;
-
-    /**
-     * Maintain aspect ratio
-     *
-     * @var bool
-     */
-    private bool $maintainAspectRatio;
-
-    /**
-     * Don't scale up
-     *
-     * @var bool
-     */
-    private bool $dontScaleUp;
-
-    /**
-     * Default we ignored aspect ratio
-     * @var string
-     */
-    private string $aspect = self::ASPECT_FIT;
 
     /**
      * Construct a new size action
@@ -90,11 +42,11 @@ class Resize implements Action
      * @throws \InvalidArgumentException
      */
     public function __construct(
-        int|null $width,
-        int|null $height,
-        bool $maintainAspectRatio,
-        bool $dontScaleUp,
-        string $aspect = Resize::ASPECT_FIT
+        private readonly int|null $width,
+        private readonly int|null $height,
+        private readonly bool $maintainAspectRatio,
+        private readonly bool $dontScaleUp,
+        private readonly string $aspect = Resize::ASPECT_FIT
     ) {
         if ($width === null && $height === null) {
             $message = 'You must supply height or width or both to resize the image';
@@ -102,14 +54,8 @@ class Resize implements Action
         }
         if (!in_array($aspect, array(Resize::ASPECT_FIT, Resize::ASPECT_FILL))) {
             $message = sprintf('aspect must be "%s" or "%s".', Resize::ASPECT_FIT, Resize::ASPECT_FILL);
-            throw new \InvalidArgumentException($message);
+            throw new InvalidArgumentException($message);
         }
-
-        $this->width = $width;
-        $this->height = $height;
-        $this->maintainAspectRatio = $maintainAspectRatio;
-        $this->dontScaleUp = $dontScaleUp;
-        $this->aspect = $aspect;
     }
 
     /**
@@ -119,6 +65,7 @@ class Resize implements Action
      *
      * @see Action::perform()
      */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('resize', Query::ARGUMENT_TYPE_INPUT);
@@ -126,15 +73,15 @@ class Resize implements Action
 
         $geometry = "";
 
-        if ($this->width != '') {
+        if ($this->width !== null) {
             $geometry .= $this->width;
         }
 
-        if ($this->height != '') {
+        if ($this->height !== null) {
             $geometry .= "x" . $this->height;
         }
 
-        if ($this->aspect == Resize::ASPECT_FILL) {
+        if ($this->aspect === Resize::ASPECT_FILL) {
             $geometry .= "^";
         }
 

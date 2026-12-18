@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,35 +15,21 @@ declare(strict_types=1);
 
 namespace Karla;
 
+use Karla\Exception\InvalidArgumentException;
+use Karla\Exception\RuntimeException;
+
 /**
  * Karla core class
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Karla
 {
-    /**
-     * Path to imagemagick binary
-     *
-     * @var string $binPath imagemagick binary
-     */
+    /** Path to imagemagick binary */
     private string $binPath;
 
-    /**
-     * Cache controller
-     *
-     * @var Cache
-     */
+    /** Cache controller */
     private Cache|null $cache;
 
-    /**
-     * ImageMagick major version
-     *
-     * @var int|null
-     */
+    /** ImageMagick major version */
     private int|null $version = null;
 
     /**
@@ -58,6 +43,7 @@ class Karla
      *
      * @throws \RuntimeException
      */
+    #[\Deprecated('use new Karla($binPath, $cache, $version) instead', since: '1.2.0')]
     public static function perform(
         string $binPath = '/opt/local/bin/',
         Cache|null $cache = null,
@@ -66,7 +52,7 @@ class Karla
         try {
             return new self($binPath, $cache, $version);
         } catch (\InvalidArgumentException $e) {
-            throw new \RuntimeException($e->getMessage() . ' (' . $binPath . ')', 0, $e);
+            throw new RuntimeException($e->getMessage() . ' (' . $binPath . ')', 0, $e);
         }
     }
 
@@ -82,7 +68,7 @@ class Karla
     public function __construct(string $binPath, Cache|null $cache = null, int|null $version = null)
     {
         if (! file_exists($binPath)) {
-            throw new \InvalidArgumentException('Bin path not found');
+            throw new InvalidArgumentException('Bin path not found');
         }
 
         if ($version !== null) {
@@ -116,47 +102,25 @@ class Karla
      */
     private function detectVersion(string $binPath): void
     {
-        /** @var array<string, int|null> $versionCache */
-        static $versionCache = [];
+        // ImageMagick 7 has magick; ImageMagick 6 only convert. Skip anything else named that way, such as Windows'
+        // own convert.exe.
+        foreach (['magick' => 7, 'convert' => 6] as $name => $defaultVersion) {
+            $binary = $binPath . Platform::getBinary($name);
+            if (! file_exists($binary)) {
+                continue;
+            }
+            $output = shell_exec(escapeshellarg($binary) . ' -version');
+            if (! is_string($output) || stripos($output, 'ImageMagick') === false) {
+                continue;
+            }
+            $this->version = preg_match('/ImageMagick (\d+)/', $output, $matches) === 1
+                ? (int) $matches[1]
+                : $defaultVersion;
 
-        if (isset($versionCache[$binPath])) {
-            $this->version = $versionCache[$binPath];
             return;
         }
 
-        $magickBin = Platform::getBinary('magick');
-        $convertBin = Platform::getBinary('convert');
-
-        $versionOutput = '';
-
-        // Try ImageMagick 7 first (magick command)
-        if (file_exists($binPath . $magickBin)) {
-            $versionOutput = shell_exec(escapeshellarg($binPath . $magickBin) . ' -version');
-            if ($versionOutput && stripos($versionOutput, 'ImageMagick') !== false) {
-                // Extract major version (e.g., "Version: ImageMagick 7.1.2" -> 7)
-                if (preg_match('/ImageMagick (\d+)/', $versionOutput, $matches)) {
-                    $this->version = (int)$matches[1];
-                }
-            }
-        }
-
-        // Fallback to ImageMagick 6 (convert command)
-        if (empty($versionOutput) && file_exists($binPath . $convertBin)) {
-            $versionOutput = shell_exec(escapeshellarg($binPath . $convertBin) . ' -version');
-            if ($versionOutput && stripos($versionOutput, 'ImageMagick') !== false) {
-                if (preg_match('/ImageMagick (\d+)/', $versionOutput, $matches)) {
-                    $this->version = (int)$matches[1];
-                } else {
-                    $this->version = 6; // Assume v6 if version not found but convert exists
-                }
-            }
-        }
-
-        if (empty($versionOutput)) {
-            throw new \InvalidArgumentException('ImageMagick could not be located at specified path');
-        }
-
-        $versionCache[$binPath] = $this->version;
+        throw new InvalidArgumentException('ImageMagick could not be located at specified path');
     }
 
     /**
@@ -174,7 +138,7 @@ class Karla
     public function raw(string $program, string $arguments = ""): string
     {
         if (! Program\ImageMagick::validProgram($program)) {
-            throw new \InvalidArgumentException("'" . $program . "' is not an ImageMagick program");
+            throw new InvalidArgumentException("'" . $program . "' is not an ImageMagick program");
         }
         $bin = Platform::getBinary($program);
         // For ImageMagick 7+, prepend with magick command

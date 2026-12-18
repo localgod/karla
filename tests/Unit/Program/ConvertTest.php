@@ -13,6 +13,7 @@ use Karla\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversNamespace;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
@@ -390,9 +391,19 @@ final class ConvertTest extends TestCase
     }
 
     #[Test]
+    #[IgnoreDeprecations]
     public function deprecatedInAndOutBuildTheSameCommand(): void
     {
         $output = $this->tempDir() . '/out.png';
+        // PHP 8.4 reports calls to methods marked #[\Deprecated]; earlier versions ignore the attribute
+        if (PHP_VERSION_ID >= 80400) {
+            $this->expectUserDeprecationMessage(
+                'Method Karla\\Program\\Convert::in() is deprecated since 1.2.0, use input() instead'
+            );
+            $this->expectUserDeprecationMessage(
+                'Method Karla\\Program\\Convert::out() is deprecated since 1.2.0, use output() instead'
+            );
+        }
 
         self::assertSame(
             self::karlaFor(7)->convert()->input(self::fixture('demo.jpg'))->output($output)->getCommand(),

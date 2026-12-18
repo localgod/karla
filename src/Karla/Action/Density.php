@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -21,35 +20,9 @@ use Karla\Action;
 
 /**
  * Class for handling density action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Density implements Action
 {
-    /**
-     * Width
-     *
-     * @var int
-     */
-    private int $width;
-
-    /**
-     * Height
-     *
-     * @var int
-     */
-    private int $height;
-
-    /**
-     * Is it an output argument
-     *
-     * @var bool
-     */
-    private bool $output;
-
     /**
      * Set the density of the output image.
      *
@@ -60,21 +33,14 @@ class Density implements Action
      *
      * @throws \InvalidArgumentException
      */
-    public function __construct(int $width, int $height, bool $output)
-    {
-        $this->width = $width;
-        $this->height = $height;
-        $this->output = $output;
+    public function __construct(
+        private readonly int $width,
+        private readonly int $height,
+        private readonly bool $output
+    ) {
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     * @throws \BadMethodCallException if density has already been called
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('density', Query::ARGUMENT_TYPE_INPUT);

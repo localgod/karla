@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -21,21 +20,9 @@ use Karla\Action;
 
 /**
  * Class for handling rotate action
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Rotate implements Action
 {
-    /**
-     * Degrees to rotate the image
-     *
-     * @var int
-     */
-    private int $degree;
-
     /**
      * Rotate image
      *
@@ -43,18 +30,11 @@ class Rotate implements Action
      *
      * @throws \InvalidArgumentException if degree is not an integer value
      */
-    public function __construct(int $degree)
+    public function __construct(private readonly int $degree)
     {
-        $this->degree = $degree;
     }
 
-    /**
-     * (non-PHPdoc)
-     *
-     * @param Query $query The query to add the action to
-     *
-     * @see Action::perform()
-     */
+    #[\Override]
     public function perform(Query $query): Query
     {
         $query->notWith('rotate', Query::ARGUMENT_TYPE_INPUT);

@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -16,21 +15,14 @@ declare(strict_types=1);
 
 namespace Karla\Cache;
 
+use Karla\Exception\InvalidArgumentException;
+
 /**
  * Class for file caching
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class File implements \Karla\Cache
 {
-    /**
-     * Cache directory
-     *
-     * @var string
-     */
+    /** Cache directory */
     private string $cacheDir;
 
     /**
@@ -57,13 +49,13 @@ class File implements \Karla\Cache
     private function setCacheDir(string $dirName): void
     {
         if (! file_exists($dirName)) {
-            throw new \InvalidArgumentException("Path not found", 0);
+            throw new InvalidArgumentException("Path not found", 0);
         }
         if (! is_writeable($dirName)) {
-            throw new \InvalidArgumentException("Path not writable", 1);
+            throw new InvalidArgumentException("Path not writable", 1);
         }
         if (! is_dir($dirName)) {
-            throw new \InvalidArgumentException("Path not a directory", 2);
+            throw new InvalidArgumentException("Path not a directory", 2);
         }
         $this->cacheDir = $dirName;
     }
@@ -77,11 +69,11 @@ class File implements \Karla\Cache
     {
         $output = array();
         foreach ($options as $option) {
-            if (strstr($option, 'resize')) {
+            if (str_contains($option, 'resize')) {
                 $option = str_replace('\>', '', $option);
                 $option = str_replace('\<', '', $option);
             }
-            if (strstr($option, 'crop')) {
+            if (str_contains($option, 'crop')) {
                 $option = str_replace(' +repage', '', $option);
             }
             $option = trim($option);
@@ -115,6 +107,7 @@ class File implements \Karla\Cache
      * @param string $outputFile Path to file
      * @param array<string> $options Options
      */
+    #[\Override]
     public function isCached(string $inputFile, string $outputFile, array $options): bool
     {
         $filename = $this->cacheName($inputFile, $outputFile, $options);
@@ -128,6 +121,7 @@ class File implements \Karla\Cache
      * @param string $outputFile Path to file
      * @param array<string> $options Options
      */
+    #[\Override]
     public function getCached(string $inputFile, string $outputFile, array $options): string
     {
         return $this->cacheName($inputFile, $outputFile, $options);
@@ -140,6 +134,7 @@ class File implements \Karla\Cache
      * @param string $outputFile Path to file
      * @param array<string> $options Options
      */
+    #[\Override]
     public function setCache(string $inputFile, string $outputFile, array $options): void
     {
         $filename = $this->cacheName($inputFile, $outputFile, $options);

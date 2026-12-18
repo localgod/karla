@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -21,11 +20,6 @@ namespace Karla;
  *
  * Centralises OS detection logic using the modern PHP_OS_FAMILY constant,
  * replacing the scattered `strtoupper(substr(PHP_OS, 0, 3)) == "WIN"` pattern.
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class Platform
 {

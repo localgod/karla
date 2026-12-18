@@ -5,7 +5,6 @@
  *
  * PHP Version 8.2<
  *
- * @category Utility
  * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
  * @license  http://www.opensource.org/licenses/mit-license.php MIT
  * @link     https://github.com/localgod/karla Karla
@@ -22,11 +21,6 @@ namespace Karla;
  * Each Program subclass (Convert, Identify, …) delegates to this class from
  * its getCommand() method, keeping quoting/escaping logic and the IM6-vs-IM7
  * binary-selection logic in a single, easily testable place.
- *
- * @category Utility
- * @author   Johannes Skov Frandsen <jsf@greenoak.dk>
- * @license  http://www.opensource.org/licenses/mit-license.php MIT
- * @link     https://github.com/localgod/karla Karla
  */
 class CommandBuilder
 {
@@ -45,18 +39,10 @@ class CommandBuilder
      */
     private const IMAGE_SETTINGS = ['-background', '-bordercolor', '-gravity', '-quality'];
 
-    /**
-     * Escaped input file path
-     *
-     * @var string
-     */
+    /** Escaped input file path */
     private string $inputFile = '';
 
-    /**
-     * Escaped output file path
-     *
-     * @var string
-     */
+    /** Escaped output file path */
     private string $outputFile = '';
 
     /**
