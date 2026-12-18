@@ -185,19 +185,20 @@ class Convert extends ImageMagick implements Program
     public function execute(bool $reset = true): string
     {
         if ($this->cache instanceof Cache) {
-            if (! $this->cache->isCached($this->inputFile, $this->outputFile, $this->getQuery()->getInputOptions())) {
+            $options = $this->getQuery()->getInputOptions();
+            if (! $this->cache->isCached($this->inputFile, $this->outputFile, $options)) {
                 parent::execute(false);
-                $this->cache->setCache($this->inputFile, $this->outputFile, $this->getQuery()->getInputOptions());
-                shell_exec('rm ' . $this->outputFile);
-                $out = $this->cache->getCached(
-                    $this->inputFile,
-                    $this->outputFile,
-                    $this->getQuery()->getInputOptions()
-                );
-                $this->getQuery()->reset();
-                return $out;
+                $this->cache->setCache($this->inputFile, $this->outputFile, $options);
+                // The result is served from the cache; unlink() rather than rm so this also works on Windows
+                $outputPath = trim($this->outputFile, "'\"");
+                if (file_exists($outputPath)) {
+                    unlink($outputPath);
+                }
             }
-            return $this->cache->getCached($this->inputFile, $this->outputFile, $this->getQuery()->getInputOptions());
+            if ($reset) {
+                $this->getQuery()->reset();
+            }
+            return $this->cache->getCached($this->inputFile, $this->outputFile, $options);
         } else {
             parent::execute();
             shell_exec('chmod 666 ' . $this->outputFile);

@@ -37,6 +37,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On Windows, `resize()` with its default "don't enlarge" flag wrote an unreadable file, because the command shell read
   `>` as an output redirect, and `resample()` wrote no file, because single quotes aren't stripped there. Both geometries
   are now double-quoted, which works in both shells.
+- `MetaData` converted a resolution in pixels per centimetre to pixels per inch by dividing by 2.54 instead of
+  multiplying, so 118 px/cm was reported as 46 ppi instead of 300.
+- With a cache, `Convert::execute()` removed the output file with `rm`, which doesn't exist on Windows, and didn't reset
+  the query when the result came from the cache. It now deletes the file with PHP and honours `$reset` in both cases.
+- `Karla::raw()` with an unknown program name said "ImageMagick could not be located at specified path"; it now names
+  the program.
 
 ### Security
 - File paths in commands are escaped with `escapeshellarg()`, so a file name can no longer inject shell commands.

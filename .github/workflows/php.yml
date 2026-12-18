@@ -55,7 +55,12 @@ jobs:
         php-versions: ['8.2', '8.3', '8.4', '8.5', '8.6']
         imagemagick: ['6', '7']
         include:
-          # Coverage is collected (and published) from a single leg.
+          # Coverage is collected on both ImageMagick versions, as some code only runs on one of them, and merged by
+          # the coverage job.
+          - os: ubuntu-latest
+            php-versions: '8.6'
+            imagemagick: '6'
+            coverage: true
           - os: ubuntu-latest
             php-versions: '8.6'
             imagemagick: '7'
@@ -120,10 +125,55 @@ jobs:
         dependency-versions: ${{ matrix.php-versions < 8.4 && 'highest' || 'locked' }}
 
     - name: 🧪 Run unit tests
-      run: composer run unit -- ${{ !matrix.coverage && '--no-coverage' || '' }}
+      run: >-
+        composer run unit --
+        ${{ matrix.coverage && format('--coverage-php build/coverage-im{0}.cov', matrix.imagemagick) || '--no-coverage' }}
 
-    - name: 📊 Upload coverage report
+    - name: 📊 Upload coverage data
       if: matrix.coverage
+      uses: actions/upload-artifact@v7
+      with:
+        name: coverage-im${{ matrix.imagemagick }}
+        path: build/coverage-im${{ matrix.imagemagick }}.cov
+
+  coverage:
+    if: ${{ !github.event.pull_request.draft }}
+    timeout-minutes: 10
+    needs: test
+    runs-on: ubuntu-latest
+    name: Coverage (ImageMagick 6 + 7)
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v7
+
+    - name: 🐘 Setup PHP 8.6
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.6'
+        coverage: none
+        tools: composer:v2
+
+    - name: 📦 Install dependencies
+      uses: ramsey/composer-install@v4
+
+    # phpcov must match the locked php-code-coverage to read the data. It needs PHP 8.4, so it isn't a project
+    # dependency: that would stop the PHP 8.2 and 8.3 test jobs from resolving their PHPUnit.
+    - name: 📦 Install phpcov
+      run: composer require --dev --no-interaction --no-progress phpunit/phpcov:^13.3
+
+    - name: 📥 Download coverage data
+      uses: actions/download-artifact@v8
+      with:
+        pattern: coverage-im*
+        path: build
+        merge-multiple: true
+
+    - name: 📊 Merge coverage
+      run: |
+        vendor/bin/phpcov merge --html coverage --text build/coverage.txt build
+        { echo '### Coverage (ImageMagick 6 + 7)'; echo '```'; sed -n '/Summary/,/Lines/p' build/coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: 📤 Upload coverage report
       uses: actions/upload-artifact@v7
       with:
         name: coverage
@@ -132,7 +182,7 @@ jobs:
   publish:
     name: Publish to GitHub Pages
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-    needs: [lint, test]
+    needs: [lint, test, coverage]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -144,7 +194,7 @@ jobs:
     - name: 📥 Checkout code
       uses: actions/checkout@v7
 
-    # The docs are static files; the coverage report from the test job is published next to them
+    # The docs are static files; the merged coverage report is published next to them
     - name: 📥 Download coverage report
       uses: actions/download-artifact@v8
       with:
