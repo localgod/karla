@@ -61,7 +61,10 @@ class Dissolve implements Action
      */
     public function perform(Query $query): Query
     {
-        $query->notWith('dissolve', Query::ARGUMENT_TYPE_INPUT);
+        // The option is "-compose dissolve ...", so look for its -compose flag
+        if ($query->isOptionSet('compose', $query->getInputOptions())) {
+            throw new \BadMethodCallException("'dissolve()' can only be called once as in input argument..");
+        }
         // The -composite operator's equivalent of the composite tool's -dissolve
         $query->setInputOption(' -compose dissolve -define compose:args=' . $this->percent);
 

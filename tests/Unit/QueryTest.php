@@ -56,16 +56,21 @@ final class QueryTest extends TestCase
     {
         yield 'flag' => ['-resize', true];
         yield 'flag without dash' => ['resize', true];
-        yield 'value' => ['100x100', true];
         yield 'surrounding spaces' => [' resize ', true];
+        yield 'flag with plus' => ['profile', true];
         yield 'other flag' => ['-crop', false];
+        yield 'value' => ['100x100', false];
+        yield 'part of a flag' => ['size', false];
+        yield 'part of a value' => ['icc', false];
     }
 
     #[Test]
     #[DataProvider('lookups')]
-    public function findsAnOptionByAnyPartOfIt(string $lookup, bool $found): void
+    public function findsAnOptionByItsWholeFlag(string $lookup, bool $found): void
     {
-        self::assertSame($found, (new Query())->isOptionSet($lookup, ['-resize 100x100', '-quality 90']));
+        $options = [' -resize "100x100>" ', '-quality 90', ' +profile icc '];
+
+        self::assertSame($found, (new Query())->isOptionSet($lookup, $options));
     }
 
     #[Test]

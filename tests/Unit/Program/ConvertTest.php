@@ -266,6 +266,29 @@ final class ConvertTest extends TestCase
     }
 
     /**
+     * Operations whose flag is part of another operation's flag, which must not count as already set.
+     *
+     * @return iterable<string, array{\Closure(Convert): Convert}>
+     */
+    public static function operationsWithOverlappingNames(): iterable
+    {
+        yield 'size after resize' => [static fn (Convert $c) => $c->resize(100, 100)->size(10, 10)];
+        yield 'resize after size' => [static fn (Convert $c) => $c->size(10, 10)->resize(100, 100)];
+    }
+
+    /**
+     * @param \Closure(Convert): Convert $operations
+     */
+    #[Test]
+    #[DataProvider('operationsWithOverlappingNames')]
+    public function allowsOperationsWhoseNamesOverlap(\Closure $operations): void
+    {
+        $convert = $operations(self::karlaFor(7)->convert()->input(self::fixture('demo.jpg')));
+
+        self::assertCount(2, $convert->getQuery()->getInputOptions());
+    }
+
+    /**
      * @return iterable<string, array{\Closure(Convert): Convert, class-string<\Throwable>}>
      */
     public static function invalidArguments(): iterable
