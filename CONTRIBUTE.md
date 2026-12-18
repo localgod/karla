@@ -174,6 +174,27 @@ Before submitting a pull request:
 3. ✅ New features have tests
 4. ✅ Documentation is updated
 5. ✅ Commits are clear and descriptive
+6. ✅ The pull request title starts with a [conventional-commit](https://www.conventionalcommits.org/) type, such as
+   `feat: add blur()` or `fix: keep transparency when flattening`, or the pull request has a matching label
+
+## Releases
+
+[Release Drafter](https://github.com/release-drafter/release-drafter) keeps a draft GitHub release up to date as pull
+requests are merged. It groups each change by the pull request's title or label:
+
+| Title prefix | Label | Section | Version bump |
+|---|---|---|---|
+| `feat!:`, `fix!:` (any type with `!`) | `breaking` | Breaking changes | major |
+| `feat:` | `enhancement` | Features | minor |
+| `fix:` | `bug` | Bug fixes | patch |
+| | `security` | Security | patch |
+| `docs:` | `documentation` | Documentation | patch |
+| `chore:`, `ci:`, `build:`, `refactor:`, `test:`, `perf:`, `style:`, `revert:` | `maintenance`, `refactoring` | Maintenance | patch |
+| | `dependencies` (added by Dependabot) | Dependencies | patch |
+
+A pull request labelled `skip-changelog` is left out. A check on each pull request fails until its title or labels
+match one of these. To release, update `CHANGELOG.md`, then edit and publish the draft release on GitHub; publishing
+creates the version tag, which Packagist picks up.
 
 ## Continuous Integration
 

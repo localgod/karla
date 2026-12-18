@@ -1,0 +1,86 @@
+# Release Drafter configuration (v8): https://github.com/release-drafter/release-drafter
+# Every merge to master updates the draft release. Changes are sorted by the pull request title's conventional-commit
+# type (feat:, fix:, docs:, chore: ...) or by label. Publishing the draft creates the tag that Packagist picks up.
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
+categories:
+  - type: 'pre-exclude'
+    when:
+      label: 'skip-changelog'
+
+  - title: '💥 Breaking changes'
+    semver-increment: 'major'
+    exclusive: true
+    when:
+      - label: 'breaking'
+      - conventional:
+          breaking: true
+
+  # Before features and fixes: Dependabot titles production updates "fix(deps): ..."
+  - title: '⬆️ Dependencies'
+    exclusive: true
+    collapse-after: 5
+    when:
+      label: 'dependencies'
+
+  - title: '🚀 Features'
+    semver-increment: 'minor'
+    exclusive: true
+    when:
+      - label: 'enhancement'
+      - conventional:
+          type: 'feat'
+
+  - title: '🔒 Security'
+    exclusive: true
+    when:
+      label: 'security'
+
+  - title: '🐛 Bug fixes'
+    exclusive: true
+    when:
+      - label: 'bug'
+      - conventional:
+          type: 'fix'
+
+  - title: '📚 Documentation'
+    exclusive: true
+    when:
+      - label: 'documentation'
+      - conventional:
+          type: 'docs'
+
+  - title: '🧰 Maintenance'
+    exclusive: true
+    when:
+      - labels: ['maintenance', 'refactoring']
+      - conventional:
+          types: ['chore', 'ci', 'build', 'refactor', 'test', 'perf', 'style', 'revert']
+
+  # Catches anything else, so no change is left out of the draft
+  - title: '📦 Other changes'
+
+# Repeated Dependabot bumps of one dependency become a single entry
+group-changes:
+  - pattern: '/^(?:chore|fix)\(deps(?:-dev)?\): bump (?<group>\S+) from (?<from>\S+) to (?<to>\S+)(?<group_in> in .+)?$/i'
+    title-template: 'Bump $GROUP from $FIRST_FROM to $LAST_TO$GROUP_IN'
+
+replacers:
+  # The category already says what kind of change it is, so drop the conventional-commit prefix
+  - target: change-title
+    search: '/^[a-z]+(?:\([^)]*\))?!?: (.*)$/'
+    replace: '\u$1'
+  # Claude Code's "Co-Authored-By: Claude" trailer maps to the unrelated GitHub user @claude; don't mention them
+  - search: '/, @claude\b/g'
+    replace: ''
+
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
+pr-template: '- $CHANGE_TITLE ($PR_NUMBERS) $CHANGE_AUTHORS'
+# Add # and @ to prevent mentions. Add ` to prevent code blocks.
+change-title-escapes: '\<*_&'
+
+template: |
+  $CHANGES
+
+  **Full changelog:** https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG
