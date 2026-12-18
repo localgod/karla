@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
- * Runs composite on the installed ImageMagick ("composite" on 6, "magick composite" on 7).
+ * Runs composite on the installed ImageMagick, through convert's -composite operator.
  */
 #[CoversClass(Composite::class)]
 #[CoversClass(ImageMagick::class)]
@@ -60,7 +60,7 @@ final class CompositeTest extends IntegrationTestCase
     }
 
     #[Test]
-    public function buildsGravityBeforeTheImages(): void
+    public function buildsGravityForTheCompositeOperator(): void
     {
         $output = $this->tempDir() . '/out.png';
 
@@ -71,8 +71,11 @@ final class CompositeTest extends IntegrationTestCase
             ->outputfile($output)
             ->getCommand();
 
-        $files = self::demoImage() . ' ' . self::demoImage() . ' ' . escapeshellarg($output);
-        self::assertCommand(self::imageMagickVersion(), 'composite', '-gravity center ' . $files, $command);
+        $images = self::demoImage() . ' ' . self::demoImage();
+        $arguments = self::imageMagickVersion() >= 7
+            ? $images . ' -gravity center -composite ' . escapeshellarg($output)
+            : '-gravity center ' . $images . ' -composite ' . escapeshellarg($output);
+        self::assertCommand(self::imageMagickVersion(), 'convert', $arguments, $command);
     }
 
     #[Test]

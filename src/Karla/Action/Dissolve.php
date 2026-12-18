@@ -62,7 +62,8 @@ class Dissolve implements Action
     public function perform(Query $query): Query
     {
         $query->notWith('dissolve', Query::ARGUMENT_TYPE_INPUT);
-        $query->setInputOption(' -dissolve ' . $this->percent);
+        // The -composite operator's equivalent of the composite tool's -dissolve
+        $query->setInputOption(' -compose dissolve -define compose:args=' . $this->percent);
 
         return $query;
     }

@@ -15,7 +15,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
- * Commands built by Composite, for ImageMagick 6 and 7, without running ImageMagick.
+ * Commands built by Composite, for ImageMagick 6 and 7, without running ImageMagick. Composite uses convert's
+ * -composite operator, as "magick composite" swaps its images since ImageMagick 7.1.2-37.
  *
  * gravity() validates names against ImageMagick, so it's tested in Integration\CompositeTest.
  */
@@ -37,24 +38,29 @@ final class CompositeTest extends TestCase
 
     #[Test]
     #[DataProvider('versions')]
-    public function placesTheChangeImageOnTheBaseImage(int $version): void
+    public function composesTheBaseAndChangeImagesWithConvert(int $version): void
     {
         $output = $this->tempDir() . '/out.png';
 
         $command = self::composite($version)->outputfile($output)->getCommand();
 
-        self::assertCommand($version, 'composite', self::files($output), $command);
+        self::assertCommand($version, 'convert', self::images() . ' -composite ' . escapeshellarg($output), $command);
     }
 
     #[Test]
     #[DataProvider('versions')]
-    public function putsOptionsBeforeTheImages(int $version): void
+    public function addsOptionsForTheCompositeOperator(int $version): void
     {
         $output = $this->tempDir() . '/out.png';
 
         $command = self::composite($version)->dissolve(50)->raw('-geometry +10+10')->outputfile($output)->getCommand();
 
-        self::assertCommand($version, 'composite', '-dissolve 50 -geometry +10+10 ' . self::files($output), $command);
+        // ImageMagick 6 takes settings before the images; ImageMagick 7 applies them in order, after the images
+        $options = '-compose dissolve -define compose:args=50 -geometry +10+10';
+        $arguments = $version >= 7
+            ? self::images() . ' ' . $options . ' -composite ' . escapeshellarg($output)
+            : $options . ' ' . self::images() . ' -composite ' . escapeshellarg($output);
+        self::assertCommand($version, 'convert', $arguments, $command);
     }
 
     /**
@@ -173,10 +179,10 @@ final class CompositeTest extends TestCase
     }
 
     /**
-     * Change image, base image and output image, as they appear in commands.
+     * Base image and change image, as they appear in commands.
      */
-    private static function files(string $output): string
+    private static function images(): string
     {
-        return self::demoImage() . ' ' . self::demoImage() . ' ' . escapeshellarg($output);
+        return self::demoImage() . ' ' . self::demoImage();
     }
 }

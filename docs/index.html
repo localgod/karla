@@ -508,7 +508,7 @@ $image-&gt;writeImage('demo-composite.png');</code></pre>
         </div>
         <div class="panel" role="tabpanel" id="panel-composite-cli" aria-labelledby="tab-composite-cli" data-view="cli">
           <p class="panel-label">Command line</p>
-          <pre><code>magick composite -gravity southeast -dissolve 60 logo.png demo.jpg demo-composite.png</code></pre>
+          <pre><code>magick demo.jpg logo.png -gravity southeast -compose dissolve -define compose:args=60 -composite demo-composite.png</code></pre>
         </div>
       </div>
     </article>

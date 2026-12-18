@@ -22,6 +22,7 @@ use Karla\Action\Dissolve;
 use Karla\Action\Gravity;
 use Karla\CommandBuilder;
 use Karla\PathValidator;
+use Karla\Platform;
 
 /**
  * Class for wrapping ImageMagicks composite tool, which places a change image on top of a base image
@@ -150,7 +151,7 @@ class Composite extends ImageMagick
     }
 
     /**
-     * Get the command to run: options, change image, base image, output image
+     * Get the command to run: base image, change image, options, -composite, output image
      *
      * @throws RuntimeException If the change, base or output image is not set
      *
@@ -165,8 +166,16 @@ class Composite extends ImageMagick
             }
         }
 
-        return (new CommandBuilder($this->getQuery(), $this->binPath, $this->bin, $this->version))
-            ->setInput($this->changeFile . ' ' . $this->baseFile)
+        // Use convert's -composite operator rather than the composite tool: since ImageMagick 7.1.2-37,
+        // "magick composite" swaps the change and base images (ImageMagick issue #9212). The operator takes the base
+        // image first and works the same on ImageMagick 6 (convert) and 7 (magick).
+        $query = clone $this->getQuery();
+        $query->setOutputOption('-composite');
+
+        $convert = Platform::getBinary(self::IMAGEMAGICK_CONVERT);
+
+        return (new CommandBuilder($query, $this->binPath, $convert, $this->version))
+            ->setInput($this->baseFile . ' ' . $this->changeFile)
             ->setOutput(escapeshellarg($this->outputFile))
             ->build();
     }
